@@ -4,7 +4,7 @@
   "settings": {
     "width": 2000,
     "height": 2000,
-    "scrollTop": -239,
+    "scrollTop": -360,
     "scrollLeft": -23.0129,
     "zoomLevel": 0.9,
     "show": 508,
@@ -528,7 +528,7 @@
         "comment": "",
         "dataType": "VARCHAR",
         "default": "",
-        "options": 8,
+        "options": 12,
         "ui": {
           "keys": 0,
           "widthName": 64,
@@ -537,7 +537,7 @@
           "widthDefault": 60
         },
         "meta": {
-          "updateAt": 1733223918811,
+          "updateAt": 1733393745917,
           "createAt": 1733153725372
         }
       },
@@ -548,7 +548,7 @@
         "comment": "",
         "dataType": "VARCHAR",
         "default": "",
-        "options": 8,
+        "options": 12,
         "ui": {
           "keys": 0,
           "widthName": 60,
@@ -557,7 +557,7 @@
           "widthDefault": 60
         },
         "meta": {
-          "updateAt": 1733223922835,
+          "updateAt": 1733393747538,
           "createAt": 1733153725747
         }
       },
@@ -2564,7 +2564,8 @@
       {
         "name": 1733158838236,
         "dataType": 1733156759278,
-        "options(notNull)": 1733223918810
+        "options(notNull)": 1733223918810,
+        "options(unique)": 1733393745914
       }
     ],
     "gHtJAe6ekafIWfQMtR35z": [
@@ -2574,7 +2575,8 @@
       {
         "name": 1733153835668,
         "dataType": 1733156995537,
-        "options(notNull)": 1733223922834
+        "options(notNull)": 1733223922834,
+        "options(unique)": 1733393747537
       }
     ],
     "pj0sZWLu6BjF7jqbFIqDe": [
