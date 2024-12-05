@@ -1,18 +1,18 @@
 ### Structure of the website
-welcome page
-sign in page
-register page
-home page
-- post element
-- Comment element
-- like element
-- categories filter
-- add post button
-- upload image button
-profile page
-settings
-Administrator page
-Activities page per user
+- welcome page
+- sign in page
+- register page
+- home page
+  - post element
+  - Comment element
+  - like element
+  - categories filter
+  - add post button
+  - upload image button
+- profile page
+- settings
+- Administrator page
+- Activities page per user
 
 
 ### useful code for later use
