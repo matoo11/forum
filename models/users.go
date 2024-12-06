@@ -1,4 +1,4 @@
-package main
+package models
 
 import (
 	"database/sql"
@@ -6,8 +6,8 @@ import (
 	"time"
 )
 
-type ForumDB struct {
-	*sql.DB
+type DBHandler struct {
+	DB *sql.DB
 }
 
 type User struct {
@@ -18,17 +18,17 @@ type User struct {
 	UserRoleID                int
 }
 
-func (db ForumDB) CreateUser(user User) {
+func (dbHandler DBHandler) CreateUser(user User) {
 	statement := "INSERT INTO Users (User_Name,Password,Email,First_Name,Last_Name,Date_Of_Birth) VALUES (?,?,?,?,?,?)"
-	_, err := db.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth)
+	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth)
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
-func (db ForumDB) GetUserByID(userID int) User {
+func (dbHandler DBHandler) GetUserByID(userID int) User {
 	statement := "SELECT * FROM Users WHERE User_ID = (?)"
-	UserData, err := db.Query(statement, userID)
+	UserData, err := dbHandler.DB.Query(statement, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -43,8 +43,8 @@ func (db ForumDB) GetUserByID(userID int) User {
 	return user
 }
 
-func (db ForumDB) UpdateUser(userID int) {
-	user:= db.GetUserByID(userID) // temp
+func (dbHandler DBHandler) UpdateUser(userID int) {
+	user:= dbHandler.GetUserByID(userID) // temp
 	//TO DO: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
@@ -54,15 +54,15 @@ func (db ForumDB) UpdateUser(userID int) {
 	Last_Name = ?,
 	Date_Of_Birth = ?
 	WHERE User_ID = ?`
-	_, err := db.Exec(statement, user.UserName, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
+	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
-func (db ForumDB) DeleteUser(userID int) {
+func (dbHandler DBHandler) DeleteUser(userID int) {
 	statement := `DELETE FROM Users WHERE User_ID = ?`
-	_,err:= db.Exec(statement, userID)
+	_,err:= dbHandler.DB.Exec(statement, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
