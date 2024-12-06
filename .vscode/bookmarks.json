@@ -1,0 +1,29 @@
+{
+	"files": [
+		{
+			"path": "models/users.go",
+			"bookmarks": [
+				{
+					"line": 20,
+					"column": 41,
+					"label": "CreateUser"
+				},
+				{
+					"line": 28,
+					"column": 0,
+					"label": ""
+				},
+				{
+					"line": 45,
+					"column": 0,
+					"label": "UpdateUser"
+				},
+				{
+					"line": 62,
+					"column": 0,
+					"label": "DeleteUser"
+				}
+			]
+		}
+	]
+}
