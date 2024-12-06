@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	md "forum/models"
 	"log"
 	"time"
 
@@ -17,17 +18,16 @@ func main() {
 	}
 	defer db.Close()
 
-	forumDB := &ForumDB{db}
+	forumDB := &md.DBHandler{DB: db}
 
-	user := User{
-		UserName:    "john123",
-		Password:    "securePass987",
-		Email:       "john12@example.com",
+	user := md.User{
+		UserName:    "john13",
+		Password:    "securePass97",
+		Email:       "john1@example.com",
 		FirstName:   "John",
 		LastName:    "Doe",
 		DateOfBirth: time.Date(1990, 5, 14, 0, 0, 0, 0, time.UTC),
 	}
-
 	forumDB.CreateUser(user)
 
 }
