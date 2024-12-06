@@ -2,9 +2,24 @@ package models
 
 import "log"
 
-func (dbHandler DBHandler) CreatePost(user User) {
-	statement := "INSERT INTO Users (User_Name,Password,Email,First_Name,Last_Name,Date_Of_Birth) VALUES (?,?,?,?,?,?)"
-	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth)
+type Post struct {
+	PostID          int
+	PostText        string
+	UserID, ImageID int
+}
+
+func (dbHandler DBHandler) CreatePost(post Post) {
+	statement := "INSERT INTO Posts (Post_Text,User_ID) VALUES (?,?)"
+	_, err := dbHandler.DB.Exec(statement, post.PostText, post.UserID)
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func (dbHandler DBHandler) CreatePostWithImage(post Post) {
+	// TO DO: CreateImage Method
+	statement := "INSERT INTO Posts (Post_Text,User_ID, Image_ID) VALUES (?,?,?)"
+	_, err := dbHandler.DB.Exec(statement, post.PostText, post.UserID, post.ImageID)
 	if err != nil {
 		log.Fatal(err)
 	}
