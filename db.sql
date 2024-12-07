@@ -196,7 +196,7 @@ CREATE TABLE Users
   First_Name    VARCHAR(255) NOT NULL,
   Last_Name     VARCHAR(255) NOT NULL,
   Date_Of_Birth DATE    NOT NULL,
-  User_Role_ID  INTEGER NOT NULL,
+  User_Role_ID  INTEGER NOT NULL DEFAULT 3,
   Created_By_ID      INTEGER  NOT NULL,
   Creation_Time      DATETIME NOT NULL,
   Last_Updated_By_ID INTEGER  NOT NULL,
