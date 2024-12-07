@@ -16,11 +16,32 @@ type User struct {
 	FirstName, LastName       string
 	DateOfBirth               time.Time
 	UserRoleID                int
+	CreatedByID               int
+	CreationTime              time.Time
+	LastUpdatedByID           int
+	LastUpdatedTime           time.Time
+	IsActive                  int
 }
 
 func (dbHandler DBHandler) CreateUser(user User) {
-	statement := "INSERT INTO Users (User_Name,Password,Email,First_Name,Last_Name,Date_Of_Birth) VALUES (?,?,?,?,?,?)"
-	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth)
+	statement := `INSERT INTO Users 
+(
+    User_Name, 
+    Password, 
+    Email, 
+    First_Name, 
+    Last_Name, 
+    Date_Of_Birth,  
+    Created_By_ID, 
+    Creation_Time, 
+    Last_Updated_By_ID, 
+    Last_Updated_Time, 
+    Is_Active
+)
+VALUES
+(?,?,?,?,?,?,?,?,?,?,?)`
+	currentTime := time.Now().Format("2006-01-02 15:04:05")
+	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime, 1)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -44,7 +65,7 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 }
 
 func (dbHandler DBHandler) UpdateUser(userID int) {
-	user:= dbHandler.GetUserByID(userID) // temp
+	user := dbHandler.GetUserByID(userID) // temp
 	//TO DO: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
@@ -62,10 +83,8 @@ func (dbHandler DBHandler) UpdateUser(userID int) {
 
 func (dbHandler DBHandler) DeleteUser(userID int) {
 	statement := `DELETE FROM Users WHERE User_ID = ?`
-	_,err:= dbHandler.DB.Exec(statement, userID)
+	_, err := dbHandler.DB.Exec(statement, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
 }
-
-

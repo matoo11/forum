@@ -1,11 +1,19 @@
 package models
 
-import "log"
+import (
+	"log"
+	"time"
+)
 
 type Post struct {
 	PostID          int
 	PostText        string
 	UserID, ImageID int
+	CreatedByID     int
+	CreationTime    time.Time
+	LastUpdatedByID int
+	LastUpdatedTime time.Time
+	IsActive        int
 }
 
 func (dbHandler DBHandler) CreatePost(post Post) {
