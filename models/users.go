@@ -32,16 +32,15 @@ func (dbHandler DBHandler) CreateUser(user User) {
     First_Name, 
     Last_Name, 
     Date_Of_Birth,  
-    Created_By_ID, 
+    Created_By_ID,
     Creation_Time, 
     Last_Updated_By_ID, 
-    Last_Updated_Time, 
-    Is_Active
+    Last_Updated_Time
 )
-VALUES
-(?,?,?,?,?,?,?,?,?,?,?)`
+VALUES (?,?,?,?,?,?,?,?,?,?)`
+	//TODO: Check Created_By_ID later
 	currentTime := time.Now().Format("2006-01-02 15:04:05")
-	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime, 1)
+	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -56,7 +55,7 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 	var user User
 
 	for UserData.Next() {
-		err := UserData.Scan(&user.UserID, &user.UserName, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID)
+		err := UserData.Scan(&user.UserID, &user.UserName, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
 		if err != nil {
 			log.Fatal(err)
 		}
