@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	md "forum/models"
 	"fmt"
 	"html/template"
 	"log"
@@ -41,4 +42,19 @@ func signInHandler(w http.ResponseWriter, r *http.Request) {
 func cssHandler(w http.ResponseWriter, r *http.Request){
 	w.Header().Add("Content-Type","text/css")
 	http.ServeFile(w,r,"sighin.css")
+
+	forumDB := &md.DBHandler{DB: db}
+
+	// user := md.User{
+	// 	UserName:    "john13",
+	// 	Password:    "securePass97",
+	// 	Email:       "john1@example.com",
+	// 	FirstName:   "John",
+	// 	LastName:    "Doe",
+	// 	DateOfBirth: time.Date(1990, 5, 14, 0, 0, 0, 0, time.UTC),
+	// }
+	// forumDB.CreateUser(user)
+
+	forumDB.SignIn("mohamedali5", "q1w2e3")
+
 }
