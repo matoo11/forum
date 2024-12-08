@@ -4,24 +4,39 @@
 			"path": "models/users.go",
 			"bookmarks": [
 				{
-					"line": 20,
-					"column": 41,
+					"line": 25,
+					"column": 0,
 					"label": "CreateUser"
 				},
 				{
-					"line": 28,
+					"line": 49,
 					"column": 0,
-					"label": ""
+					"label": "GetUserByID"
 				},
 				{
-					"line": 45,
+					"line": 66,
 					"column": 0,
 					"label": "UpdateUser"
 				},
 				{
-					"line": 62,
+					"line": 83,
 					"column": 0,
 					"label": "DeleteUser"
+				}
+			]
+		},
+		{
+			"path": "handlers/registration.go",
+			"bookmarks": [
+				{
+					"line": 20,
+					"column": 0,
+					"label": "ParseSignUpRequest"
+				},
+				{
+					"line": 32,
+					"column": 0,
+					"label": "RegisterHandler"
 				}
 			]
 		}
