@@ -150,7 +150,7 @@ CREATE TABLE Posts
 CREATE TABLE Sessions
 (
   Session_ID    TEXT   NOT NULL,
-  Exprity_Time  DATETIME NOT NULL,
+  Expiry_Time  DATETIME NOT NULL,
   User_ID       INTEGER   NOT NULL,
   Created_By_ID      INTEGER  NOT NULL,
   Creation_Time      DATETIME NOT NULL,
