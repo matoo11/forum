@@ -20,7 +20,7 @@ type User struct {
 	CreationTime              time.Time
 	LastUpdatedByID           int
 	LastUpdatedTime           time.Time
-	IsActive                  int
+	IsActive                  int //TODO: shouldn't we make it a bool ?
 }
 
 func (dbHandler DBHandler) CreateUser(user User) {
@@ -66,7 +66,7 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 
 func (dbHandler DBHandler) UpdateUser(userID int) {
 	user := dbHandler.GetUserByID(userID) // temp
-	//TO DO: retrieve all user data from the front end
+	//TODO: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
 	User_Name = ?,
