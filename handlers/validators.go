@@ -6,20 +6,20 @@ import (
 )
 
 func IsUserNameValid(userName string) error {
-	MinUsernameLength := 3
-	MaxUsernameLength := 15
+	MinUserNameLength := 3
+	MaxUserNameLength := 15
 
-	if len(userName) < MinUsernameLength {
-		return fmt.Errorf("username is too short")
+	if len(userName) < MinUserNameLength {
+		return fmt.Errorf("userName is too short")
 	}
-	if len(userName) > MaxUsernameLength {
-		return fmt.Errorf("username is too long")
+	if len(userName) > MaxUserNameLength {
+		return fmt.Errorf("userName is too long")
 	}
 
 	UserNameRegex := `^[a-zA-Z0-9_]+$`
 	re1 := re.MustCompile(UserNameRegex)
 	if re1.MatchString(userName) {
-		return fmt.Errorf("username must only contain letters, numbers, and underscores")
+		return fmt.Errorf("userName must only contain letters, numbers, and underscores")
 	}
 	return nil
 }
