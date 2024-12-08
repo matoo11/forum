@@ -6,13 +6,10 @@ import (
 )
 
 func (dbHandler DBHandler) SignIn(userNameInput, passwordInput string) error {
-	//check if the user is already in exitsting session
-	//check if username exits in the database
-	//check if the password match the username
-	//create a session for the user
+	var statement string
 
 	//check if username exits in the database
-	statement := "SELECT User_ID FROM Users WHERE User_Name = ?"
+	statement = "SELECT User_ID FROM Users WHERE User_Name = ?"
 	rows, err := dbHandler.DB.Query(statement, userNameInput)
 	if err != nil {
 		log.Fatal(err)
@@ -30,12 +27,29 @@ func (dbHandler DBHandler) SignIn(userNameInput, passwordInput string) error {
 		return fmt.Errorf("username does not exist")
 	}
 
+	//check if the user is already in exitsting session
+	statement = "SELECT User_ID FROM Sessions WHERE User_ID = ?"
+	rows, err = dbHandler.DB.Query(statement, userNameInput)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		err := rows.Scan(&userID)
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
+	//TODO: Search for how to match the existing session in the DB with the browser session + Cookies
+
 	//check if the passwordInput match the password of the existing userNameInput
 	user := dbHandler.GetUserByID(userID)
 	if passwordInput != user.Password {
 		return fmt.Errorf("password is incorrect")
 	}
 
+	//create a session for the user
 	dbHandler.CreateSession(userID)
 
 	return nil
