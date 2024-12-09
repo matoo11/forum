@@ -5,12 +5,12 @@ import (
 	"log"
 )
 
-func (dbHandler DBHandler) SignIn(userNameInput, passwordInput string) error {
+func (dbHandler DBHandler) SignIn(usernameInput, passwordInput string) error {
 	var statement string
 
 	//check if username exits in the database
 	statement = "SELECT User_ID FROM Users WHERE User_Name = ?"
-	rows, err := dbHandler.DB.Query(statement, userNameInput)
+	rows, err := dbHandler.DB.Query(statement, usernameInput)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -29,7 +29,7 @@ func (dbHandler DBHandler) SignIn(userNameInput, passwordInput string) error {
 
 	//check if the user is already in exitsting session
 	statement = "SELECT User_ID FROM Sessions WHERE User_ID = ?"
-	rows, err = dbHandler.DB.Query(statement, userNameInput)
+	rows, err = dbHandler.DB.Query(statement, usernameInput)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -43,7 +43,7 @@ func (dbHandler DBHandler) SignIn(userNameInput, passwordInput string) error {
 	}
 	//TODO: Search for how to match the existing session in the DB with the browser session + Cookies
 
-	//check if the passwordInput match the password of the existing userNameInput
+	//check if the passwordInput match the password of the existing usernameInput
 	user := dbHandler.GetUserByID(userID)
 	if passwordInput != user.Password {
 		return fmt.Errorf("password is incorrect")

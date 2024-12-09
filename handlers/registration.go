@@ -8,7 +8,7 @@ import (
 )
 
 type RegisterRequest struct {
-	UserName        string    `json:"username"`
+	Username        string    `json:"username"`
 	Email           string    `json:"email"`
 	Password        string    `json:"password"`
 	ConfirmPassword string    `json:"confirmPassword"`

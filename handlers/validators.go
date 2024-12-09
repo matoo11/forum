@@ -7,7 +7,7 @@ import (
 )
 
 const (
-	userNameRegex     = `^[a-zA-Z0-9_]+$`
+	usernameRegex     = `^[a-zA-Z0-9_]+$`
 	MinUserNameLength = 3
 	MaxUserNameLength = 15
 
@@ -19,17 +19,17 @@ const (
 //                   Main Functions
 // ============================================================
 
-func IsUserNameValid(userName string) error {
-	if len(userName) < MinUserNameLength {
-		return fmt.Errorf("userName must be at least %d characters long", MinUserNameLength)
+func IsUserNameValid(username string) error {
+	if len(username) < MinUserNameLength {
+		return fmt.Errorf("username must be at least %d characters long", MinUserNameLength)
 	}
-	if len(userName) > MaxUserNameLength {
-		return fmt.Errorf("userName must not exceed max length of %d characters", MaxUserNameLength)
+	if len(username) > MaxUserNameLength {
+		return fmt.Errorf("username must not exceed max length of %d characters", MaxUserNameLength)
 	}
 
-	re1 := re.MustCompile(userNameRegex)
-	if re1.MatchString(userName) {
-		return fmt.Errorf("userName must only contain letters, numbers, and underscores")
+	re1 := re.MustCompile(usernameRegex)
+	if re1.MatchString(username) {
+		return fmt.Errorf("username must only contain letters, numbers, and underscores")
 	}
 	return nil
 }

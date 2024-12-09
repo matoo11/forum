@@ -12,7 +12,7 @@ type DBHandler struct {
 
 type User struct {
 	UserID                    int
-	UserName, Password, Email string
+	Username, Password, Email string
 	FirstName, LastName       string
 	DateOfBirth               time.Time
 	UserRoleID                int
@@ -40,7 +40,7 @@ func (dbHandler DBHandler) CreateUser(user User) {
 VALUES (?,?,?,?,?,?,?,?,?,?)`
 	//TODO: Check Created_By_ID later
 	currentTime := time.Now().Format("2006-01-02 15:04:05")
-	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime)
+	_, err := dbHandler.DB.Exec(statement, user.Username, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -55,7 +55,7 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 	var user User
 
 	for UserData.Next() {
-		err := UserData.Scan(&user.UserID, &user.UserName, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
+		err := UserData.Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
 		if err != nil {
 			log.Fatal(err)
 		}
@@ -74,7 +74,7 @@ func (dbHandler DBHandler) UpdateUser(userID int) {
 	Last_Name = ?,
 	Date_Of_Birth = ?
 	WHERE User_ID = ?`
-	_, err := dbHandler.DB.Exec(statement, user.UserName, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
+	_, err := dbHandler.DB.Exec(statement, user.Username, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
