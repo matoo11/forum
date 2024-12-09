@@ -23,6 +23,8 @@ type User struct {
 	IsActive                  int //TODO: shouldn't we make it a bool ?
 }
 
+//TODO: Add Is_Active condition in all statements
+
 func (dbHandler DBHandler) CreateUser(user User) {
 	statement := `INSERT INTO Users 
 (
@@ -48,14 +50,14 @@ VALUES (?,?,?,?,?,?,?,?,?,?)`
 
 func (dbHandler DBHandler) GetUserByID(userID int) User {
 	statement := "SELECT * FROM Users WHERE User_ID = (?)"
-	UserData, err := dbHandler.DB.Query(statement, userID)
+	userData, err := dbHandler.DB.Query(statement, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
 	var user User
 
-	for UserData.Next() {
-		err := UserData.Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
+	for userData.Next() {
+		err := userData.Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
 		if err != nil {
 			log.Fatal(err)
 		}
