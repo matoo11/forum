@@ -8,8 +8,8 @@ import (
 
 const (
 	usernameRegex     = `^[a-zA-Z0-9_]+$`
-	MinUserNameLength = 3
-	MaxUserNameLength = 15
+	MinUsernameLength = 3
+	MaxUsernameLength = 15
 
 	emailRegex     = `^[a-zA-Z0-9.!#$%&'*+=?_-]{1,64}@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$`
 	MaxEmailLength = 254
@@ -19,12 +19,12 @@ const (
 //                   Main Functions
 // ============================================================
 
-func IsUserNameValid(username string) error {
-	if len(username) < MinUserNameLength {
-		return fmt.Errorf("username must be at least %d characters long", MinUserNameLength)
+func IsUsernameValid(username string) error {
+	if len(username) < MinUsernameLength {
+		return fmt.Errorf("username must be at least %d characters long", MinUsernameLength)
 	}
-	if len(username) > MaxUserNameLength {
-		return fmt.Errorf("username must not exceed max length of %d characters", MaxUserNameLength)
+	if len(username) > MaxUsernameLength {
+		return fmt.Errorf("username must not exceed max length of %d characters", MaxUsernameLength)
 	}
 
 	re1 := re.MustCompile(usernameRegex)
