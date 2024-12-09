@@ -21,10 +21,10 @@ const (
 
 func IsUserNameValid(userName string) error {
 	if len(userName) < MinUserNameLength {
-		return fmt.Errorf("userName is too short")
+		return fmt.Errorf("userName must be at least %d characters long", MinUserNameLength)
 	}
 	if len(userName) > MaxUserNameLength {
-		return fmt.Errorf("userName is too long")
+		return fmt.Errorf("userName must not exceed max length of %d characters", MaxUserNameLength)
 	}
 
 	re1 := re.MustCompile(userNameRegex)
@@ -38,7 +38,7 @@ func IsEmailValid(email string) error {
 	var err error
 
 	if len(email) > MaxEmailLength {
-		return fmt.Errorf("email exceeds max length of %d characters: %s", MaxEmailLength, email)
+		return fmt.Errorf("email must not exceed max length of %d characters", MaxEmailLength)
 	}
 
 	err = VerifyEmailFormat(email)
