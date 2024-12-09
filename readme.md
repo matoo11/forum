@@ -15,8 +15,8 @@
 - Activities page per user
 
 
-### useful code for later use
-```
+## useful code for later use
+```go
 	// Insert some data into the table
 	insertSQL := `INSERT INTO users (name, email) VALUES (?, ?)`
 	_, err = db.Exec(insertSQL, "Alice", "alice@example.com")
@@ -51,7 +51,8 @@
 	err = rows.Err()
 	if err != nil {
 		log.Fatal(err)
-	}```
+	}
+```
 
 
 
