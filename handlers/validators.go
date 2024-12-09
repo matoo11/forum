@@ -34,7 +34,7 @@ func IsUsernameValid(username string) error {
 	return nil
 }
 
-func IsEmailValid(email string) error {
+func VerifyEmail(email string) error {
 	var err error
 
 	if len(email) > MaxEmailLength {
