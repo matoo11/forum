@@ -58,6 +58,18 @@ func VerifySignUpEmail(email string) error {
 	return nil
 }
 
+func VerifySignUpPassword(password string) error {
+	if len(password) < MinPasswordLength {
+		return fmt.Errorf("password must be at least %d characters long", MinPasswordLength)
+	}
+
+	if len(password) > MaxPasswordLength {
+		return fmt.Errorf("password must not exceed max length of %d characters", MaxPasswordLength)
+	}
+
+	return nil
+}
+
 // ============================================================
 //                   Helper Functions
 // ============================================================
