@@ -13,13 +13,16 @@ const (
 
 	emailRegex     = `^[a-zA-Z0-9.!#$%&'*+=?_-]{1,64}@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$`
 	MaxEmailLength = 254
+
+	MinPasswordLength = 8
+	MaxPasswordLength = 128
 )
 
 // ============================================================
 //                   Main Functions
 // ============================================================
 
-func IsUsernameValid(username string) error {
+func VerifySignUpUsername(username string) error {
 	if len(username) < MinUsernameLength {
 		return fmt.Errorf("username must be at least %d characters long", MinUsernameLength)
 	}
@@ -34,15 +37,12 @@ func IsUsernameValid(username string) error {
 	return nil
 }
 
-func VerifyEmail(email string) error {
-	var err error
-
+func VerifySignUpEmail(email string) error {
 	if len(email) > MaxEmailLength {
 		return fmt.Errorf("email must not exceed max length of %d characters", MaxEmailLength)
 	}
 
-	err = VerifyEmailFormat(email)
-	if err != nil {
+	if err := VerifyEmailFormat(email); err != nil {
 		return err
 	}
 
@@ -51,8 +51,7 @@ func VerifyEmail(email string) error {
 		return err
 	}
 
-	err = VerifyDomainRecords(domain)
-	if err != nil {
+	if err := VerifyDomainRecords(domain); err != nil {
 		return err
 	}
 
