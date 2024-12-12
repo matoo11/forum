@@ -4,22 +4,22 @@
 			"path": "models/users.go",
 			"bookmarks": [
 				{
-					"line": 25,
+					"line": 27,
 					"column": 0,
 					"label": "CreateUser"
 				},
 				{
-					"line": 49,
+					"line": 51,
 					"column": 0,
 					"label": "GetUserByID"
 				},
 				{
-					"line": 66,
+					"line": 68,
 					"column": 0,
 					"label": "UpdateUser"
 				},
 				{
-					"line": 83,
+					"line": 85,
 					"column": 0,
 					"label": "DeleteUser"
 				}
@@ -37,6 +37,26 @@
 					"line": 32,
 					"column": 0,
 					"label": "RegisterHandler"
+				}
+			]
+		},
+		{
+			"path": "handlers/VerifySignUp.go",
+			"bookmarks": [
+				{
+					"line": 24,
+					"column": 0,
+					"label": "VerifySignUpUsername"
+				},
+				{
+					"line": 39,
+					"column": 0,
+					"label": "VerifySignUpEmail"
+				},
+				{
+					"line": 60,
+					"column": 0,
+					"label": "VerifySignUpPassword"
 				}
 			]
 		}
