@@ -3,13 +3,22 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	md "forum/models"
+	handl "forum/handlers"
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 
 	_ "github.com/mattn/go-sqlite3"
 )
+
+var loadError error
+
+var templates = map[string]string{
+	"index": "./templates/index.html",
+	"error": "./templates/error.html",
+	"login": "./templates/login.html",
+}
 
 func main() {
 	// Open a connection to the SQLite database
@@ -19,40 +28,54 @@ func main() {
 		log.Fatal(err)
 	}
 	defer db.Close()
-	forumDB := &md.DBHandler{DB: db}
+	// forumDB := &md.DBHandler{DB: db}
+	// forumDB.SignIn()
 
-	// user := md.User{
-	// 	UserName:    "john13",
-	// 	Password:    "securePass97",
-	// 	Email:       "john1@example.com",
-	// 	FirstName:   "John",
-	// 	LastName:    "Doe",
-	// 	DateOfBirth: time.Date(1990, 5, 14, 0, 0, 0, 0, time.UTC),
-	// }
-	// forumDB.CreateUser(user)
-
-	forumDB.SignIn("mohamedali5", "q1w2e3")
 	// Start the server
-	http.HandleFunc("/", signInHandler)
-	http.HandleFunc("/sighin.css", cssHandler)
+	http.HandleFunc("/", Handler)
+	http.Handle("/css/", http.StripPrefix("/css/", http.FileServer(http.Dir("templates/css"))))
 	fmt.Println("Starting server on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
-func signInHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path == "/" {
-		tmpl, err := template.ParseFiles("sighin.html") // fixed typo (sighin -> signIn)
-		if err != nil {
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-			return
-		}
-		tmpl.Execute(w, nil)
-	} else {
-		http.Error(w, "Page Not Found", http.StatusNotFound)
+func Handler(w http.ResponseWriter, r *http.Request) {
+	if loadError != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+		return
+	}
+	switch r.URL.Path {
+	case "/":
+		RenderTemplate(w, templates["login"], nil)
+	case "/login":
+		handl.LoginHandler(w, r)
+	default:
+		ErrorPage(w, http.StatusNotFound)
 	}
 }
-func cssHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Add("Content-Type", "text/css")
-	http.ServeFile(w, r, "sighin.css")
 
+func ErrorPage(w http.ResponseWriter, status int) {
+	_, err := os.Stat("./templates/error.html")
+	if err != nil {
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(status)
+	RenderTemplate(w, templates["error"], struct {
+		ErrorStatus int
+		ErrorMsg    string
+	}{
+		ErrorStatus: status,
+		ErrorMsg:    http.StatusText(status),
+	})
+}
+
+func RenderTemplate(w http.ResponseWriter, path string, data interface{}) {
+	tmpl, err := template.ParseFiles(path)
+	if err != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+		return
+	}
+	if err := tmpl.Execute(w, data); err != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+	}
 }
