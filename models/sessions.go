@@ -44,28 +44,35 @@ func (dbHandler DBHandler) CreateSession(userID int) error {
 	return nil
 }
 
+//===================================================================================
+
 // TODO: Create a DeleteSession Method
 //? This method removes a session from the DB when a user logs out
 //* Parameter: sessionID - type int
 //* Return: error
+
+//===================================================================================
 
 // TODO: Create a GetSessionByUUID Method
 //? This method retrieves a session from the database by its sessionID or UUID
 //* Parameter: sessionID - type int
 //* Return: session - type Session
 
+//===================================================================================
 
 // TODO: Create a DeleteExpiredSessions
 //? This method cleans up expired sessions from the DB
 //* Parameter: None
 //* Return: error
 
+//===================================================================================
 
 // TODO: Create a ValidateSession or VerifySession Method
 //? This method confirms if a session is valid based on its sessionID
 //* Parameter: sessionID - type int
 //* Return: error
 
+//===================================================================================
 
 // TODO: Create a GetActiveSessionsByUser Method
 //? This method retrieves all active sessions for a specific user
@@ -73,4 +80,4 @@ func (dbHandler DBHandler) CreateSession(userID int) error {
 //* Parameter: userID - type int
 //* Return: sessions - type []Session
 
-
+//===================================================================================
