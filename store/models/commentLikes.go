@@ -33,12 +33,14 @@ func (dbHandler DBHandler) AddCommentLike(commentLike CommentLike) error {
 
 	if err != nil {
 		if err == sql.ErrNoRows {
+			//! //FIXME : insert commentLike into the DB
 			fmt.Println("No comment like found")
 		} else {
 			log.Fatal(err) // Handle other errors
 		}
 	} else {
-		fmt.Printf("Comment Like value: %v\n", commentLike)
+		//! //FIXME : if nil or dislike --> like || like --> nil
+		fmt.Printf("Comment Like value: %v\n", commentLikeValue)
 	}
 
 	// statement = `INSERT INTO Comment_Likes
@@ -53,3 +55,5 @@ func (dbHandler DBHandler) AddCommentLike(commentLike CommentLike) error {
 	//     VALUES (?, ?, ?, ?, ?, ?)`
 	return nil
 }
+
+//TODO: Creat AddCommentDislike method

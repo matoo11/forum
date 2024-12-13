@@ -48,7 +48,7 @@ func (dbHandler DBHandler) CreatePost(post Post) error {
 }
 
 func (dbHandler DBHandler) CreatePostWithImage(post Post) error {
-	// TODO: CreateImage Method
+	//! // FIXME: CreateImage Method
 	statement := `INSERT INTO Posts 
 		(
             Post_Text, 
