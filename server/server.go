@@ -1,0 +1,15 @@
+package server
+
+import (
+	"fmt"
+	"forum/handlers"
+	"log"
+	"net/http"
+)
+
+func StartServer() {
+	http.HandleFunc("/", handlers.Handler)
+	http.Handle("/css/", http.StripPrefix("/css/", http.FileServer(http.Dir("web/static/css"))))
+	fmt.Println("Starting server on http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}

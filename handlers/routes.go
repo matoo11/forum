@@ -1,0 +1,59 @@
+package handlers
+
+import (
+	"html/template"
+	"net/http"
+	"os"
+)
+
+var loadError error
+
+var templates = map[string]string{
+	"index": "./web/templates/index.html",
+	"error": "./web/templates/error.html",
+	"login": "./web/templates/login.html",
+}
+
+func Handler(w http.ResponseWriter, r *http.Request) {
+	if loadError != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+		return
+	}
+	switch r.URL.Path {
+	case "/":
+		RenderTemplate(w, templates["login"], nil)
+	case "/login":
+		LoginHandler(w, r)
+	case "/signup":
+		RegisterHandler(w, r)
+	default:
+		ErrorPage(w, http.StatusNotFound)
+	}
+}
+
+func ErrorPage(w http.ResponseWriter, status int) {
+	_, err := os.Stat("./templates/error.html")
+	if err != nil {
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(status)
+	RenderTemplate(w, templates["error"], struct {
+		ErrorStatus int
+		ErrorMsg    string
+	}{
+		ErrorStatus: status,
+		ErrorMsg:    http.StatusText(status),
+	})
+}
+
+func RenderTemplate(w http.ResponseWriter, path string, data interface{}) {
+	tmpl, err := template.ParseFiles(path)
+	if err != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+		return
+	}
+	if err := tmpl.Execute(w, data); err != nil {
+		ErrorPage(w, http.StatusInternalServerError)
+	}
+}
