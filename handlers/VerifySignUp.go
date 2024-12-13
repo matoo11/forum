@@ -71,7 +71,10 @@ func VerifySignUpPassword(password string) error {
 }
 
 // TODO: Create VerifySignUpName
-//? This function will validate the first name and last name
+//? This function will validate the first name and last name when signing up
+
+// TODO: Create VerifySignUpDateOfBirth
+//? This function will validate the date of birth when signing up
 
 // ============================================================
 //                   Helper Functions
