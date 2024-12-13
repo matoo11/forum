@@ -54,3 +54,14 @@ func (dbHandler DBHandler) DeleteComment(comment Comment) error {
 	}
 	return nil
 }
+
+// TODO: Create a GetCommentsByPostID
+//? This method retrieves all comments for a specific post
+//* Parameter: postID - type int
+//* Return: comments - type []Comment
+
+
+// TODO: Create a GetCommentByID
+//? This method retireves a specific comment by its ID
+//* Parameter: commentID - type int
+//* Return: comment - type Comment

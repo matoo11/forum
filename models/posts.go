@@ -79,3 +79,33 @@ func (dbHandler DBHandler) CreatePostWithImage(post Post) error {
 
 	return nil
 }
+
+// TODO: Create a DeletePost Method
+//? This method deletes the post from the DB 
+//! Check if the post belong to the current active user
+//* Parameter: post - type Post
+//* Return: error
+
+
+
+// TODO: Create a GetAllPosts Method
+//? This method retrives all posts from the DB
+//! We need to limit the amount of posts retrived from the database
+//* Parameter: limits - type int
+//*Return: posts - type []Post
+
+
+
+// TODO: Create a GetPostsByUserID Method
+//? This method retrieves all posts made by a specific user
+//! We need to limit the amount of posts taken from the database to the most recent posts only
+//* Parameter: userID - type int
+//* Return: posts - type []Post
+
+
+// TODO: Create a GetPostByID Method
+//? This Method retrieves a specific post by its ID
+//* Parameter: postID - type int
+//* Return: post - type Post
+
+
