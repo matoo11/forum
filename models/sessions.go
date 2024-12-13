@@ -15,7 +15,7 @@ type Session struct {
 	CreationTime    time.Time
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
-	IsActive        int //TODO: shouldn't we make it a bool ?
+	IsActive        int //! // FIXME: shouldn't we make it a bool ?
 }
 
 func (dbHandler DBHandler) CreateSession(userID int) error {

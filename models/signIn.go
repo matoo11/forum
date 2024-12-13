@@ -41,7 +41,7 @@ func (dbHandler DBHandler) SignIn(usernameInput, passwordInput string) error {
 			log.Fatal(err)
 		}
 	}
-	//TODO: Search for how to match the existing session in the DB with the browser session + Cookies
+	//! // FIXME: Search for how to match the existing session in the DB with the browser session + Cookies
 
 	//check if the passwordInput match the password of the existing usernameInput
 	user := dbHandler.GetUserByID(userID)

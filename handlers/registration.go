@@ -37,7 +37,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fmt.Println(requestBody) // TODO: Validation of the data in the requestBody
+	fmt.Println(requestBody) //! // FIXME: Validation of the data in the requestBody
 
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("Registration successful"))

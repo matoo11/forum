@@ -70,6 +70,9 @@ func VerifySignUpPassword(password string) error {
 	return nil
 }
 
+// TODO: Create VerifySignUpName
+//? This function will validate the first name and last name
+
 // ============================================================
 //                   Helper Functions
 // ============================================================

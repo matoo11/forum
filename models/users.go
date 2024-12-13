@@ -20,10 +20,10 @@ type User struct {
 	CreationTime              time.Time
 	LastUpdatedByID           int
 	LastUpdatedTime           time.Time
-	IsActive                  int //TODO: shouldn't we make it a bool ?
+	IsActive                  int //! // FIXME: shouldn't we make it a bool ?
 }
 
-//TODO: Add Is_Active condition in all statements
+//! // FIXME: Add Is_Active condition in all statements
 
 func (dbHandler DBHandler) CreateUser(user User) {
 	statement := `INSERT INTO Users 
@@ -67,7 +67,7 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 
 func (dbHandler DBHandler) UpdateUser(userID int) {
 	user := dbHandler.GetUserByID(userID) // temp
-	//TODO: retrieve all user data from the front end
+	//! // FIXME: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
 	User_Name = ?,

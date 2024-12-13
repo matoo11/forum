@@ -28,7 +28,7 @@ func (dbHandler DBHandler) CreateComment(comment Comment) error {
         ) 
         VALUES (?, ?, ?, ?, ?, ?)`
 	// formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
-	//TODO: need to be taken from front-end
+	//! // FIXME: need to be taken from front-end
 
 	_, err := dbHandler.DB.Exec(
 		statement,
@@ -46,7 +46,7 @@ func (dbHandler DBHandler) CreateComment(comment Comment) error {
 }
 
 func (dbHandler DBHandler) DeleteComment(comment Comment) error {
-	//TODO: check if the comment belongs to the logged-in user
+	//! // FIXME: check if the comment belongs to the logged-in user
 	statement := `DELETE FROM Comments WHERE Comment_ID = ?`
 	_, err := dbHandler.DB.Exec(statement, comment.CommentID)
 	if err != nil {
