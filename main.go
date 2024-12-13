@@ -48,6 +48,8 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		RenderTemplate(w, templates["login"], nil)
 	case "/login":
 		handl.LoginHandler(w, r)
+	case "/signup":
+		handl.RegisterHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
