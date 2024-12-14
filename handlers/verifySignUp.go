@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"net"
 	re "regexp"
+	"strings"
+	"unicode"
 )
 
 const (
@@ -16,6 +18,9 @@ const (
 
 	MinPasswordLength = 8
 	MaxPasswordLength = 128
+
+	MinNameLength = 1
+	MaxNameLength = 50
 )
 
 // ============================================================
@@ -70,8 +75,26 @@ func VerifySignUpPassword(password string) error {
 	return nil
 }
 
-// TODO: Create VerifySignUpName
-//? This function will validate the first name and last name when signing up
+func VerifyName(name string) error {
+	name = strings.TrimSpace(name)
+
+	if name == "" {
+		return fmt.Errorf("name cannot be empty or only spaces")
+	}
+
+	if len(name) < MinNameLength || len(name) > MaxNameLength {
+		return fmt.Errorf("name must be between %d and %d characters long", MinNameLength, MaxNameLength)
+	}
+
+	// Check if all characters are valid
+	for _, char := range name {
+		if !(unicode.IsLetter(char) || unicode.IsDigit(char) || char == ' ' || char == '-' || char == '\'') {
+			return fmt.Errorf("name contains invalid characters")
+		}
+	}
+
+	return nil
+}
 
 // TODO: Create VerifySignUpDateOfBirth
 //? This function will validate the date of birth when signing up
