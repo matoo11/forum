@@ -3,7 +3,6 @@ package models
 import (
 	"database/sql"
 	"fmt"
-	"log"
 	"time"
 )
 
@@ -20,40 +19,71 @@ type CommentLike struct {
 	IsActive        int
 }
 
-func (dbHandler DBHandler) AddCommentLike(commentLike CommentLike) error {
-	var commentLikeValue bool
-	statement := `SELECT Comment_Like 
-              FROM Comment_Likes 
-              WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ?`
-	err := dbHandler.DB.QueryRow(statement,
-		commentLike.UserID,
-		commentLike.PostID,
-		commentLike.CommentID,
-	).Scan(&commentLikeValue)
+func (dbHandler DBHandler) AddCommentLikeOrDislike(userID, postID, commentID int, like bool) error {
+	currentTime := time.Now()
+	formattedCurrentTime := currentTime.Format("2006-01-02 15:04:05")
+
+	db, err := OpenDB()
+	if err != nil {
+		return fmt.Errorf("failed to open DB: %v", err)
+	}
+	defer db.Close()
+
+	var commentLikeValue *bool
+
+	statement := `SELECT Comment_Like FROM Comment_Likes WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ?`
+	err = db.QueryRow(statement, userID, postID, commentID).Scan(&commentLikeValue)
 
 	if err != nil {
 		if err == sql.ErrNoRows {
-			//! //FIXME : insert commentLike into the DB
-			fmt.Println("No comment like found")
+			insertStatement := `INSERT INTO Comment_Likes 
+								(Comment_Like, 
+								User_ID, 
+								Post_ID, 
+								Comment_ID, 
+								Created_By_ID, 
+								Creation_Time, 
+								Last_Updated_By_ID, 
+								Last_Updated_Time) 
+								VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+			_, err := db.Exec(insertStatement, like, userID, postID, commentID, userID, formattedCurrentTime, userID, formattedCurrentTime)
+			if err != nil {
+				return fmt.Errorf("failed to insert Comment_Like: %v", err)
+			}
 		} else {
-			log.Fatal(err) // Handle other errors
+			return fmt.Errorf("failed to query Comment_Likes: %v", err)
 		}
 	} else {
-		//! //FIXME : if nil or dislike --> like || like --> nil
-		fmt.Printf("Comment Like value: %v\n", commentLikeValue)
+		if commentLikeValue == nil || *commentLikeValue != like {
+			updateStatement := `UPDATE Comment_Likes SET 
+								Comment_Like = ?,
+								Last_Updated_By_ID = ?,
+								Last_Updated_Time = ?
+								WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ?`
+			_, err := db.Exec(updateStatement, like, userID, formattedCurrentTime, userID, postID, commentID)
+			if err != nil {
+				return fmt.Errorf("failed to update Comment_Like: %v", err)
+			}
+		} else {
+			updateStatement := `UPDATE Comment_Likes SET 
+								Comment_Like = NULL, 
+								Last_Updated_By_ID = ?, 
+								Last_Updated_Time = ? 
+								WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ?`
+			_, err := db.Exec(updateStatement, userID, formattedCurrentTime, userID, postID, commentID)
+			if err != nil {
+				return fmt.Errorf("failed to reset Comment_Like: %v", err)
+			}
+		}
 	}
 
-	// statement = `INSERT INTO Comment_Likes
-	// 	(
-	//         Comment_Text,
-	//         Post_ID,
-	//         Created_By_ID,
-	//         Creation_Time,
-	//         Last_Updated_By_ID,
-	//         Last_Updated_Time,
-	//     )
-	//     VALUES (?, ?, ?, ?, ?, ?)`
 	return nil
 }
 
-//TODO: Creat AddCommentDislike method
+func (dbHandler DBHandler) AddCommentLike(userID, postID, commentID int) error {
+	return dbHandler.AddCommentLikeOrDislike(userID, postID, commentID, true)
+}
+
+func (dbHandler DBHandler) AddCommentDislike(userID, postID, commentID int) error {
+	return dbHandler.AddCommentLikeOrDislike(userID, postID, commentID, false)
+}
