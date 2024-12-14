@@ -16,17 +16,18 @@ type Post struct {
 }
 
 func (dbHandler DBHandler) CreatePost(post Post) error {
-	statement := `INSERT INTO Posts 
-		(
-            Post_Text, 
-            User_ID, 
-            Image_ID, 
-            Created_By_ID, 
-            Creation_Time, 
-            Last_Updated_By_ID, 
-            Last_Updated_Time, 
-        ) 
-        VALUES (?, ?, ?, ?, ?, ?, ?)`
+	statement := `INSERT INTO Posts
+    (
+        Post_Text,
+        User_ID,
+        Image_ID,
+        Created_By_ID,
+        Creation_Time,
+        Last_Updated_By_ID,
+        Last_Updated_Time
+    )
+	VALUES
+    (?, ?, ?, ?, ?, ?, ?)`
 
 	formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
 
