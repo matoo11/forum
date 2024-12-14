@@ -5,6 +5,7 @@ import (
 	"net"
 	re "regexp"
 	"strings"
+	"time"
 	"unicode"
 )
 
@@ -21,6 +22,8 @@ const (
 
 	MinNameLength = 1
 	MaxNameLength = 50
+
+	MinAge = 13
 )
 
 // ============================================================
@@ -86,7 +89,6 @@ func VerifyName(name string) error {
 		return fmt.Errorf("name must be between %d and %d characters long", MinNameLength, MaxNameLength)
 	}
 
-	// Check if all characters are valid
 	for _, char := range name {
 		if !(unicode.IsLetter(char) || unicode.IsDigit(char) || char == ' ' || char == '-' || char == '\'') {
 			return fmt.Errorf("name contains invalid characters")
@@ -96,8 +98,18 @@ func VerifyName(name string) error {
 	return nil
 }
 
-// TODO: Create VerifySignUpDateOfBirth
-//? This function will validate the date of birth when signing up
+func VerifyDateOfBirth(dob time.Time) error {
+	age, err := CalculateAge(dob)
+	if err != nil {
+		return err
+	}
+
+	if age < MinAge {
+		return fmt.Errorf("user must be at least %d years old", MinAge)
+	}
+
+	return nil
+}
 
 // ============================================================
 //                   Helper Functions
@@ -141,4 +153,16 @@ func VerifyDomainRecords(domain string) error {
 	}
 
 	return nil
+}
+
+func CalculateAge(dob time.Time) (int, error) {
+	currentTime := time.Now()
+	if dob.After(currentTime) {
+		return 0, fmt.Errorf("date of birth cannot be in the future")
+	}
+
+	ageDuration := currentTime.Sub(dob)
+	age := int(ageDuration.Hours() / 24 / 365.25)
+
+	return age, nil
 }
