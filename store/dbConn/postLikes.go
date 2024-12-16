@@ -1,8 +1,9 @@
-package models
+package dbConn
 
 import (
 	"database/sql"
 	"fmt"
+	"forum/store/dbHandler"
 	"time"
 )
 
@@ -18,20 +19,14 @@ type PostLike struct {
 	IsActive        int
 }
 
-func (dbHandler DBHandler) AddPostLikeOrDislike(userID, postID int, like bool) error {
+func AddPostLikeOrDislike(userID, postID int, like bool) error {
 
 	currentTime := time.Now()
 	formattedCurrentTime := currentTime.Format("2006-01-02 15:04:05")
 
-	db, err := OpenDB()
-	if err != nil {
-		return fmt.Errorf("failed to open DB: %v", err)
-	}
-	defer db.Close()
-
 	var postLikeValue *bool
 	statement := `SELECT Post_Like FROM Post_Likes WHERE User_ID = ? AND Post_ID = ?`
-	err = db.QueryRow(statement, userID, postID).Scan(&postLikeValue)
+	err := dbHandler.DB.QueryRow(statement, userID, postID).Scan(&postLikeValue)
 
 	if err != nil {
 		if err == sql.ErrNoRows {
@@ -44,7 +39,7 @@ func (dbHandler DBHandler) AddPostLikeOrDislike(userID, postID int, like bool) e
 								Last_Updated_By_ID, 
 								Last_Updated_Time) 
 								VALUES (?, ?, ?, ?, ?, ?, ?)`
-			_, err := db.Exec(insertStatement, like, userID, postID, userID, formattedCurrentTime, userID, formattedCurrentTime)
+			_, err := dbHandler.DB.Exec(insertStatement, like, userID, postID, userID, formattedCurrentTime, userID, formattedCurrentTime)
 			if err != nil {
 				return fmt.Errorf("failed to insert Post_Like: %v", err)
 			}
@@ -59,7 +54,7 @@ func (dbHandler DBHandler) AddPostLikeOrDislike(userID, postID int, like bool) e
 								Last_Updated_By_ID = ?,
 								Last_Updated_Time = ?
 								WHERE User_ID = ?`
-			_, err := db.Exec(updateStatement, like, userID, formattedCurrentTime, userID)
+			_, err := dbHandler.DB.Exec(updateStatement, like, userID, formattedCurrentTime, userID)
 			if err != nil {
 				return fmt.Errorf("failed to update Post_Like: %v", err)
 			}
@@ -70,7 +65,7 @@ func (dbHandler DBHandler) AddPostLikeOrDislike(userID, postID int, like bool) e
 								Last_Updated_By_ID = ?, 
 								Last_Updated_Time = ? 
 								WHERE User_ID = ?`
-			_, err := db.Exec(updateStatement, userID, formattedCurrentTime, userID)
+			_, err := dbHandler.DB.Exec(updateStatement, userID, formattedCurrentTime, userID)
 			if err != nil {
 				return fmt.Errorf("failed to reset Post_Like: %v", err)
 			}
@@ -80,10 +75,10 @@ func (dbHandler DBHandler) AddPostLikeOrDislike(userID, postID int, like bool) e
 	return nil
 }
 
-func (dbHandler DBHandler) AddPostLike(userID, postID int) error {
-	return dbHandler.AddPostLikeOrDislike(userID, postID, true)
+func AddPostLike(userID, postID int) error {
+	return AddPostLikeOrDislike(userID, postID, true)
 }
 
-func (dbHandler DBHandler) AddPostDislike(userID, postID int) error {
-	return dbHandler.AddPostLikeOrDislike(userID, postID, false)
+func AddPostDislike(userID, postID int) error {
+	return AddPostLikeOrDislike(userID, postID, false)
 }

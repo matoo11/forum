@@ -1,6 +1,7 @@
-package models
+package dbConn
 
 import (
+	"forum/store/dbHandler"
 	"log"
 	"time"
 )
@@ -16,7 +17,7 @@ type Comment struct {
 	IsActive        int
 }
 
-func (dbHandler DBHandler) CreateComment(comment Comment) error {
+func CreateComment(comment Comment) error {
 	statement := `INSERT INTO Comments 
 		( 
             Comment_Text, 
@@ -45,7 +46,7 @@ func (dbHandler DBHandler) CreateComment(comment Comment) error {
 	return nil
 }
 
-func (dbHandler DBHandler) DeleteComment(comment Comment) error {
+func DeleteComment(comment Comment) error {
 	//! // FIXME: check if the comment belongs to the logged-in user
 	statement := `DELETE FROM Comments WHERE Comment_ID = ?`
 	_, err := dbHandler.DB.Exec(statement, comment.CommentID)

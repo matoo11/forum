@@ -1,14 +1,10 @@
-package models
+package dbConn
 
 import (
-	"database/sql"
+	"forum/store/dbHandler"
 	"log"
 	"time"
 )
-
-type DBHandler struct {
-	DB *sql.DB
-}
 
 type User struct {
 	UserID                    int
@@ -25,7 +21,7 @@ type User struct {
 
 //! // FIXME: Add Is_Active condition in all statements
 
-func (dbHandler DBHandler) CreateUser(user User) {
+func CreateUser(user User) {
 	statement := `INSERT INTO Users 
 (
     User_Name, 
@@ -48,7 +44,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?)`
 	}
 }
 
-func (dbHandler DBHandler) GetUserByID(userID int) User {
+func GetUserByID(userID int) User {
 	statement := "SELECT * FROM Users WHERE User_ID = (?)"
 	userData, err := dbHandler.DB.Query(statement, userID)
 	if err != nil {
@@ -65,8 +61,8 @@ func (dbHandler DBHandler) GetUserByID(userID int) User {
 	return user
 }
 
-func (dbHandler DBHandler) UpdateUser(userID int) {
-	user := dbHandler.GetUserByID(userID) // temp
+func UpdateUser(userID int) {
+	user := GetUserByID(userID) // temp
 	//! // FIXME: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
@@ -82,7 +78,7 @@ func (dbHandler DBHandler) UpdateUser(userID int) {
 	}
 }
 
-func (dbHandler DBHandler) DeleteUser(userID int) {
+func DeleteUser(userID int) {
 	statement := `DELETE FROM Users WHERE User_ID = ?`
 	_, err := dbHandler.DB.Exec(statement, userID)
 	if err != nil {

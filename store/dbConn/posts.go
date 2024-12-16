@@ -1,6 +1,7 @@
-package models
+package dbConn
 
 import (
+	"forum/store/dbHandler"
 	"time"
 )
 
@@ -15,7 +16,7 @@ type Post struct {
 	IsActive        int
 }
 
-func (dbHandler DBHandler) CreatePost(post Post) error {
+func CreatePost(post Post) error {
 	statement := `INSERT INTO Posts
     (
         Post_Text,
@@ -48,7 +49,7 @@ func (dbHandler DBHandler) CreatePost(post Post) error {
 	return nil
 }
 
-func (dbHandler DBHandler) CreatePostWithImage(post Post) error {
+func CreatePostWithImage(post Post) error {
 	//! // FIXME: CreateImage Method
 	statement := `INSERT INTO Posts 
 		(

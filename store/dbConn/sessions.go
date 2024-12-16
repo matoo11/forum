@@ -1,6 +1,7 @@
-package models
+package dbConn
 
 import (
+	"forum/store/dbHandler"
 	"log"
 	"time"
 
@@ -18,7 +19,7 @@ type Session struct {
 	IsActive        int //! // FIXME: shouldn't we make it a bool ?
 }
 
-func (dbHandler DBHandler) CreateSession(userID int) error {
+func CreateSession(userID int) error {
 	statement := `INSERT INTO Sessions 
 	(
 		Session_ID, 

@@ -1,11 +1,12 @@
-package models
+package dbConn
 
 import (
 	"fmt"
+	"forum/store/dbHandler"
 	"log"
 )
 
-func (dbHandler DBHandler) SignIn(usernameInput, passwordInput string) error {
+func SignIn(usernameInput, passwordInput string) error {
 	var statement string
 
 	//check if username exits in the database
@@ -44,13 +45,13 @@ func (dbHandler DBHandler) SignIn(usernameInput, passwordInput string) error {
 	//! // FIXME: Search for how to match the existing session in the DB with the browser session + Cookies
 
 	//check if the passwordInput match the password of the existing usernameInput
-	user := dbHandler.GetUserByID(userID)
+	user := GetUserByID(userID)
 	if passwordInput != user.Password {
 		return fmt.Errorf("password is incorrect")
 	}
 
 	//create a session for the user
-	dbHandler.CreateSession(userID)
+	CreateSession(userID)
 
 	return nil
 }
