@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"net"
 	re "regexp"
+	"strings"
+	"time"
+	"unicode"
 )
 
 const (
@@ -16,6 +19,11 @@ const (
 
 	MinPasswordLength = 8
 	MaxPasswordLength = 128
+
+	MinNameLength = 2
+	MaxNameLength = 50
+
+	MinAge = 13
 )
 
 // ============================================================
@@ -70,11 +78,38 @@ func VerifySignUpPassword(password string) error {
 	return nil
 }
 
-// TODO: Create VerifySignUpName
-//? This function will validate the first name and last name when signing up
+func VerifyName(name string) error {
+	name = strings.TrimSpace(name)
 
-// TODO: Create VerifySignUpDateOfBirth
-//? This function will validate the date of birth when signing up
+	if name == "" {
+		return fmt.Errorf("name cannot be empty or only spaces")
+	}
+
+	if len(name) < MinNameLength || len(name) > MaxNameLength {
+		return fmt.Errorf("name must be between %d and %d characters long", MinNameLength, MaxNameLength)
+	}
+
+	for _, char := range name {
+		if !(unicode.IsLetter(char) || unicode.IsDigit(char) || char == ' ' || char == '-' || char == '\'') {
+			return fmt.Errorf("name contains invalid characters")
+		}
+	}
+
+	return nil
+}
+
+func VerifyDateOfBirth(dob time.Time) error {
+	age, err := CalculateAge(dob)
+	if err != nil {
+		return err
+	}
+
+	if age < MinAge {
+		return fmt.Errorf("user must be at least %d years old", MinAge)
+	}
+
+	return nil
+}
 
 // ============================================================
 //                   Helper Functions
@@ -118,4 +153,16 @@ func VerifyDomainRecords(domain string) error {
 	}
 
 	return nil
+}
+
+func CalculateAge(dob time.Time) (int, error) {
+	currentTime := time.Now()
+	if dob.After(currentTime) {
+		return 0, fmt.Errorf("date of birth cannot be in the future")
+	}
+
+	ageDuration := currentTime.Sub(dob)
+	age := int(ageDuration.Hours() / 24 / 365.25)
+
+	return age, nil
 }
