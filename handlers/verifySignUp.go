@@ -20,7 +20,7 @@ const (
 	MinPasswordLength = 8
 	MaxPasswordLength = 128
 
-	MinNameLength = 1
+	MinNameLength = 2
 	MaxNameLength = 50
 
 	MinAge = 13
