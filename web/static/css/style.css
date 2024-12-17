@@ -82,3 +82,65 @@ button{
     border-radius: 5px;
     cursor: pointer;
 }
+
+.welcomePage {
+    font-family: Arial, sans-serif;
+    height: auto;
+    width: auto;
+    text-align: center;
+    background-color: rgba(255,255,255,0.13);
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.1);
+    padding: 50px 35px;
+}
+
+.welcomePage h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #4CAF50;
+}
+
+.welcomePage p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease,transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #32CD32;
+    color: #000000;
+    box-shadow: 0 0 8px #32CD32, 0 0 15px #32CD32;
+    transform: scale(1.05)
+}
+
+.btn-logout {
+    background-color: #ff3b3b;
+    color: #ffffff;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #e33333;
+    color: #000000;
+    box-shadow: 0 0 8px #e33333, 0 0 15px #e33333;
+    transform: scale(1.05);
+}
+

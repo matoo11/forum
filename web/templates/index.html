@@ -2,12 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link href="css/style.css" rel="stylesheet">
+    <title>Index Page</title>
+
 </head>
 <body>
-    
+
+<div class="welcomePage">
+    {{if .Username}}
+        <!-- User page -->
+        <h2>Welcome, {{.Username}}!</h2>
+        <p>You are successfully logged in.</p>
+        <a href="/logout" class="btn btn-logout">Logout</a>
+    {{else}}
+        <!-- Guest page -->
+        <h2>Welcome Guest</h2>
+        <p>Please log in to access your account.</p>
+        <a href="/login" class="btn">Login</a>
+    {{end}}
+</div>
+
 </body>
 </html>
-
-<!-- //TODO: Create home page similar to reddit -->
