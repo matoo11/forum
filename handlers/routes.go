@@ -21,7 +21,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 	switch r.URL.Path {
 	case "/":
-		RenderTemplate(w, templates["login"], nil)
+		RenderTemplate(w, templates["index"], nil)
 	case "/login":
 		LoginHandler(w, r)
 	case "/signup":

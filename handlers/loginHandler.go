@@ -8,13 +8,28 @@ import (
 )
 
 func LoginHandler(w http.ResponseWriter, r *http.Request) {
-	username := r.FormValue("username")
-	passowrd := r.FormValue("password")
-
-	if err := dbConn.SignIn(username, passowrd); err != nil {
-		w.Write([]byte(err.Error()))
+	if r.Method == http.MethodGet {
+		RenderTemplate(w, templates["login"], nil)
 		return
 	}
 
-	w.Write([]byte(username))
+	if r.Method == http.MethodPost {
+		username := r.FormValue("username")
+		password := r.FormValue("password")
+
+		if err := dbConn.SignIn(username, password); err != nil {
+			http.Error(w, "Invalid username or password", http.StatusUnauthorized)
+			return
+		}
+
+		data := struct {
+			Username string
+		}{
+			Username: username,
+		}
+
+		RenderTemplate(w, templates["index"], data)
+	} else {
+		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
+	}
 }
