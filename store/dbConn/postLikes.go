@@ -16,7 +16,7 @@ type PostLike struct {
 	CreationTime    time.Time
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
-	IsActive        int
+	IsActive        bool
 }
 
 func AddPostLikeOrDislike(userID, postID int, like bool) error {
