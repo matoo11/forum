@@ -1,47 +1,56 @@
 package dbConn
 
 import (
+	"fmt"
 	"forum/store/dbHandler"
 	"log"
 	"time"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
 type User struct {
 	UserID                    int
 	Username, Password, Email string
 	FirstName, LastName       string
-	DateOfBirth               time.Time
+	DateOfBirth               *time.Time
 	UserRoleID                int
 	CreatedByID               int
 	CreationTime              time.Time
 	LastUpdatedByID           int
 	LastUpdatedTime           time.Time
-	IsActive                  int //! // FIXME: shouldn't we make it a bool ?
+	IsActive                  bool
 }
 
 //! // FIXME: Add Is_Active condition in all statements
 
-func CreateUser(user User) {
-	statement := `INSERT INTO Users 
-(
-    User_Name, 
-    Password, 
-    Email, 
-    First_Name, 
-    Last_Name, 
-    Date_Of_Birth,  
-    Created_By_ID,
-    Creation_Time, 
-    Last_Updated_By_ID, 
-    Last_Updated_Time
-)
-VALUES (?,?,?,?,?,?,?,?,?,?)`
-	//TODO: Check Created_By_ID later
-	currentTime := time.Now().Format("2006-01-02 15:04:05")
-	_, err := dbHandler.DB.Exec(statement, user.Username, user.Password, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime)
+func CreateUser(user User) error {
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("failed to hash password: %v", err)
 	}
+
+	statement := `INSERT INTO Users 
+        (User_Name, 
+		Password, 
+		Email, 
+		First_Name, 
+		Last_Name, 
+		Date_Of_Birth, 
+		Created_By_ID, 
+		Creation_Time, 
+		Last_Updated_By_ID, 
+		Last_Updated_Time)
+        VALUES (?,?,?,?,?,?,?,?,?,?)`
+
+	currentTime := time.Now().Format("2006-01-02 15:04:05")
+
+	_, err = dbHandler.DB.Exec(statement, user.Username, hashedPassword, user.Email, user.FirstName, user.LastName, user.DateOfBirth, 1, currentTime, 1, currentTime)
+	if err != nil {
+		return fmt.Errorf("failed to create user: %v", err)
+	}
+
+	return nil
 }
 
 func GetUserByID(userID int) User {
