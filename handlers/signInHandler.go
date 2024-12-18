@@ -10,46 +10,62 @@ import (
 )
 
 func SignInHandler(w http.ResponseWriter, r *http.Request) {
-	username := r.FormValue("username")
-	password := r.FormValue("password")
-
-	if username == "" || password == "" {
-		http.Error(w, "Username and password are required", http.StatusBadRequest)
+	if r.Method == http.MethodGet {
+		RenderTemplate(w, templates["login"], nil)
 		return
 	}
 
-	user, err := dbConn.VerifyUserPassword(username, password)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusUnauthorized)
-		return
+	if r.Method == http.MethodPost {
+		username := r.FormValue("username")
+		password := r.FormValue("password")
+
+		if username == "" || password == "" {
+			http.Error(w, "Username and password are required", http.StatusBadRequest)
+			return
+		}
+	
+		user, err := dbConn.VerifyUserPassword(username, password)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusUnauthorized)
+			return
+		}
+	
+		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
+		if err != nil {
+			http.Error(w, "Failed to delete inactive sessions", http.StatusInternalServerError)
+			return
+		}
+	
+		session, err := dbConn.GetActiveSessionForUser(user.UserID)
+		if err != nil {
+			fmt.Println(err)
+			http.Error(w, "Failed to check active session", http.StatusInternalServerError)
+			return
+		}
+	
+		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
+			dbConn.DeleteSession(session.SessionID)
+		}
+	
+		sessionID, err := dbConn.CreateSession(user.UserID)
+		if err != nil {
+			http.Error(w, "Failed to create session", http.StatusInternalServerError)
+			return
+		}
+	
+		SetSessionHandler(w, sessionID)
+
+		data := struct {
+			Username string
+		}{
+			Username: username,
+		}
+
+		RenderTemplate(w, templates["index"], data)
+	} else {
+		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
 
-	err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
-	if err != nil {
-		http.Error(w, "Failed to delete inactive sessions", http.StatusInternalServerError)
-		return
-	}
-
-	session, err := dbConn.GetActiveSessionForUser(user.UserID)
-	if err != nil {
-		fmt.Println(err)
-		http.Error(w, "Failed to check active session", http.StatusInternalServerError)
-		return
-	}
-
-	if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
-		dbConn.DeleteSession(session.SessionID)
-	}
-
-	sessionID, err := dbConn.CreateSession(user.UserID)
-	if err != nil {
-		http.Error(w, "Failed to create session", http.StatusInternalServerError)
-		return
-	}
-
-	SetSessionHandler(w, sessionID)
-
-	RenderTemplate(w, templates["index"], nil)
 }
 
 func SetSessionHandler(w http.ResponseWriter, sessionID string) {
