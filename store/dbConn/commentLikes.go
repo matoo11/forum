@@ -17,7 +17,7 @@ type CommentLike struct {
 	CreationTime    time.Time
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
-	IsActive        int
+	IsActive        bool
 }
 
 func AddCommentLikeOrDislike(userID, postID, commentID int, like bool) error {

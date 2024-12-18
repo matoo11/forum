@@ -7,7 +7,10 @@
 
 </head>
 <body>
-
+    <form action="/signout" method="post">
+        <button type="submit" value="Submit">Log Out</button>
+    </form>  
+    
 <div class="welcomePage">
     {{if .Username}}
         <!-- User page -->
@@ -21,6 +24,7 @@
         <a href="/login" class="btn">Login</a>
     {{end}}
 </div>
+
 
 </body>
 </html>

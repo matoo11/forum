@@ -13,7 +13,7 @@ type Post struct {
 	CreationTime    time.Time
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
-	IsActive        int
+	IsActive        bool
 }
 
 func CreatePost(post Post) error {

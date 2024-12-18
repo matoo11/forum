@@ -14,7 +14,7 @@ type Comment struct {
 	CreationTime    time.Time
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
-	IsActive        int
+	IsActive        bool
 }
 
 func CreateComment(comment Comment) error {
