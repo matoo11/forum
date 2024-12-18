@@ -7,6 +7,15 @@ import (
 )
 
 func SignOutHandler(w http.ResponseWriter, r *http.Request) {
+	cookie, err := r.Cookie("session_id")
+	if err == nil {
+		err := dbConn.DeleteSession(cookie.Value)
+		if err != nil {
+			http.Error(w, "Failed to delete session", http.StatusInternalServerError)
+			return
+		}
+	}
+	
 	http.SetCookie(w, &http.Cookie{
 		Name:     "session_id",
 		Value:    "",
@@ -16,13 +25,5 @@ func SignOutHandler(w http.ResponseWriter, r *http.Request) {
 		Secure:   false,
 	})
 
-	cookie, err := r.Cookie("session_id")
-	if err == nil {
-		err := dbConn.DeleteSession(cookie.Value)
-		if err != nil {
-			http.Error(w, "Failed to delete session", http.StatusInternalServerError)
-			return
-		}
-	}
 	http.Redirect(w, r, "/", http.StatusFound)
 }
