@@ -22,10 +22,12 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/":
 		RenderTemplate(w, templates["login"], nil)
-	case "/login":
-		LoginHandler(w, r)
+	case "/signin":
+		SignInHandler(w, r)
 	case "/signup":
 		RegisterHandler(w, r)
+	case "/signout":
+		SignOutHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
