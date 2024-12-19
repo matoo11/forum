@@ -26,6 +26,32 @@ const (
 	MinAge = 13
 )
 
+//! // BUG: Need to Check for existing Entries in the DB
+//? Need to Check if a Username or Email already exist inside of the DB
+
+// ============================================================
+//                   Master Function
+// ============================================================
+
+func VerifyUserInfo(userInfo RegisterRequest) error {
+	verifications := []func() error{
+		func() error { return VerifyUsername(userInfo.Username) },
+		func() error { return VerifyEmail(userInfo.Email) },
+		func() error { return VerifyPassword(userInfo.Password) },
+		func() error { return VerifyName(userInfo.FirstName) },
+		func() error { return VerifyName(userInfo.LastName) },
+		func() error { return VerifyDateOfBirth(userInfo.DateOfBirth) },
+	}
+
+	for _, verify := range verifications {
+		if err := verify(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ============================================================
 //                   Main Functions
 // ============================================================
