@@ -200,4 +200,16 @@ button{
     flex-direction: column;
 }
 
+.feedback {
+    display: flex;
+    flex-direction: column;
+    grid-column: span 2;
+    grid-gap: 10px;
+    text-align: center;
+    color: green;
+  }
+
+  .feedback .error {
+    color: red;
+  }
 

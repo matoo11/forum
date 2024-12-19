@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Design by foolishdeveloper.com -->
-    <title>Glassmorphism login Form Tutorial in html css</title>
+
+    <title>Forum Sign Up</title>
  
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -10,14 +10,36 @@
     <link href="css/style.css" rel="stylesheet">
     
 </head>
+
 <body>
+    <!-- Background Shapes Section -->
     <div class="background">
         <div class="shape"></div>
         <div class="shape"></div>
     </div>
+
+    <!-- =================== -->
+    <!-- Signup Form Section -->
+    <!-- =================== -->
     <form action="/signup" method="post" class="signup-form">
         <h3>Sign up</h3>
 
+        <!-- ---------------- -->
+        <!-- Feedback Section -->
+        <!-- ---------------- -->
+        <div class="feedback">
+            {{if .Feedback}}
+              {{if eq .FeedbackType "success"}}
+                <div class="feedback success">{{.Feedback}}</div>
+              {{else}}
+                <div class="feedback error">{{.Feedback}}</div>
+              {{end}}
+            {{end}}
+          </div>
+
+        <!-- ---------------- -->
+        <!-- Feedback Section -->
+        <!-- ---------------- -->
         <div class="form-group">
             <label for="username">Username</label>
             <input type="text" placeholder="Enter your username" id="username" name="username">
@@ -53,7 +75,9 @@
             <input type="date" id="dateOfBirth" name="dateOfBirth">
         </div>
 
+        <!-- Submit Button Section -->
         <button type="submit" value="Submit" class="btn btn-signup">Sign up</button>
     </form>
+
 </body>
 </html>
