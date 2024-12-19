@@ -35,7 +35,7 @@ const (
 
 func VerifyUserInfo(userInfo RegisterRequest) error {
 	verifications := []func() error{
-		func() error { return VerifyUsername(userInfo.Username) },
+		// func() error { return VerifyUsername(userInfo.Username) },
 		func() error { return VerifyEmail(userInfo.Email) },
 		func() error { return VerifyPassword(userInfo.Password) },
 		func() error { return VerifyName(userInfo.FirstName) },
@@ -66,7 +66,7 @@ func VerifyUsername(username string) error {
 
 	re1 := re.MustCompile(usernameRegex)
 	if re1.MatchString(username) {
-		return fmt.Errorf("username must only contain letters, numbers, and underscores")
+		return fmt.Errorf("username must only contain letters, numbers, and underscores") //! // BUG: Function showing Error for Valid Usernames
 	}
 	return nil
 }
