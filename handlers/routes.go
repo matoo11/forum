@@ -12,6 +12,7 @@ var templates = map[string]string{
 	"index": "./web/templates/index.html",
 	"error": "./web/templates/error.html",
 	"login": "./web/templates/login.html",
+	"signup": "./web/templates/signup.html",
 }
 
 func Handler(w http.ResponseWriter, r *http.Request) {
