@@ -30,7 +30,7 @@ const (
 //                   Main Functions
 // ============================================================
 
-func VerifySignUpUsername(username string) error {
+func VerifyUsername(username string) error {
 	if len(username) < MinUsernameLength {
 		return fmt.Errorf("username must be at least %d characters long", MinUsernameLength)
 	}
@@ -45,7 +45,7 @@ func VerifySignUpUsername(username string) error {
 	return nil
 }
 
-func VerifySignUpEmail(email string) error {
+func VerifyEmail(email string) error {
 	if len(email) > MaxEmailLength {
 		return fmt.Errorf("email must not exceed max length of %d characters", MaxEmailLength)
 	}
@@ -66,7 +66,7 @@ func VerifySignUpEmail(email string) error {
 	return nil
 }
 
-func VerifySignUpPassword(password string) error {
+func VerifyPassword(password string) error {
 	if len(password) < MinPasswordLength {
 		return fmt.Errorf("password must be at least %d characters long", MinPasswordLength)
 	}
