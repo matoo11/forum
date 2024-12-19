@@ -15,28 +15,45 @@
         <div class="shape"></div>
         <div class="shape"></div>
     </div>
-    <form action="/signup" method="post">
+    <form action="/signup" method="post" class="signup-form">
         <h3>Sign up</h3>
 
-        <label for="username">Username</label>
-        <input type="text" placeholder="Email or Phone" id="username" name="username">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" placeholder="Enter your username" id="username" name="username">
+        </div>
 
-        <label for="email">Email</label>
-        <input type="text" placeholder="Enter your Email" id="email" name="email">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" placeholder="Enter your Email" id="email" name="email">
+        </div>
 
-        <label for="firstName">First Name</label>
-        <input type="text" placeholder="Enter your First Name" id="firstName" name="firstName">
+        <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" placeholder="Enter your First Name" id="firstName" name="firstName">
+        </div>
 
-        <label for="lastName">Last Name</label>
-        <input type="text" placeholder="Enter your Last Name" id="lastName" name="lastName">
+        <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" placeholder="Enter your Last Name" id="lastName" name="lastName">
+        </div>
 
-        <label for="password">Password</label>
-        <input type="password" placeholder="Password" id="password" name="password">
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" placeholder="Password" id="password" name="password">
+        </div>
 
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" placeholder="Confirm Password" id="confirmPassword" name="confirmPassword">
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" placeholder="Confirm Password" id="confirmPassword" name="confirmPassword">
+        </div>
 
-        <button type="submit" value="Submit">Sign up</button>
+        <div class="form-group">
+            <label for="birthday">Birthday</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth">
+        </div>
+
+        <button type="submit" value="Submit" class="btn btn-signup">Sign up</button>
     </form>
 </body>
 </html>
