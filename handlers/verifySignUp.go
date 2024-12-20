@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"fmt"
+	"forum/store/dbHandler"
 	"net"
 	re "regexp"
 	"strings"
@@ -68,6 +69,16 @@ func VerifyUsername(username string) error {
 	if !re1.MatchString(username) {
 		return fmt.Errorf("username must only contain letters, numbers, and underscores")
 	}
+
+	exists, err := IsUsernameExists(username)
+	if err !=nil {
+		return err
+	}
+
+	if exists {
+		return fmt.Errorf("username already exists")
+	}
+
 	return nil
 }
 
@@ -87,6 +98,15 @@ func VerifyEmail(email string) error {
 
 	if err := VerifyDomainRecords(domain); err != nil {
 		return err
+	}
+
+	exists, err := IsEmailExists(email)
+	if err !=nil {
+		return err
+	}
+
+	if exists {
+		return fmt.Errorf("email already exists")
 	}
 
 	return nil
@@ -194,4 +214,22 @@ func CalculateAge(dob *time.Time) (int, error) {
 	age := int(ageDuration.Hours() / 24 / 365.25)
 
 	return age, nil
+}
+
+func IsUsernameExists(username string) (bool,error) {
+	var exists bool
+	err := dbHandler.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE User_Name = ?)", username).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("error checking username: %v", err)
+	}
+	return exists, nil
+}
+
+func IsEmailExists(email string) (bool,error) {
+	var exists bool
+	err := dbHandler.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE Email = ?)", email).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("error checking email: %v", err)
+	}
+	return exists, nil
 }
