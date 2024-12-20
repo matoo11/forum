@@ -27,9 +27,6 @@ const (
 	MinAge = 13
 )
 
-//! // BUG: Need to Check for existing Entries in the DB
-//? Need to Check if a Username or Email already exist inside of the DB
-
 // ============================================================
 //                   Master Function
 // ============================================================
@@ -165,7 +162,8 @@ func VerifyDateOfBirth(dob *time.Time) error {
 // ============================================================
 
 func VerifyEmailFormat(email string) error {
-	re := re.MustCompile(emailRegex)
+	re := re.MustCompile(emailRegex)//! // BUG: Need to Check for existing Entries in the DB
+	//? Need to Check if a Username or Email already exist inside of the DB
 	if !re.MatchString(email) {
 		return fmt.Errorf("invalid email format: %s", email)
 	}
