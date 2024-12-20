@@ -35,7 +35,7 @@ const (
 
 func VerifyUserInfo(userInfo RegisterRequest) error {
 	verifications := []func() error{
-		// func() error { return VerifyUsername(userInfo.Username) },
+		func() error { return VerifyUsername(userInfo.Username) },
 		func() error { return VerifyEmail(userInfo.Email) },
 		func() error { return VerifyPassword(userInfo.Password) },
 		func() error { return VerifyName(userInfo.FirstName) },
@@ -65,8 +65,8 @@ func VerifyUsername(username string) error {
 	}
 
 	re1 := re.MustCompile(usernameRegex)
-	if re1.MatchString(username) {
-		return fmt.Errorf("username must only contain letters, numbers, and underscores") //! // BUG: Function showing Error for Valid Usernames
+	if !re1.MatchString(username) {
+		return fmt.Errorf("username must only contain letters, numbers, and underscores")
 	}
 	return nil
 }
@@ -124,7 +124,10 @@ func VerifyName(name string) error {
 	return nil
 }
 
-func VerifyDateOfBirth(dob time.Time) error {
+func VerifyDateOfBirth(dob *time.Time) error {
+	if dob == nil {
+		return fmt.Errorf("date of birth cannot be empty")
+	}
 	age, err := CalculateAge(dob)
 	if err != nil {
 		return err
@@ -181,13 +184,13 @@ func VerifyDomainRecords(domain string) error {
 	return nil
 }
 
-func CalculateAge(dob time.Time) (int, error) {
+func CalculateAge(dob *time.Time) (int, error) {
 	currentTime := time.Now()
 	if dob.After(currentTime) {
 		return 0, fmt.Errorf("date of birth cannot be in the future")
 	}
 
-	ageDuration := currentTime.Sub(dob)
+	ageDuration := currentTime.Sub(*dob)
 	age := int(ageDuration.Hours() / 24 / 365.25)
 
 	return age, nil
