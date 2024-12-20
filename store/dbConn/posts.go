@@ -17,13 +17,13 @@ type Post struct {
 	IsActive        bool
 }
 
-func CreatePost() error {
-	post := Post{
-		PostText:    "asdfadsf",
-		UserID:      2,
-		ImageID:     12,
-		CreatedByID: 22,
-	}
+func CreatePost(post Post) error {
+	// post := Post{
+	// 	PostText:    "asdfadsf",
+	// 	UserID:      2,
+	// 	ImageID:     12,
+	// 	CreatedByID: 22,
+	// }
 	statement := `INSERT INTO Posts
     (
         Post_Text,
@@ -101,7 +101,6 @@ func DeletePost(post Post) error {
 	
 	_, err := dbHandler.DB.Exec(statement, post.PostID)
 	if err != nil {
-		fmt.Println("hello ")
 		return err
 	}
 	return nil
