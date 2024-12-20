@@ -2,18 +2,19 @@ package handlers
 
 import (
 	"fmt"
+	"forum/store/dbConn"
 	"net/http"
 	"time"
 )
 
 type RegisterRequest struct {
-	Username        string    
-	Email           string    
-	Password        string   
-	ConfirmPassword string    
-	FirstName       string    
-	LastName        string    
-	DateOfBirth     *time.Time 
+	Username        string
+	Email           string
+	Password        string
+	ConfirmPassword string
+	FirstName       string
+	LastName        string
+	DateOfBirth     *time.Time
 }
 
 // ============================================================
@@ -40,7 +41,12 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		// TODO: Need to Create a Function that will take the requestBody and return a User Struct Type
+		userInfo:= GenerateNewValidUser(requestBody)
+
+		if err= dbConn.CreateUser(userInfo); err!=nil {
+			http.Error(w, err.Error() , http.StatusInternalServerError)
+			return 
+		}
 
 		feedback := "Registration successful!"
 		RenderSignUpFeedback(w, feedback, "success")
@@ -52,6 +58,18 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 // ============================================================
 //                   Helper Functions
 // ============================================================
+
+func GenerateNewValidUser(requestInfo RegisterRequest) dbConn.User {
+	user := dbConn.User {
+		Username:    requestInfo.Username,
+		Password:    requestInfo.Password,
+		Email:       requestInfo.Email,
+		FirstName:   requestInfo.FirstName,
+		LastName:    requestInfo.LastName,
+		DateOfBirth: requestInfo.DateOfBirth,
+	}
+	return user
+}
 
 // ParseSignUpRequest extracts the sign-up request data from the "Front End"
 func ParseSignUpRequest(r *http.Request) (RegisterRequest, error) {
