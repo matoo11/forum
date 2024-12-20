@@ -1,7 +1,6 @@
 package dbConn
 
 import (
-	"fmt"
 	"forum/store/dbHandler"
 	"time"
 )
@@ -98,7 +97,7 @@ func CreatePostWithImage(post Post) error {
 // * Return: error
 func DeletePost(post Post) error {
 	statement := "DELETE FROM Posts WHERE Post_ID = ?"
-	
+
 	_, err := dbHandler.DB.Exec(statement, post.PostID)
 	if err != nil {
 		return err
