@@ -7,13 +7,13 @@ import (
 )
 
 type RegisterRequest struct {
-	Username        string    `json:"username"`
-	Email           string    `json:"email"`
-	Password        string    `json:"password"`
-	ConfirmPassword string    `json:"confirmPassword"`
-	FirstName       string    `json:"firstName"`
-	LastName        string    `json:"lastName"`
-	DateOfBirth     time.Time `json:"dateOfBirth"`
+	Username        string    
+	Email           string    
+	Password        string   
+	ConfirmPassword string    
+	FirstName       string    
+	LastName        string    
+	DateOfBirth     *time.Time 
 }
 
 // ============================================================
@@ -78,12 +78,15 @@ func ParseSignUpRequest(r *http.Request) (RegisterRequest, error) {
 	return requestBody, nil
 }
 
-func ConvertStringToDate(dateStr string) (time.Time, error) {
-	parsedDate, err := time.Parse("2006-01-02", dateStr)
-	if err != nil {
-		return time.Time{}, fmt.Errorf("invalid date format, expected YYYY-MM-DD: %s", dateStr)
+func ConvertStringToDate(dateStr string) (*time.Time, error) {
+	if dateStr != "" {
+		parsedDate, err := time.Parse("2006-01-02", dateStr)
+		if err != nil {
+			return &time.Time{}, fmt.Errorf("invalid date format, expected YYYY-MM-DD: %s", dateStr)
+		}
+		return &parsedDate, nil
 	}
-	return parsedDate, nil
+	return nil, nil
 }
 
 func RenderSignUpFeedback(w http.ResponseWriter, feedback string, feedbackType string) {
