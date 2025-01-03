@@ -1,9 +1,12 @@
 package dbConn
 
 import (
-	"forum/store/dbHandler"
+	"database/sql"
+	"fmt"
 	"log"
 	"time"
+
+	"forum/store/dbHandler"
 )
 
 type Comment struct {
@@ -39,6 +42,7 @@ func CreateComment(comment Comment) error {
 		comment.CreationTime,
 		comment.LastUpdatedByID,
 		comment.LastUpdatedTime,
+		comment.IsActive,
 	)
 	if err != nil {
 		return err
@@ -46,28 +50,76 @@ func CreateComment(comment Comment) error {
 	return nil
 }
 
-func DeleteComment(comment Comment) error {
-	//! // FIXME: check if the comment belongs to the logged-in user
-	statement := `DELETE FROM Comments WHERE Comment_ID = ?`
-	_, err := dbHandler.DB.Exec(statement, comment.CommentID)
+func DeleteComment(comment Comment, loggedInUserID int) error {
+	var createdByID int
+	statement := `SELECT Created_By_ID FROM Comments WHERE Comment_ID = ?`
+	err := dbHandler.DB.QueryRow(statement, comment.CommentID).Scan(&createdByID)
+	if err != nil {
+		return err
+	}
+	if createdByID != loggedInUserID {
+		return fmt.Errorf("you are not authorized to delete this comment")
+	}
+	statement = `DELETE FROM Comments WHERE Comment_ID = ?`
+	_, err = dbHandler.DB.Exec(statement, comment.CommentID)
 	if err != nil {
 		log.Fatal(err)
+		return err
 	}
+
 	return nil
 }
-
 //===================================================================================
+func GetCommentsByPostID(postID int) ([]Comment, error) {
+	var comments []Comment
 
-// TODO: Create a GetCommentsByPostID
-//? This method retrieves all comments for a specific post
-//* Parameter: postID - type int
-//* Return: comments - type []Comment
+	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
+		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
+		FROM Comments WHERE Post_ID = ?`
 
+	data, err := dbHandler.DB.Query(statement, postID)
+	if err != nil {
+		return nil, err
+	}
+	defer data.Close()
+
+	for data.Next() {
+		var comment Comment
+		err := data.Scan(&comment.CommentID, &comment.CommentText, &comment.PostID,
+			&comment.CreatedByID, &comment.CreationTime, &comment.LastUpdatedByID,
+			&comment.LastUpdatedTime, &comment.IsActive)
+		if err != nil {
+			return nil, err
+		}
+		comments = append(comments, comment)
+	}
+
+	if err := data.Err(); err != nil {
+		return nil, err
+	}
+
+	return comments, nil
+}
 //===================================================================================
+func GetCommentByID(ID int) (Comment, error) {
+	var comment Comment
 
-// TODO: Create a GetCommentByID
-//? This method retireves a specific comment by its ID
-//* Parameter: commentID - type int
-//* Return: comment - type Comment
+	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
+		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
+		FROM Comments WHERE Comment_ID = ?`
 
+	row := dbHandler.DB.QueryRow(statement, ID)
+
+	err := row.Scan(&comment.CommentID, &comment.CommentText, &comment.PostID,
+		&comment.CreatedByID, &comment.CreationTime, &comment.LastUpdatedByID,
+		&comment.LastUpdatedTime, &comment.IsActive)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return comment, nil
+		}
+		return comment, err
+	}
+
+	return comment, nil
+}
 //===================================================================================

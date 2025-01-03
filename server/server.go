@@ -2,9 +2,9 @@ package server
 
 import (
 	"fmt"
-	"forum/handlers"
 	"log"
 	"net/http"
+	"forum/handlers"
 )
 
 func StartServer() {
