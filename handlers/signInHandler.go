@@ -11,7 +11,7 @@ import (
 
 func SignInHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
-		RenderTemplate(w, templates["login"], nil)
+		RenderTemplate(w, templates["signin"], nil)
 		return
 	}
 
@@ -30,6 +30,7 @@ func SignInHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	
+		// Delete Expired Session for the User
 		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
 		if err != nil {
 			http.Error(w, "Failed to delete inactive sessions", http.StatusInternalServerError)
@@ -46,7 +47,8 @@ func SignInHandler(w http.ResponseWriter, r *http.Request) {
 		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
 			dbConn.DeleteSession(session.SessionID)
 		}
-	
+		
+		//! // BUG: Need to fix session creation where the session is being overwirted
 		sessionID, err := dbConn.CreateSession(user.UserID)
 		if err != nil {
 			http.Error(w, "Failed to create session", http.StatusInternalServerError)
@@ -68,6 +70,7 @@ func SignInHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
+//SetSessionHandler - will setup the cookie in the browser
 func SetSessionHandler(w http.ResponseWriter, sessionID string) {
 	http.SetCookie(w, &http.Cookie{
 		Name:     "session_id",
@@ -79,6 +82,7 @@ func SetSessionHandler(w http.ResponseWriter, sessionID string) {
 	})
 }
 
+//! Function is not being called
 func GetSessionHandler(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie("session_id")
 	if err != nil {

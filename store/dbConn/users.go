@@ -1,6 +1,7 @@
 package dbConn
 
 import (
+	"database/sql"
 	"fmt"
 	"forum/store/dbHandler"
 	"log"
@@ -53,25 +54,25 @@ func CreateUser(user User) error {
 	return nil
 }
 
-func GetUserByID(userID int) User {
+func GetUserByID(userID int) (User, error) {
 	statement := "SELECT * FROM Users WHERE User_ID = (?)"
-	userData, err := dbHandler.DB.Query(statement, userID)
-	if err != nil {
-		log.Fatal(err)
-	}
 	var user User
-
-	for userData.Next() {
-		err := userData.Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
-		if err != nil {
-			log.Fatal(err)
+	err := dbHandler.DB.QueryRow(statement, userID).Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return User{}, fmt.Errorf("user does not exist: %v", err)
 		}
+		return User{}, fmt.Errorf("failed to query user: %v", err)
 	}
-	return user
+
+	return user, nil
 }
 
-func UpdateUser(userID int) {
-	user := GetUserByID(userID) // temp
+func UpdateUser(userID int) error {
+	user, err := GetUserByID(userID) // temp
+	if err != nil {
+		return fmt.Errorf("failed to get the user: %v", err)
+	}
 	//! // FIXME: retrieve all user data from the front end
 
 	statement := `UPDATE Users SET
@@ -81,10 +82,11 @@ func UpdateUser(userID int) {
 	Last_Name = ?,
 	Date_Of_Birth = ?
 	WHERE User_ID = ?`
-	_, err := dbHandler.DB.Exec(statement, user.Username, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
+	_, err = dbHandler.DB.Exec(statement, user.Username, user.Email, user.FirstName, user.LastName, user.DateOfBirth, userID)
 	if err != nil {
 		log.Fatal(err)
 	}
+	return nil
 }
 
 func DeleteUser(userID int) {

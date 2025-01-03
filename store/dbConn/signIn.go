@@ -45,7 +45,10 @@ func SignIn(usernameInput, passwordInput string) error {
 	//! // FIXME: Search for how to match the existing session in the DB with the browser session + Cookies
 
 	//check if the passwordInput match the password of the existing usernameInput
-	user := GetUserByID(userID)
+	user,err := GetUserByID(userID)
+	if err != nil {
+		return fmt.Errorf("failed to get the user: %v", err)
+	}
 	if passwordInput != user.Password {
 		return fmt.Errorf("password is incorrect")
 	}
