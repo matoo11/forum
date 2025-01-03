@@ -11,7 +11,7 @@ var loadError error
 var templates = map[string]string{
 	"index": "./web/templates/index.html",
 	"error": "./web/templates/error.html",
-	"login": "./web/templates/login.html",
+	"signin": "./web/templates/signin.html",
 	"signup": "./web/templates/signup.html",
 }
 
