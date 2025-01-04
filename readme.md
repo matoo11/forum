@@ -1,6 +1,6 @@
 # Forum Project Structure
 
-## handlers package
+## `handlers package`
 The `handlers` package is responsible for managing user-related actions such as sign-in, 
 sign-out, sign-up, and user verification. It processes incoming HTTP requests and directs 
 them to the appropriate handler functions. These handlers handle authentication, input 
@@ -16,7 +16,7 @@ validation, session management, and error responses.
 
 ---
 
-## store package
+## `store package`
 The `store` package handles all interactions with the database, including establishing connections, 
 querying data, and performing CRUD (Create, Read, Update, Delete) operations. 
 
@@ -24,7 +24,7 @@ It abstracts the logic for managing user data, sessions, posts, and other entiti
 
 The package ensures data integrity and provides functions for managing database migrations and initialization.
 
-### store/dbConn package
+### `store/dbConn package`
 Responsible for establishing and managing the database connection,
 ensuring the application can interact with the database reliably.
 
@@ -38,7 +38,7 @@ ensuring the application can interact with the database reliably.
 | `CommentLikes` | Manages all operations related to comment likes (adding, removing, and retrieving) in the database.        |
 | `signin`       | Manages the sign-in process by comparing user input and existing sessions with the database.               |
 
-### store/dbHandler package
+### `store/dbHandler package`
 The `dbHandler` package manages the database connection and contains the actual SQLite database instance.
 
 | **File Name** | **Description**                                                                                                   |
