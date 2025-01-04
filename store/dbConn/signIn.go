@@ -11,7 +11,7 @@ import (
 // validates the password, and creates a session for the user if the authentication is successful.
 func SignIn(usernameInput, passwordInput string) error {
 	var statement string
-
+	// TODO: Need to Change Query to QueryRow
 	//check if username exits in the database
 	statement = "SELECT User_ID FROM Users WHERE User_Name = ?"
 	rows, err := dbHandler.DB.Query(statement, usernameInput)
