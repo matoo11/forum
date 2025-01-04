@@ -168,8 +168,8 @@ func VerifyDateOfBirth(dob *time.Time) error {
 // ============================================================
 
 func VerifyEmailFormat(email string) error {
-	re := re.MustCompile(emailRegex)//! // BUG: Need to Check for existing Entries in the DB
-	//? Need to Check if a Username or Email already exist inside of the DB
+	re := re.MustCompile(emailRegex)
+
 	if !re.MatchString(email) {
 		return fmt.Errorf("invalid email format: %s", email)
 	}
