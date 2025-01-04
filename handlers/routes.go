@@ -15,7 +15,7 @@ var templates = map[string]string{
 	"signup": "./web/templates/signup.html",
 }
 
-func Handler(w http.ResponseWriter, r *http.Request) {
+func MainHandler(w http.ResponseWriter, r *http.Request) {
 	if loadError != nil {
 		ErrorPage(w, http.StatusInternalServerError)
 		return
