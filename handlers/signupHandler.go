@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-type RegisterRequest struct {
+type SignupRequest struct {
 	Username        string
 	Email           string
 	Password        string
@@ -21,14 +21,16 @@ type RegisterRequest struct {
 //                   Main Functions
 // ============================================================
 
-func RegisterHandler(w http.ResponseWriter, r *http.Request) {
+// SignupHandler - Handles user sign-up by verifying the user's details,
+// creating a new user, and storing the user's information.
+func SignupHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		RenderTemplate(w, templates["signup"], nil)
 		return
 	}
 
 	if r.Method == http.MethodPost {
-		requestBody, err := ParseSignUpRequest(r)
+		requestBody, err := ParseSignupRequest(r)
 		if err != nil {
 			http.Error(w, "error parsing signup request", http.StatusBadRequest)
 			return
@@ -37,7 +39,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		err = VerifyUserInfo(requestBody)
 		if err != nil {
 			feedback := err.Error()
-			RenderSignUpFeedback(w, feedback, "error")
+			RenderSignupFeedback(w, feedback, "error")
 			return
 		}
 
@@ -49,7 +51,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		feedback := "Registration successful!"
-		RenderSignUpFeedback(w, feedback, "success")
+		RenderSignupFeedback(w, feedback, "success")
 	} else {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
@@ -59,7 +61,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 //                   Helper Functions
 // ============================================================
 
-func GenerateNewValidUser(requestInfo RegisterRequest) dbConn.User {
+func GenerateNewValidUser(requestInfo SignupRequest) dbConn.User {
 	user := dbConn.User {
 		Username:    requestInfo.Username,
 		Password:    requestInfo.Password,
@@ -72,8 +74,8 @@ func GenerateNewValidUser(requestInfo RegisterRequest) dbConn.User {
 }
 
 // ParseSignUpRequest extracts the sign-up request data from the "Front End"
-func ParseSignUpRequest(r *http.Request) (RegisterRequest, error) {
-	var requestBody RegisterRequest
+func ParseSignupRequest(r *http.Request) (SignupRequest, error) {
+	var requestBody SignupRequest
 
 	err := r.ParseForm()
 	if err != nil {
@@ -107,7 +109,7 @@ func ConvertStringToDate(dateStr string) (*time.Time, error) {
 	return nil, nil
 }
 
-func RenderSignUpFeedback(w http.ResponseWriter, feedback string, feedbackType string) {
+func RenderSignupFeedback(w http.ResponseWriter, feedback string, feedbackType string) {
 	signUpFeedback := struct {
 		Feedback     string
 		FeedbackType string
