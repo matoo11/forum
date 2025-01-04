@@ -6,6 +6,9 @@ import (
 	"log"
 )
 
+// SignIn - Verifies the provided username and password against the database. 
+// It checks if the username exists, ensures the user is not already signed in, 
+// validates the password, and creates a session for the user if the authentication is successful.
 func SignIn(usernameInput, passwordInput string) error {
 	var statement string
 
