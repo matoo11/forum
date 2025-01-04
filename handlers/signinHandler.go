@@ -9,7 +9,8 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-func SignInHandler(w http.ResponseWriter, r *http.Request) {
+// SigninHandler - Handles user sign-in by verifying credentials and managing the session or token.
+func SigninHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		RenderTemplate(w, templates["signin"], nil)
 		return
@@ -70,7 +71,7 @@ func SignInHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
-//SetSessionHandler - will setup the cookie in the browser
+// SetSessionHandler - will setup the cookie in the browser
 func SetSessionHandler(w http.ResponseWriter, sessionID string) {
 	http.SetCookie(w, &http.Cookie{
 		Name:     "session_id",
