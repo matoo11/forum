@@ -24,11 +24,11 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	case "/":
 		RenderTemplate(w, templates["index"], nil)
 	case "/signin":
-		SignInHandler(w, r)
+		SigninHandler(w, r)
 	case "/signup":
-		RegisterHandler(w, r)
+		SignupHandler(w, r)
 	case "/signout":
-		SignOutHandler(w, r)
+		SignoutHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
