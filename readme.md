@@ -17,12 +17,14 @@ validation, session management, and error responses.
 ---
 
 ## store package
-The `store` package handles all database-related operations, including interacting with the database,
-querying data, and performing CRUD (Create, Read, Update, Delete) operations. It abstracts the logic
-for storing and retrieving user data, managing database connections, and ensuring data integrity.
-This package also includes functions for initializing the database connection and managing migrations.
+The `store` package handles all interactions with the database, including establishing connections, 
+querying data, and performing CRUD (Create, Read, Update, Delete) operations. 
 
-### dbConn
+It abstracts the logic for managing user data, sessions, posts, and other entities. 
+
+The package ensures data integrity and provides functions for managing database migrations and initialization.
+
+### store/dbConn package
 Responsible for establishing and managing the database connection,
 ensuring the application can interact with the database reliably.
 
@@ -35,3 +37,11 @@ ensuring the application can interact with the database reliably.
 | `PostLikes`    | Manages all operations related to post likes (adding, removing, and retrieving) in the database.           |
 | `CommentLikes` | Manages all operations related to comment likes (adding, removing, and retrieving) in the database.        |
 | `signin`       | Manages the sign-in process by comparing user input and existing sessions with the database.               |
+
+### store/dbHandler package
+The `dbHandler` package manages the database connection and contains the actual SQLite database instance.
+
+| **File Name** | **Description**                                                                                                   |
+|---------------|-------------------------------------------------------------------------------------------------------------------|
+| `dbHandler`   | Defines the `OpenDB` function to establish a connection to the SQLite database and handles any connection errors. |
+
