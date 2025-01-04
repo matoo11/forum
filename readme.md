@@ -1,60 +1,19 @@
-### Structure of the website
-- welcome page
-- sign in page
-- register page
-- home page
-  - post element
-  - Comment element
-  - like element
-  - categories filter
-  - add post button
-  - upload image button
-- profile page
-- settings
-- Administrator page
-- Activities page per user
+# Forum Project Structure
 
+## handlers package
+The `handlers` package is responsible for managing user-related actions such as sign-in, 
+sign-out, sign-up, and user verification. It processes incoming HTTP requests and directs 
+them to the appropriate handler functions. These handlers handle authentication, input 
+validation, session management, and error responses.
 
-## useful code for later use
-```go
-	// Insert some data into the table
-	insertSQL := `INSERT INTO users (name, email) VALUES (?, ?)`
-	_, err = db.Exec(insertSQL, "Alice", "alice@example.com")
-	if err != nil {
-		log.Fatal(err)
-	}
+| **File Name**    | **Description**                                                                                                |
+|------------------|----------------------------------------------------------------------------------------------------------------|
+| `routes`         | Defines the routing logic for handling incoming HTTP requests and mapping them to corresponding handlers.      |
+| `signinHandler`  | Handles user sign-in by verifying credentials and managing the session or token.                               |
+| `signoutHandler` | Handles user sign-out by invalidating the user's session or token.                                             |
+| `signupHandler`  | Handles user sign-up by verifying the user's details, creating a new user, and storing the user's information. |
+| `verifyUserInfo` | Verifies the provided user details, ensuring they meet validation criteria.                                    |
 
-	_, err = db.Exec(insertSQL, "Bob", "bob@example.com")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	// Query the database and fetch the results
-	rows, err := db.Query("SELECT id, name, email FROM users")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer rows.Close()
-
-	// Print the results of the query
-	for rows.Next() {
-		var id int
-		var name, email string
-		err := rows.Scan(&id, &name, &email)
-		if err != nil {
-			log.Fatal(err)
-		}
-		fmt.Printf("ID: %d, Name: %s, Email: %s\n", id, name, email)
-	}
-
-	// Check for any errors after iterating over the rows
-	err = rows.Err()
-	if err != nil {
-		log.Fatal(err)
-	}
-```
-
-
-
+---
 
 
