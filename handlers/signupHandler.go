@@ -61,6 +61,7 @@ func SignupHandler(w http.ResponseWriter, r *http.Request) {
 //                   Helper Functions
 // ============================================================
 
+// GenerateNewValidUser - Returns a User Struct from the SignupRequest
 func GenerateNewValidUser(requestInfo SignupRequest) dbConn.User {
 	user := dbConn.User {
 		Username:    requestInfo.Username,
@@ -73,7 +74,7 @@ func GenerateNewValidUser(requestInfo SignupRequest) dbConn.User {
 	return user
 }
 
-// ParseSignUpRequest extracts the sign-up request data from the "Front End"
+// ParseSignupRequest - Extracts the sign-up request data from the "Front End"
 func ParseSignupRequest(r *http.Request) (SignupRequest, error) {
 	var requestBody SignupRequest
 
@@ -109,6 +110,8 @@ func ConvertStringToDate(dateStr string) (*time.Time, error) {
 	return nil, nil
 }
 
+//! // HACK: Maybe we need to shift this function to a seperate file called "render.go"
+// RenderSignupFeedback - Renders the Feedback to the signup template
 func RenderSignupFeedback(w http.ResponseWriter, feedback string, feedbackType string) {
 	signUpFeedback := struct {
 		Feedback     string

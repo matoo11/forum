@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 )
+
 // SignoutHanlder - Handles user sign-out by invalidating the user's session or token.
 func SignoutHandler(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie("session_id")
@@ -15,7 +16,7 @@ func SignoutHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	
+
 	http.SetCookie(w, &http.Cookie{
 		Name:     "session_id",
 		Value:    "",
