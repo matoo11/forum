@@ -11,19 +11,24 @@ import (
 )
 
 const (
+	// username constants
 	usernameRegex     = `^[a-zA-Z0-9_]+$`
 	MinUsernameLength = 3
 	MaxUsernameLength = 15
 
+	// email constants
 	emailRegex     = `^[a-zA-Z0-9.!#$%&'*+=?_-]{1,64}@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$`
 	MaxEmailLength = 254
 
+	// password constants
 	MinPasswordLength = 8
 	MaxPasswordLength = 128
 
+	// name constants
 	MinNameLength = 2
 	MaxNameLength = 50
 
+	// age constant
 	MinAge = 13
 )
 
@@ -31,7 +36,8 @@ const (
 //                   Master Function
 // ============================================================
 
-func VerifyUserInfo(userInfo RegisterRequest) error {
+// VerifyUserInfo - Verifies the provided user details, ensuring they meet validation criteria.
+func VerifyUserInfo(userInfo SignupRequest) error {
 	verifications := []func() error{
 		func() error { return VerifyUsername(userInfo.Username) },
 		func() error { return VerifyEmail(userInfo.Email) },
