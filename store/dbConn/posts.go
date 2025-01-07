@@ -17,6 +17,12 @@ type Post struct {
 }
 
 func CreatePost(post Post) error {
+	// post := Post{
+	// 	PostText:    "asdfadsf",
+	// 	UserID:      2,
+	// 	ImageID:     12,
+	// 	CreatedByID: 22,
+	// }
 	statement := `INSERT INTO Posts
     (
         Post_Text,
@@ -85,10 +91,19 @@ func CreatePostWithImage(post Post) error {
 //===================================================================================
 
 // TODO: Create a DeletePost Method
-//? This method deletes the post from the DB
-//! Check if the post belong to the current active user
-//* Parameter: post - type Post
-//* Return: error
+// ? This method deletes the post from the DB
+// ! Check if the post belong to the current active user
+// * Parameter: post - type Post
+// * Return: error
+func DeletePost(post Post) error {
+	statement := "DELETE FROM Posts WHERE Post_ID = ?"
+
+	_, err := dbHandler.DB.Exec(statement, post.PostID)
+	if err != nil {
+		return err
+	}
+	return nil
+}
 
 //===================================================================================
 
