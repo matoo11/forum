@@ -58,13 +58,14 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 
 		SetSessionHandler(w, sessionID)
 
-		data := struct {
-			Username string
-		}{
-			Username: username,
-		}
-
-		RenderTemplate(w, templates["index"], data)
+		// data := struct {
+		// 	Username string
+		// }{
+		// 	Username: username,
+		// }
+		// http.Redirect(w,r,templates["index"],400)
+		// RenderTemplate(w, templates["index"], data)
+		//TODO: the render should be in the home handler use cookies to collect the data
 	} else {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
