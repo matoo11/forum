@@ -17,8 +17,13 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(err)
 	}
 	fmt.Println(user.Username)
+	data := struct {
+		Username string
+	}{
+		Username: user.Username,
+	}
 	if r.Method == http.MethodGet {
-		RenderTemplate(w, templates["home"], nil)
+		RenderTemplate(w, templates["home"], data)
 		return
 	}
 	http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
