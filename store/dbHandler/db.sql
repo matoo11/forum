@@ -1,4 +1,4 @@
-CREATE TABLE Categories
+CREATE IF NOT EXIST TABLE Categories
 (
   Category_ID   INTEGER NOT NULL,
   Category_Text VARCHAR(500) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE Categories
   CHECK (length(Category_Text) <= 500)
 );
 
-CREATE TABLE Comment_Likes
+CREATE IF NOT EXIST TABLE Comment_Likes
 (
   Comment_Like_ID INTEGER NOT NULL,
   Comment_Like    BOOL    NULL    ,
@@ -30,7 +30,7 @@ CREATE TABLE Comment_Likes
   CONSTRAINT unique_user_post_comment UNIQUE (User_ID, Post_ID, Comment_ID)
 );
 
-CREATE TABLE Comments
+CREATE IF NOT EXIST TABLE Comments
 (
   Comment_ID   INTEGER NOT NULL,
   Comment_Text VARCHAR(1000) NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE Comments
   CHECK (length(Comment_Text) <= 1000)
 );
 
-CREATE TABLE Images
+CREATE IF NOT EXIST TABLE Images
 (
   Image_ID        INTEGER NOT NULL,
   Image_Reference INTEGER NOT NULL,
@@ -67,7 +67,7 @@ CREATE TABLE Images
   CHECK (length(Image_Mimetype) <= 100)
 );
 
-CREATE TABLE Notification_Types
+CREATE IF NOT EXIST TABLE Notification_Types
 (
   Notification_Type_ID   INTEGER NOT NULL,
   Notification_Type_Text VARCHAR(500) NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE Notification_Types
   CHECK (length(Notification_Type_Text) <= 500)
 );
 
-CREATE TABLE Notifications
+CREATE IF NOT EXIST TABLE Notifications
 (
   Notification_ID        INTEGER NOT NULL,
   Notification_Reference INTEGER NOT NULL,
@@ -98,7 +98,7 @@ CREATE TABLE Notifications
   CHECK (length(Notification_Text) <= 1000)
 );
 
-CREATE TABLE Post_Categories
+CREATE IF NOT EXIST TABLE Post_Categories
 (
   Post_Category_ID INTEGER NOT NULL,
   Post_ID          INTEGER NOT NULL,
@@ -113,7 +113,7 @@ CREATE TABLE Post_Categories
   FOREIGN KEY (Category_ID) REFERENCES Categories (Category_ID)
 );
 
-CREATE TABLE Post_Likes
+CREATE IF NOT EXIST TABLE Post_Likes
 (
   Post_Like_ID INTEGER NOT NULL,
   Post_Like    BOOL    NULL    ,
@@ -130,7 +130,7 @@ CREATE TABLE Post_Likes
   CONSTRAINT unique_user_post UNIQUE (User_ID, Post_ID)
 );
 
-CREATE TABLE Posts
+CREATE IF NOT EXIST TABLE Posts
 (
   Post_ID   INTEGER NOT NULL,
   Post_Text VARCHAR(2000) NULL,
@@ -147,7 +147,7 @@ CREATE TABLE Posts
   CHECK (length(Post_Text) <= 2000)
 );
 
-CREATE TABLE Sessions
+CREATE IF NOT EXIST TABLE Sessions
 (
   Session_ID    TEXT   NOT NULL,
   Expiry_Time  DATETIME NOT NULL,
@@ -161,7 +161,7 @@ CREATE TABLE Sessions
   FOREIGN KEY (User_ID) REFERENCES Users (User_ID)
 );
 
-CREATE TABLE Usage_Types
+CREATE IF NOT EXIST TABLE Usage_Types
 (
   Usage_Type_ID      INTEGER  NOT NULL,
   Usage_Type_Text    VARCHAR(500)  NOT NULL,
@@ -174,7 +174,7 @@ CREATE TABLE Usage_Types
   CHECK (length(Usage_Type_Text) <= 500)
 );
 
-CREATE TABLE User_Roles
+CREATE IF NOT EXIST TABLE User_Roles
 (
   User_Role_ID   INTEGER NOT NULL,
   User_Role_Text VARCHAR(500) NOT NULL,
@@ -187,7 +187,7 @@ CREATE TABLE User_Roles
   CHECK (length(User_Role_Text) <= 500)
 );
 
-CREATE TABLE Users
+CREATE IF NOT EXIST TABLE Users
 (
   User_ID       INTEGER NOT NULL,
   User_Name     VARCHAR(255) NOT NULL UNIQUE,

@@ -1,0 +1,80 @@
+body {
+    background-color: #181818;
+    color: #ecf0f1;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 180px; 
+    height: 100%;
+    background-color: #2c3e50;
+    padding: 20px 10px;
+    box-shadow: 2px 0px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-item {
+    font-size: 18px;
+    color: #ecf0f1;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    display: block;
+    text-decoration: none; 
+}
+
+.sidebar-item:hover {
+    background-color: #34495e;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-item:target {
+    background-color: #16a085;
+    color: white;
+    border-left: 5px solid #1abc9c;
+}
+
+.content {
+    margin-left: 200px; 
+    padding: 40px 30px;
+    display: none; /* Initially hide all content sections */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#profile:target,
+#likes:target,
+#settings:target,
+#post:target {
+    display: block; 
+}
+
+
+.content h2 {
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.content p {
+    color: #7f8c8d;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.sidebar-item,
+.content {
+    transition: all 0.3s ease;
+}
