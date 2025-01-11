@@ -7,12 +7,12 @@ import (
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-	seesion, err := dbConn.GetSessionFromCookie(r)
+	session, err := dbConn.GetSessionFromCookie(r)
 	if err != nil {
 		fmt.Println(err)
 	}
-	fmt.Println(seesion.UserID)
-	user, err := dbConn.GetUserByID(seesion.UserID)
+	fmt.Println(session.UserID)
+	user, err := dbConn.GetUserByID(session.UserID)
 	if err != nil {
 		fmt.Println(err)
 	}
