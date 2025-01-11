@@ -71,19 +71,19 @@ func GetSessionFromCookie(r *http.Request) (*Session, error) {
 	cookie, err := r.Cookie("session_id")
 	if err != nil {
 		if err == http.ErrNoCookie {
-			return nil, fmt.Errorf("session not found")
+			return nil, fmt.Errorf("cookie session id not found")
 		}
 		return nil, fmt.Errorf("error reading cookie: %v", err)
 	}
 
 	session, err := GetSessionFromDB(cookie.Value)
 	if err != nil {
-		return nil, fmt.Errorf("session not found or expired: %v", err)
+		return nil, fmt.Errorf("db session id not found: %v", err)
 	}
 
 	if time.Now().After(session.ExpiryTime) {
 		DeleteSession(session.SessionID)
-		return nil, fmt.Errorf("session expired, signed out")
+		return nil, fmt.Errorf("db session id expired")
 	}
 
 	return session, nil
