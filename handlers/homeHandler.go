@@ -7,20 +7,21 @@ import (
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+	var username string
 	session, err := dbConn.GetSessionFromCookie(r)
 	if err != nil {
 		fmt.Println(err)
+	} else {
+		user, err := dbConn.GetUserByID(session.UserID)
+		if err != nil {
+			fmt.Println(err)
+		}
+		username = user.Username
 	}
-	fmt.Println(session.UserID)
-	user, err := dbConn.GetUserByID(session.UserID)
-	if err != nil {
-		fmt.Println(err)
-	}
-	fmt.Println(user.Username)
 	data := struct {
 		Username string
 	}{
-		Username: user.Username,
+		Username: username,
 	}
 	if r.Method == http.MethodGet {
 		RenderTemplate(w, templates["home"], data)
