@@ -57,7 +57,8 @@ body {
 #profile:target,
 #likes:target,
 #settings:target,
-#post:target {
+#post:target,
+#Posts:target {
     display: block; 
 }
 

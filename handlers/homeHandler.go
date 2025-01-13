@@ -24,7 +24,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		Username: username,
 	}
 	if r.Method == http.MethodGet {
-		RenderTemplate(w, templates["home"], data)
+		RenderTemplate(w, "./web/templates/sayedhome.html", data)
 		return
 	}
 	http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
