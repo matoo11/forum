@@ -27,11 +27,10 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 
 		user, err := dbConn.VerifyUserPassword(username, password)
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusUnauthorized)
+			http.Error(w, "Invalid username or password", http.StatusUnauthorized)
 			return
 		}
 
-		// Delete Expired Session for the User
 		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
 		if err != nil {
 			http.Error(w, "Failed to delete inactive sessions", http.StatusInternalServerError)
@@ -40,37 +39,25 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 
 		session, err := dbConn.GetActiveSessionForUser(user.UserID)
 		if err != nil {
-			fmt.Println(err)
 			http.Error(w, "Failed to check active session", http.StatusInternalServerError)
 			return
 		}
 
 		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
-			dbConn.DeleteSession(session.SessionID)
+			SetSessionHandler(w, session.SessionID)
+		} else {
+			sessionID, err := dbConn.CreateSession(user.UserID)
+			if err != nil {
+				http.Error(w, "Failed to create session", http.StatusInternalServerError)
+				return
+			}
+			SetSessionHandler(w, sessionID)
 		}
 
-		//! // BUG: Need to fix session creation where the session is being overwirted
-		sessionID, err := dbConn.CreateSession(user.UserID)
-		if err != nil {
-			http.Error(w, "Failed to create session", http.StatusInternalServerError)
-			return
-		}
-
-		SetSessionHandler(w, sessionID)
-
-		// data := struct {
-		// 	Username string
-		// }{
-		// 	Username: username,
-		// }
-		http.Redirect(w, r, "home", http.StatusFound)
-		// RenderTemplate(w, templates["index"], data)
-
-		//TODO: the render should be in the home handler use cookies to collect the data
+		http.Redirect(w, r, "/home", http.StatusFound)
 	} else {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
-
 }
 
 // SetSessionHandler - will setup the cookie in the browser
