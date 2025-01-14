@@ -1,6 +1,7 @@
 package dbConn
 
 import (
+	"fmt"
 	"forum/store/dbHandler"
 	"time"
 )
@@ -9,6 +10,7 @@ type Post struct {
 	PostID          int
 	PostText        string
 	UserID, ImageID int
+	Username        string
 	CreatedByID     int
 	CreationTime    time.Time
 	LastUpdatedByID int
@@ -108,10 +110,45 @@ func DeletePost(post Post) error {
 //===================================================================================
 
 // TODO: Create a GetAllPosts Method
-//? This method retrives all posts from the DB
-//! We need to limit the amount of posts retrived from the database
-//* Parameter: limits - type int
-//*Return: posts - type []Post
+// ? This method retrives all posts from the DB
+// ! We need to limit the amount of posts retrived from the database
+// * Parameter: limits - type int
+// *Return: posts - type []Post
+func GetPosts() []Post {
+	statement := "SELECT * FROM Posts"
+
+	rows, err := dbHandler.DB.Query(statement)
+	if err != nil {
+		fmt.Println("error here")
+		return nil
+	}
+
+	var posts []Post
+	for rows.Next() {
+		var post Post
+		if err := rows.Scan(
+			&post.PostID,
+			&post.PostText,
+			&post.UserID,
+			&post.ImageID,
+			&post.CreatedByID,
+			&post.CreationTime,
+			&post.LastUpdatedByID,
+			&post.LastUpdatedTime,
+			&post.IsActive,
+		); err != nil {
+			fmt.Println("Error rows")
+		}
+		user, err := GetUserByID(post.UserID)
+		if err != nil {
+			fmt.Println(err)
+		}
+		post.Username = user.Username
+		posts = append(posts, post)
+	}
+
+	return posts
+}
 
 //===================================================================================
 

@@ -19,11 +19,20 @@
             <h2>Welcome Guest</h2>
             <p>Please log in to access your account.</p>
             <a href="/signin" class="btn">Login</a>
-        {{end}}
-    </div>
-    <div class="sidebar">
-        <a href ="#" class="sidebar-item">Home</a>
-        <a href="#profile" class="sidebar-item">My Profile</a>
+            {{end}}
+
+            <h2>Posts Content</h2>
+            <p>This is where Posts-related content will be displayed.</p>
+            <form action="/home" method="post">
+                <input type="text" placeholder="Enter a message" id="postt" name="post" required>
+            </form>
+            {{range .Posts}}
+                <h3>{{.PostText}}_{{.Username}}</h3>
+            {{end}}
+        </div>
+        <div class="sidebar">
+            <a href ="#" class="sidebar-item">Home</a>
+            <a href="#profile" class="sidebar-item">My Profile</a>
         <a href="#likes" class="sidebar-item">My Likes</a>
         <a href="#post" class="sidebar-item">Create Post</a>
         <a href="#settings" class="sidebar-item">Settings</a>
@@ -36,11 +45,6 @@
     </div>
 
     <div id="Posts" class="content">
-        <h2>Posts Content</h2>
-        <p>This is where Posts-related content will be displayed.</p>
-        <form action="/home" method="post">
-            <input type="text" placeholder="Email or Phone" id="postt" name="posttt" required>
-        </form>
     </div>
     
     <div id="likes" class="content">
