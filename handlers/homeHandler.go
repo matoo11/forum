@@ -41,7 +41,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 func LoadPostsFromDB() error {
 	var posts []dbConn.Post
-	rows, err := dbHandler.DB.Query("SELECT * FROM Posts WHERE Is_Active = 1")
+	rows, err := dbHandler.DB.Query("SELECT * FROM Posts WHERE Is_Active = 1 ORDER BY Post_ID DESC")
 	if err != nil {
 		return err
 	}
@@ -55,7 +55,7 @@ func LoadPostsFromDB() error {
 		posts = append(posts, post)
 	}
 
-	AllPosts = posts // Store posts in global variable
+	AllPosts = posts
 
 	return nil
 }
