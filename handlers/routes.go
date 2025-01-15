@@ -32,6 +32,8 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		SignoutHandler(w, r)
 	case "/home":
 		HomeHandler(w, r)
+	case "/create_post":
+		CreatePostHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
