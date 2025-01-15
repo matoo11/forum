@@ -3,24 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="css/home.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+    <!-- <link href="css/home.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet"> -->
     <title>Home</title>
 </head>
 <body>
     <div class="welcomePage">
         {{if .Username}}
-            <!-- User page -->
             <h2>Welcome, {{.Username}}!</h2>
             <p>You are successfully logged in.</p>
             <a href="/signout" class="btn btn-logout">Logout</a>
+            <section id="post-section">
+                <h2>Create a Post</h2>
+                <form action="/create_post" method="POST">
+                    <textarea name="post_text" id="post-input" placeholder="What's on your mind?"></textarea>
+                    <button type="submit">Post</button>
+                </form>
+            </section>
         {{else}}
-            <!-- Guest page -->
             <h2>Welcome Guest</h2>
             <p>Please log in to access your account.</p>
             <a href="/signin" class="btn">Login</a>
         {{end}}
-    </div>
+    </div> 
+    <section id="posts">
+        <h2>Posts</h2>
+        {{range .AllPosts}}
+            <div class="post">
+                <p>{{.PostID}} {{.PostText}} {{.UserID}}</p>   
+            </div>
+        {{else}}
+            <p>No posts available.</p>
+        {{end}}
+    </section>
+
     <div class="sidebar">
         <a href ="#" class="sidebar-item">Home</a>
         <a href="#profile" class="sidebar-item">My Profile</a>
@@ -29,7 +45,7 @@
         <a href="#settings" class="sidebar-item">Settings</a>
     </div>
 
-    <div id="profile" class="content">
+    <!-- <div id="profile" class="content">
         <h2>Profile Content</h2>
         <p>This is where profile-related content will be displayed.</p>
     </div>
@@ -47,7 +63,7 @@
     <div id="settings" class="content">
         <h2>Settings Content</h2>
         <p>This is where settings-related content will be displayed.</p>
-    </div>
+    </div> -->
 
 </body>
 </html>
