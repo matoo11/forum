@@ -30,7 +30,7 @@
         <h2>Posts</h2>
         {{range .AllPosts}}
             <div class="post">
-                <p>{{.PostID}} {{.PostText}} {{.UserID}}</p>   
+                <p>{{.PostID}} {{.PostText}} {{.UserID}} {{.CreationTime}}</p>   
             </div>
         {{else}}
             <p>No posts available.</p>
