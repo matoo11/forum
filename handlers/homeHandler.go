@@ -8,7 +8,7 @@ import (
 
 type Data struct {
 	Username string
-	Posts []dbConn.Post
+	Posts    []dbConn.Post
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
@@ -16,7 +16,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	session, err := dbConn.GetSessionFromCookie(r)
 	if err != nil {
 		fmt.Println(err)
-		} else {
+	} else {
 		user, err := dbConn.GetUserByID(session.UserID)
 		if err != nil {
 			fmt.Println(err)
@@ -25,9 +25,9 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method == http.MethodGet {
 		PostsDetails := dbConn.GetPosts()
-		data := Data {
+		data := Data{
 			Username: username,
-			Posts: PostsDetails,
+			Posts:    PostsDetails,
 		}
 		RenderTemplate(w, "./web/templates/sayedhome.html", data)
 		return
@@ -37,15 +37,10 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(message)
 		val := dbConn.Post{
 			PostText: message,
-			UserID: session.UserID,
+			UserID:   session.UserID,
 		}
 		dbConn.CreatePost(val)
-		PostsDetails := dbConn.GetPosts()
-		data := Data {
-			Username: username,
-			Posts: PostsDetails,
-		}
-		RenderTemplate(w, "./web/templates/sayedhome.html", data)
+		http.Redirect(w, r, r.URL.Path, http.StatusFound)
 		return
 	}
 	http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)

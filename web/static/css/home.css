@@ -54,11 +54,42 @@ body {
     transition: all 0.3s ease;
 }
 
+.post {
+    background-color: rgb(213, 213, 213);
+    padding: 20px;
+    max-width: 600px;
+    margin: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Title styling */
+.post-title {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Meta information styling */
+.post-meta {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Content styling */
+.post-content {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.6;
+}
+
 #profile:target,
 #likes:target,
 #settings:target,
 #post:target,
-#Posts:target {
+#Posts:target,
+#welcome:target {
     display: block; 
 }
 
