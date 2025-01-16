@@ -34,10 +34,13 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method == http.MethodPost {
 		message := r.FormValue("post")
+		categories := r.Form["category"]
+		fmt.Println(catigorie)
 		fmt.Println(message)
 		val := dbConn.Post{
 			PostText: message,
 			UserID:   session.UserID,
+			CategoryID: categories
 		}
 		dbConn.CreatePost(val)
 		http.Redirect(w, r, r.URL.Path, http.StatusFound)

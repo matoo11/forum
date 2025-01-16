@@ -10,6 +10,7 @@ type Post struct {
 	PostID          int
 	PostText        string
 	UserID, ImageID int
+	CategoryID      []string
 	Username        string
 	CreatedByID     int
 	CreationTime    string
@@ -54,6 +55,31 @@ func CreatePost(post Post) error {
 		return err
 	}
 
+	statement = `SELECT Post_ID FROM Posts
+				ORDER BY Post_ID DESC
+				LIMIT 1;`
+
+	var postID int
+	err = dbHandler.DB.QueryRow(statement).Scan(&postID)
+	if err != nil {
+		return err
+	}
+
+	statement = `INSERT INTO Post_Categories
+    (
+        Post_ID,
+        Category_ID,
+        Created_By_ID,
+        Creation_Time,
+        Last_Updated_By_ID,
+        Last_Updated_Time
+    )
+	VALUES
+    (?, ?, ?, ?, ?, ?)`
+
+	// for _, category := range post.CategoryID{
+
+	// }
 	return nil
 }
 
@@ -132,14 +158,15 @@ func GetPosts() []Post {
 			&post.PostText,
 			&post.UserID,
 			&post.ImageID,
+			&post.CategoryID,
 			&post.CreatedByID,
 			&Ctime,
 			&post.LastUpdatedByID,
 			&post.LastUpdatedTime,
 			&post.IsActive,
-			); err != nil {
-				fmt.Println("Error rows")
-			}
+		); err != nil {
+			fmt.Println("Error rows")
+		}
 		user, err := GetUserByID(post.UserID)
 		if err != nil {
 			fmt.Println(err)
