@@ -12,7 +12,7 @@ type Post struct {
 	UserID, ImageID int
 	Username        string
 	CreatedByID     int
-	CreationTime    time.Time
+	CreationTime    string
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
 	IsActive        bool
@@ -115,7 +115,7 @@ func DeletePost(post Post) error {
 // * Parameter: limits - type int
 // *Return: posts - type []Post
 func GetPosts() []Post {
-	statement := "SELECT * FROM Posts"
+	statement := "SELECT * FROM Posts ORDER BY Creation_Time DESC"
 
 	rows, err := dbHandler.DB.Query(statement)
 	if err != nil {
@@ -126,23 +126,25 @@ func GetPosts() []Post {
 	var posts []Post
 	for rows.Next() {
 		var post Post
+		var Ctime time.Time
 		if err := rows.Scan(
 			&post.PostID,
 			&post.PostText,
 			&post.UserID,
 			&post.ImageID,
 			&post.CreatedByID,
-			&post.CreationTime,
+			&Ctime,
 			&post.LastUpdatedByID,
 			&post.LastUpdatedTime,
 			&post.IsActive,
-		); err != nil {
-			fmt.Println("Error rows")
-		}
+			); err != nil {
+				fmt.Println("Error rows")
+			}
 		user, err := GetUserByID(post.UserID)
 		if err != nil {
 			fmt.Println(err)
 		}
+		post.CreationTime = Ctime.Format("2006-01-02 15:04:05")
 		post.Username = user.Username
 		posts = append(posts, post)
 	}
