@@ -34,6 +34,10 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		HomeHandler(w, r)
 	case "/create_post":
 		CreatePostHandler(w, r)
+	case "/create_Comment":
+		CommentHandler(w,r)
+	case "/postcomments":
+		ViewHandler(w,r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}

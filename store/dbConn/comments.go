@@ -28,23 +28,24 @@ func CreateComment(comment Comment) error {
             Created_By_ID, 
             Creation_Time, 
             Last_Updated_By_ID, 
-            Last_Updated_Time, 
+            Last_Updated_Time
         ) 
         VALUES (?, ?, ?, ?, ?, ?)`
-	// formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
-	//! // FIXME: need to be taken from front-end
 
+	formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
+	
 	_, err := dbHandler.DB.Exec(
 		statement,
 		comment.CommentText,
 		comment.PostID,
 		comment.CreatedByID,
-		comment.CreationTime,
+		formattedCurrentTime,
 		comment.LastUpdatedByID,
 		comment.LastUpdatedTime,
-		comment.IsActive,
+		formattedCurrentTime,
 	)
 	if err != nil {
+		fmt.Print(err)
 		return err
 	}
 	return nil
@@ -69,7 +70,8 @@ func DeleteComment(comment Comment, loggedInUserID int) error {
 
 	return nil
 }
-//===================================================================================
+
+// ===================================================================================
 func GetCommentsByPostID(postID int) ([]Comment, error) {
 	var comments []Comment
 
@@ -100,7 +102,8 @@ func GetCommentsByPostID(postID int) ([]Comment, error) {
 
 	return comments, nil
 }
-//===================================================================================
+
+// ===================================================================================
 func GetCommentByID(ID int) (Comment, error) {
 	var comment Comment
 
@@ -122,4 +125,5 @@ func GetCommentByID(ID int) (Comment, error) {
 
 	return comment, nil
 }
+
 //===================================================================================

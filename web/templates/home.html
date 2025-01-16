@@ -32,7 +32,20 @@
         {{range .AllPosts}}
             <div class="post">
                 <p>{{.PostID}} {{.PostText}} {{.UserID}} {{.CreationTime}}</p>   
+                
+                <form action="/create_Comment" method="POST">
+                    <input type="hidden" name="postID" value="{{.PostID}}"> 
+                    <label for="comment">Comment:</label>
+                    <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+                    <button type="submit">Send comment</button>
+                </form>
+                <form action="/postcomments" method="GET">
+                    <input type="hidden" name="postID" id="postID" value="{{.PostID}}">
+                    <input type="hidden" name="PostText" id="PostText" value="{{.PostText}}">
+                    <button type="submit">View Comments</button>
+                </form>
             </div>
+            
         {{else}}
             <p>No posts available.</p>
         {{end}}
