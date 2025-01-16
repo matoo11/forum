@@ -1,6 +1,7 @@
 package dbConn
 
 import (
+	"database/sql"
 	"fmt"
 	"forum/store/dbHandler"
 	"time"
@@ -77,10 +78,43 @@ func CreatePost(post Post) error {
 	VALUES
     (?, ?, ?, ?, ?, ?)`
 
-	// for _, category := range post.CategoryID{
+	for _, category := range post.CategoryID {
+		fmt.Println(category)
+		categoryID, err := GetCategoryIDFromCategoryText(category)
+		if err != nil {
+			return err
+		}
 
-	// }
+		_, err = dbHandler.DB.Exec(
+			statement,
+			postID,
+			categoryID,
+			post.CreatedByID,
+			formattedCurrentTime,
+			post.LastUpdatedByID,
+			formattedCurrentTime,
+		)
+		if err != nil {
+			return err
+		}
+
+	}
 	return nil
+}
+
+func GetCategoryIDFromCategoryText(categoryText string) (int, error) {
+	statement := `SELECT Category_ID FROM Categories WHERE Category_Text = ?`
+
+	var CategoryID int
+	err := dbHandler.DB.QueryRow(statement, categoryText).Scan(&CategoryID)
+
+	if err == sql.ErrNoRows {
+		return 0, fmt.Errorf("no category found with text: %s", categoryText)
+	}
+	if err != nil {
+		return 0, err
+	}
+	return CategoryID, nil
 }
 
 func CreatePostWithImage(post Post) error {
@@ -158,7 +192,6 @@ func GetPosts() []Post {
 			&post.PostText,
 			&post.UserID,
 			&post.ImageID,
-			&post.CategoryID,
 			&post.CreatedByID,
 			&Ctime,
 			&post.LastUpdatedByID,

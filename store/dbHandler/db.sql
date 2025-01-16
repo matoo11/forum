@@ -136,7 +136,6 @@ CREATE TABLE Posts
   Post_Text VARCHAR(2000) NULL,
   User_ID   INTEGER NOT NULL,
   Image_ID  INTEGER NOT NULL,
-  Category_ID   INTEGER NOT NULL DEFAULT 1,
   Created_By_ID      INTEGER  NOT NULL,
   Creation_Time      DATETIME NOT NULL,
   Last_Updated_By_ID INTEGER  NOT NULL,
@@ -145,7 +144,6 @@ CREATE TABLE Posts
   PRIMARY KEY (Post_ID AUTOINCREMENT),
   FOREIGN KEY (User_ID) REFERENCES Users (User_ID),
   FOREIGN KEY (Image_ID) REFERENCES Images (Image_ID),
-  FOREIGN KEY (Category_ID) REFERENCES Categories (Category_ID),
   CHECK (length(Post_Text) <= 2000)
 );
 
