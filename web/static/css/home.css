@@ -166,3 +166,17 @@ body {
 .content {
     transition: all 0.3s ease;
 }
+
+.filter-button {
+    margin: 10px;
+    padding: 10px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.filter-button:hover {
+    background-color: #45a049;
+}

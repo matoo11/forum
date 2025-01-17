@@ -47,12 +47,12 @@
         </form>
         {{end}}
 
-         <!-- Buttons for filtering data -->
-         <form action="/filter" method="GET">
-		    <button type="submit" name="category" value="gaming">Gaming</button>
-		    <button type="submit" name="category" value="general">General</button>
-		    <button type="submit" name="category" value="sport">Sport</button>
-		  </form>
+        <!-- Buttons for filtering data -->
+        <form method="GET" action="/home">
+            <button type="submit" name="category" value="General" class="filter-button">General</button>
+            <button type="submit" name="category" value="Gaming" class="filter-button">Gaming</button>
+            <button type="submit" name="category" value="Sport" class="filter-button">Sport</button>
+        </form>
             
         <div class="posts-list">
             {{range .Posts}}

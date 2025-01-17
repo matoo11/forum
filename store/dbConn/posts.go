@@ -271,3 +271,52 @@ func GetPostTextByID(postID int) (string, error) {
 //* Return: post - type Post
 
 //===================================================================================
+
+func GetPostsByCategory(category string) ([]Post,error) {
+	var posts []Post
+
+	categoryID,err:= GetCategoryIDFromCategoryText(category)
+	if err!=nil {
+		return nil,err
+	}
+	
+	statement := "SELECT * FROM Posts WHERE Category_ID = ? ORDER BY Creation_Time DESC"
+
+	rows, err := dbHandler.DB.Query(statement,categoryID)
+	if err != nil {
+		return nil,err
+	}
+
+	for rows.Next() {
+		var post Post
+		var Ctime time.Time
+		if err := rows.Scan(
+			&post.PostID,
+			&post.PostText,
+			&post.UserID,
+			&post.ImageID,
+			&post.CreatedByID,
+			&Ctime,
+			&post.LastUpdatedByID,
+			&post.LastUpdatedTime,
+			&post.IsActive,
+		); err != nil {
+			fmt.Println("Error rows")
+		}
+		user, err := GetUserByID(post.UserID)
+		if err != nil {
+			fmt.Println(err)
+		}
+		commentss, err := GetCommentsByPostID(post.PostID)
+		if err != nil {
+			fmt.Println(err)
+		}
+		post.Comments = commentss
+
+		post.CreationTime = Ctime.Format("2006-01-02 15:04:05")
+		post.Username = user.Username
+		posts = append(posts, post)
+	}
+
+	return posts,nil
+}
