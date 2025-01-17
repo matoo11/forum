@@ -36,7 +36,7 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		CommentHandler(w,r)
 	case "/postscomment":
 		ViewHandler(w,r)
-	case "/filter":
+	case "home/":
 		FilterHandler(w,r)		
 	default:
 		ErrorPage(w, http.StatusNotFound)
