@@ -8,7 +8,6 @@
     <title>Home</title>
 </head>
 <body>
-    
     <div class="sidebar">
         <a href ="#welcome" class="sidebar-item">Welcome</a>
         <a href ="#" class="sidebar-item">Home</a>
@@ -20,7 +19,7 @@
     </div>
     <div id="Posts" class="content">
         {{if .Username}}
-
+                    
         <form action="/home" method="post" class="post-form">
             <input 
                 type="text" 
@@ -53,7 +52,23 @@
                 <h2 class="post-title">{{.Username}}</h2>
                 <p class="post-meta">Posted on {{.CreationTime}}</p>
                 <p class="post-content">{{.PostText}}</p>
-            </div>
+
+             <form action="/create_Comment" method="POST">
+                <input type="hidden" name="postID" value="{{.PostID}}"> 
+                <label for="comment">Comment:</label>
+                <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+                <button type="submit">Send comment</button>
+                
+            </form>
+            <form action="/postscomment">
+                <input type="hidden" name="postID" value="{{.PostID}}"> 
+                <input type="hidden" name="PostText" value="{{.PostText}}"> 
+                <input type="hidden" name="Username" value="{{.Username}}">
+                <button type="submit">view comments</button>
+            </form>
+            
+            
+        </div>
             {{end}}
         </div>
     </div>

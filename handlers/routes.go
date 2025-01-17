@@ -32,6 +32,10 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		SignoutHandler(w, r)
 	case "/home":
 		HomeHandler(w, r)
+	case "/create_Comment":
+		CommentHandler(w,r)
+	case "/postscomment":
+		ViewHandler(w,r)	
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}

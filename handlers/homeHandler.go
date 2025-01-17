@@ -43,7 +43,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			CategoryID: categories,
 		}
 		dbConn.CreatePost(val)
-		http.Redirect(w, r, r.URL.Path, http.StatusFound)
+		http.Redirect(w, r, "/home#Posts", http.StatusFound)
 		return
 	}
 	http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)

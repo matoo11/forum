@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/comments.css" rel="stylesheet">
+    <title>View Post Comments</title>
+</head>
+
+<body>
+    <h2>Post Content: {{.PostText}}</h2>
+    <h3>Comments:</h3>
+    <div class="comments">
+        {{range .Comments}}
+            <div class="comment">
+                <p>{{.CommentText}} - Posted by User ID: {{.CreatedByID}} on {{.CreationTime}}</p>
+            </div>
+        {{else}}
+            <div class="comment">
+                <p>No comments available.</p>
+            </div>
+        {{end}}
+        <form action="/create_Comment" >
+            <input type="hidden" name="postID" value="{{.ID}}" > 
+            <label for="comment">Comment:</label>
+            <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+            <button type="submit">Send comment</button>
+        </form>
+    </div>
+    
+    <a href="/home#Posts">go back</a>
+</body>
+</html>

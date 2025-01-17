@@ -18,6 +18,7 @@ type Post struct {
 	LastUpdatedByID int
 	LastUpdatedTime time.Time
 	IsActive        bool
+	Comments        []Comment
 }
 
 func CreatePost(post Post) error {
@@ -204,6 +205,12 @@ func GetPosts() []Post {
 		if err != nil {
 			fmt.Println(err)
 		}
+		commentss, err := GetCommentsByPostID(post.PostID)
+		if err != nil {
+			fmt.Println(err)
+		}
+		post.Comments = commentss
+
 		post.CreationTime = Ctime.Format("2006-01-02 15:04:05")
 		post.Username = user.Username
 		posts = append(posts, post)
@@ -212,7 +219,43 @@ func GetPosts() []Post {
 	return posts
 }
 
+func GetUserFromPost(postID int) (string, error) {
+	query := `
+		SELECT u.User_Name
+		FROM Users u
+		JOIN Posts p ON u.User_ID = p.User_ID
+		WHERE p.Post_ID = ?;
+	`
+
+	row := dbHandler.DB.QueryRow(query, postID)
+
+	var username string
+	err := row.Scan(&username)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return "", fmt.Errorf("no user found for post ID %d", postID)
+		}
+		return "", err
+	}
+
+	return username, nil
+}
+
 //===================================================================================
+
+func GetPostTextByID(postID int) (string, error) {
+	query := `SELECT Post_Text FROM Posts WHERE Post_ID = ?`
+	row := dbHandler.DB.QueryRow(query, postID)
+	var postText string
+	err := row.Scan(&postText)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return "", fmt.Errorf("no post found with ID %d", postID)
+		}
+		return "", err
+	}
+	return postText, nil
+}
 
 // TODO: Create a GetPostsByUserID Method
 //? This method retrieves all posts made by a specific user
