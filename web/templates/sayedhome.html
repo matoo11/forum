@@ -4,31 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="css/home.css" rel="stylesheet">
-    <!-- <link href="css/style.css" rel="stylesheet"> -->
     <title>Home</title>
 </head>
 <body>
     <div class="sidebar">
-        <a href ="#welcome" class="sidebar-item">Welcome</a>
-        <a href ="#" class="sidebar-item">Home</a>
+        <a href="#welcome" class="sidebar-item">Welcome</a>
+        <a href="#home" class="sidebar-item">Home</a>
         <a href="#profile" class="sidebar-item">My Profile</a>
         <a href="#likes" class="sidebar-item">My Likes</a>
         <a href="#post" class="sidebar-item">Create Post</a>
         <a href="#settings" class="sidebar-item">Settings</a>
         <a href="#Posts" class="sidebar-item">Posts</a>
     </div>
+
+    <div id="home" class="content">
+        <h2>Welcome to Home</h2>
+        <p>Below are the latest posts:</p>
+        <div class="posts-list">
+            {{range .Posts}}
+            <div class="post">
+                <h2 class="post-title">{{.Username}}</h2>
+                <p class="post-meta">Posted on {{.CreationTime}}</p>
+                <p class="post-content">{{.PostText}}</p>
+                <form action="/create_Comment" method="POST">
+                    <input type="hidden" name="postID" value="{{.PostID}}">
+                    <label for="comment">Comment:</label>
+                    <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+                    <button type="submit">Send comment</button>
+                </form>
+                <form action="/postscomment">
+                    <input type="hidden" name="postID" value="{{.PostID}}">
+                    <input type="hidden" name="PostText" value="{{.PostText}}">
+                    <input type="hidden" name="Username" value="{{.Username}}">
+                    <button type="submit">View comments</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
     <div id="Posts" class="content">
-        {{if .Username}}
-                    
+        <h2>Posts Section</h2>
+        <p>Below are all posts:</p>
+        <div class="posts-list">
+            {{range .Posts}}
+            <div class="post">
+                <h2 class="post-title">{{.Username}}</h2>
+                <p class="post-meta">Posted on {{.CreationTime}}</p>
+                <p class="post-content">{{.PostText}}</p>
+                <form action="/create_Comment" method="POST">
+                    <input type="hidden" name="postID" value="{{.PostID}}">
+                    <label for="comment">Comment:</label>
+                    <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+                    <button type="submit">Send comment</button>
+                </form>
+                <form action="/postscomment">
+                    <input type="hidden" name="postID" value="{{.PostID}}">
+                    <input type="hidden" name="PostText" value="{{.PostText}}">
+                    <input type="hidden" name="Username" value="{{.Username}}">
+                    <button type="submit">View comments</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
+    <div id="welcome" class="content">
+        <h2>Welcome</h2>
+        <p>Please log in to access more features.</p>
+    </div>
+
+    <div id="profile" class="content">
+        <h2>My Profile</h2>
+        <p>This is where your profile-related content will appear.</p>
+    </div>
+
+    <div id="likes" class="content">
+        <h2>My Likes</h2>
+        <p>This is where your likes-related content will appear.</p>
+    </div>
+
+    <div id="post" class="content">
+        <h2>Create Post</h2>
         <form action="/home" method="post" class="post-form">
-            <input 
-                type="text" 
-                placeholder="Enter a message" 
-                id="postt" 
-                name="post" 
-                required 
-                class="post-input"
-            >
+            <input type="text" placeholder="Enter a message" id="postt" name="post" required class="post-input">
             <div class="category-container">
                 <div class="category-label">Choose your categories:</div>
                 <div class="checkbox-container">
@@ -45,70 +104,11 @@
             </div>
             <button type="submit" class="post-submit">Post</button>
         </form>
-        {{end}}
-        <div class="posts-list">
-            {{range .Posts}}
-            <div class="post">
-                <h2 class="post-title">{{.Username}}</h2>
-                <p class="post-meta">Posted on {{.CreationTime}}</p>
-                <p class="post-content">{{.PostText}}</p>
-
-             <form action="/create_Comment" method="POST">
-                <input type="hidden" name="postID" value="{{.PostID}}"> 
-                <label for="comment">Comment:</label>
-                <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
-                <button type="submit">Send comment</button>
-                
-            </form>
-            <form action="/postscomment">
-                <input type="hidden" name="postID" value="{{.PostID}}"> 
-                <input type="hidden" name="PostText" value="{{.PostText}}"> 
-                <input type="hidden" name="Username" value="{{.Username}}">
-                <button type="submit">view comments</button>
-            </form>
-            
-            
-        </div>
-            {{end}}
-        </div>
-    </div>
-    
-    
-    <div id="welcome" class="content">
-        <div class="welcomePage">
-            {{if .Username}}
-                <!-- User page -->
-                <h2>Welcome, {{.Username}}!</h2>
-                <p>You are successfully logged in.</p>
-                <a href="/signout" class="btn btn-logout">Logout</a>
-            {{else}}
-                <!-- Guest page -->
-                <h2>Welcome Guest</h2>
-                <p>Please log in to access your account.</p>
-                <a href="/signin" class="btn">Login</a>
-                {{end}}
-        </div>
-    </div>
-
-    <div id="profile" class="content">
-        <h2>Profile Content</h2>
-        <p>This is where profile-related content will be displayed.</p>
-    </div>
-
-    
-    <div id="likes" class="content">
-        <h2>Likes Content</h2>
-        <p>This is where likes-related content will be displayed.</p>
-    </div>
-    <div id ="post" class="content">
-        <h2>Create Post</h2>
-        <p>This is where create-related content will be displayed.</p>
     </div>
 
     <div id="settings" class="content">
-        <h2>Settings Content</h2>
-        <p>This is where settings-related content will be displayed.</p>
+        <h2>Settings</h2>
+        <p>This is where settings-related content will appear.</p>
     </div>
-
 </body>
 </html>

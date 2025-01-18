@@ -1,3 +1,4 @@
+/* General Body Styling */
 body {
     background-color: #181818;
     color: #ecf0f1;
@@ -6,6 +7,7 @@ body {
     padding: 0;
 }
 
+/* Sidebar Styling */
 .sidebar {
     position: fixed;
     top: 0;
@@ -44,6 +46,7 @@ body {
     border-left: 5px solid #1abc9c;
 }
 
+/* Content Sections */
 .content {
     margin-left: 200px; 
     padding: 40px 30px;
@@ -54,6 +57,17 @@ body {
     transition: all 0.3s ease;
 }
 
+#profile:target,
+#likes:target,
+#settings:target,
+#post:target,
+#Posts:target,
+#home:target,
+#welcome:target {
+    display: block; 
+}
+
+/* Post Form Styling */
 .post-form {
     display: flex;
     align-items: center;
@@ -140,16 +154,7 @@ body {
     color: #555;
 }
 
-#profile:target,
-#likes:target,
-#settings:target,
-#post:target,
-#Posts:target,
-#welcome:target {
-    display: block; 
-}
-
-
+/* Section Headers */
 .content h2 {
     color: #2c3e50;
     font-size: 28px;
@@ -160,9 +165,4 @@ body {
     color: #7f8c8d;
     font-size: 16px;
     line-height: 1.6;
-}
-
-.sidebar-item,
-.content {
-    transition: all 0.3s ease;
 }
