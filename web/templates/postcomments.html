@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/comments.css" rel="stylesheet">
+    <title>View Post Comments</title>
+</head>
+
+<body>
+    <h2>Username: {{.Username}}</h2>
+    <h2>Post Content: {{.PostText}}</h2>
+    <h3>Comments:</h3>
+    <div class="comments">
+        {{range .Comments}}
+            <div class="comment">
+                
+                <p><strong>Comment Text:</strong> {{.CommentText}} <br> 
+                <strong>Posted by</strong> {{.CommentUser}} <br> 
+                <strong>On:</strong> {{.CreationTime}}</p>
+                <p><strong>Likes:</strong> {{.LikesCount}} | <strong>Dislikes:</strong> {{.DislikesCount}}</p>
+                <div class="liksection">
+                <form action="/like_comment" style="display:inline;">
+                    <input type="hidden" name="userID" value="{{$.UserID}}">
+                    <input type="hidden" name="postID" value="{{$.ID}}">
+                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                    <button type="submit" name="action" value="like">👍 Like</button>
+                </form> 
+                
+                <form action="/dislike_comment" method="POST" style="display:inline;">
+                    <input type="hidden" name="userID" value="{{$.UserID}}">
+                    <input type="hidden" name="postID" value="{{$.ID}}">
+                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                    <button type="submit" name="action" value="dislike">👎 Dislike</button>
+                </form>
+                </div>
+              
+            </div>
+        {{else}}
+            <div class="comment">
+                <p>No comments available.</p>
+            </div>
+        {{end}}
+        
+        <!-- Comment Form -->
+        <form action="/create_Comment" method="POST" class="comment-form">
+            <input type="hidden" name="postID" value="{{.ID}}">
+            <label for="textcomment">Comment:</label>
+            <textarea id="textcomment" name="textcomment" placeholder="Enter your comment here...." required rows="4"></textarea>
+            <button type="submit">Send Comment</button>
+        </form>
+    </div>
+    
+    <a href="/home#Posts" class="back-link">Go back</a>
+</body>
+</html>

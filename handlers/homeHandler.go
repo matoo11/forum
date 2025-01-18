@@ -6,6 +6,11 @@ import (
 	"net/http"
 )
 
+type Data struct {
+	Username string
+	Posts    []dbConn.Post
+}
+
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	var username string
 	session, err := dbConn.GetSessionFromCookie(r)
@@ -18,13 +23,25 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		username = user.Username
 	}
-	data := struct {
-		Username string
-	}{
-		Username: username,
-	}
 	if r.Method == http.MethodGet {
-		RenderTemplate(w, templates["home"], data)
+		PostsDetails := dbConn.GetPosts()
+		data := Data{
+			Username: username,
+			Posts:    PostsDetails,
+		}
+		RenderTemplate(w, "./web/templates/sayedhome.html", data)
+		return
+	}
+	if r.Method == http.MethodPost {
+		message := r.FormValue("post")
+		categories := r.Form["category"]
+		val := dbConn.Post{
+			PostText:   message,
+			UserID:     session.UserID,
+			CategoryID: categories,
+		}
+		dbConn.CreatePost(val)
+		http.Redirect(w, r, "/home#Posts", http.StatusFound)
 		return
 	}
 	http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)

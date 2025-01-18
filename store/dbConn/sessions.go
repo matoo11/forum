@@ -39,7 +39,7 @@ func CreateSession(userID int) (string, error) {
 	)
 	VALUES (?,?,?,?,?,?,?)`
 	currentTime := time.Now()
-	expiryTime := currentTime.Add(1 * time.Minute)
+	expiryTime := currentTime.Add(1 * time.Hour)
 
 	formattedCurrentTime := currentTime.Format("2006-01-02 15:04:05")
 	formattedExpiryTime := expiryTime.Format("2006-01-02 15:04:05")

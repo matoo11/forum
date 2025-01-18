@@ -20,6 +20,7 @@ type CommentLike struct {
 	IsActive        bool
 }
 
+// ===================================================================================
 func AddCommentLikeOrDislike(userID, postID, commentID int, like bool) error {
 	currentTime := time.Now()
 	formattedCurrentTime := currentTime.Format("2006-01-02 15:04:05")
@@ -75,10 +76,40 @@ func AddCommentLikeOrDislike(userID, postID, commentID int, like bool) error {
 	return nil
 }
 
+// ===================================================================================
 func AddCommentLike(userID, postID, commentID int) error {
 	return AddCommentLikeOrDislike(userID, postID, commentID, true)
 }
 
+// ===================================================================================
 func AddCommentDislike(userID, postID, commentID int) error {
 	return AddCommentLikeOrDislike(userID, postID, commentID, false)
+}
+
+// ===================================================================================
+func GetNumberOfLikes(commentID int) int {
+	query := `SELECT COUNT(*) FROM Comment_Likes WHERE Comment_ID = ? AND Comment_Like = 1`
+	var likesCount int
+	err := dbHandler.DB.QueryRow(query, commentID).Scan(&likesCount)
+
+	if err != nil {
+		fmt.Printf("Error fetching likes count for CommentID: %d, Error: %v\n", commentID, err)
+		return 0
+	}
+
+	return likesCount
+}
+
+// ===================================================================================
+func GetNumberOfDislikes(commentID int) int {
+	query := `SELECT COUNT(*) FROM Comment_Likes WHERE Comment_ID = ? AND Comment_Like = 0`
+	var dislikesCount int
+	err := dbHandler.DB.QueryRow(query, commentID).Scan(&dislikesCount)
+
+	if err != nil {
+		fmt.Printf("Error fetching dislikes count for CommentID: %d, Error: %v\n", commentID, err)
+		return 0
+	}
+
+	return dislikesCount
 }
