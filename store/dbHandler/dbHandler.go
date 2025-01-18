@@ -41,11 +41,11 @@ func ReCreateDB(sqlCommandsFilePath, dbFilePath string) error {
 		return fmt.Errorf("failed to read SQL file: %v", err)
 	}
 
-	db, err := sql.Open("sqlite3", "./store/dbHandler/forum.db")
+	DB, err := sql.Open("sqlite3", "./store/dbHandler/forum.db")
 	if err != nil {
 		return fmt.Errorf("failed to open DB: %v", err)
 	}
-	defer db.Close()
+	defer DB.Close()
 
 	// Split SQL commands and Convert it to string
 	commands := strings.Split(string(sqlCommands), ";")
@@ -56,7 +56,7 @@ func ReCreateDB(sqlCommandsFilePath, dbFilePath string) error {
 		if trimmedCommand == "" {
 			continue
 		}
-		if _, err := db.Exec(trimmedCommand); err != nil {
+		if _, err := DB.Exec(trimmedCommand); err != nil {
 			return fmt.Errorf("failed to execute SQL command: %s, error: %v", trimmedCommand, err)
 		}
 	}
