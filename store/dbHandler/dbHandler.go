@@ -19,7 +19,7 @@ func OpenDB() error {
 	var err error
 
 	// Check if the database file exists and recreate it if it doesn't
-	if FileExists(dbFile) {
+	if FileExists(dbFilePath) {
 		log.Printf("Database file %s already exists. Skipping recreation.\n", dbFile)
 	} else {
 		if err := ReCreateDB(sqlCommandsFilePath, dbFilePath); err != nil {
@@ -41,7 +41,7 @@ func ReCreateDB(sqlCommandsFilePath, dbFilePath string) error {
 		return fmt.Errorf("failed to read SQL file: %v", err)
 	}
 
-	DB, err := sql.Open("sqlite3", "./store/dbHandler/forum.db")
+	DB, err := sql.Open("sqlite3", dbFilePath)
 	if err != nil {
 		return fmt.Errorf("failed to open DB: %v", err)
 	}
