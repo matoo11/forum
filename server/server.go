@@ -11,5 +11,5 @@ func StartServer() {
 	http.HandleFunc("/", handlers.MainHandler)
 	http.Handle("/css/", http.StripPrefix("/css/", http.FileServer(http.Dir("web/static/css"))))
 	fmt.Println("Starting server on http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":5050", nil))
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
