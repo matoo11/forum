@@ -96,3 +96,24 @@ func DeleteUser(userID int) {
 		log.Fatal(err)
 	}
 }
+
+func CreateAdminUser() error {
+	user := User{
+		Username:        "admin",
+		Password:        "q1w2e3r4",
+		Email:           "Admin@Reboot01.com",
+		FirstName:       "John",
+		LastName:        "Doe",
+		UserRoleID:      1,
+		CreatedByID:     1,
+		CreationTime:    time.Now(),
+		LastUpdatedByID: 1,
+		LastUpdatedTime: time.Now(),
+		IsActive:        true,
+	}
+
+	if err := CreateUser(user); err != nil {
+		return err
+	}
+	return nil
+}
