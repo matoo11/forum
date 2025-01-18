@@ -4,298 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-        }
-
-        /* Header Styling */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: white;
-            padding: 10px 20px;
-            color: black;
-            width: 100%;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            border-bottom: 2px solid #000000;
-        }
-
-        /* Sidebar Styling */
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            background-color: white;
-            position: fixed;
-            top: 30px;
-            left: 0;
-            padding-top: 20px;
-            color: black;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding-bottom: 20px;
-            border-right: 2px solid #000000;
-        }
-
-        .sidebar-logo {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .sidebar-logo img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-        }
-
-        .sidebar-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .sidebar-link {
-            padding: 12px 20px;
-            color: rgb(0, 0, 0);
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            margin-bottom: 10px;
-            transition: background-color 0.3s ease;
-        }
-
-        .sidebar-link:hover {
-            background-color: #FFB84D; /* Light hover color */
-            border-radius: 5px;
-        }
-
-        .sidebar-options {
-            margin-top: 20px;
-        }
-
-        .sidebar-option {
-            display: block;
-            padding: 12px 20px;
-            color: rgb(0, 0, 0);
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            margin-bottom: 10px;
-            transition: background-color 0.3s ease;
-        }
-
-        .sidebar-option:hover {
-            background-color: #FFB84D;
-            border-radius: 5px;
-        }
-        /* Main Content Styling */
-        .main-content {
-            margin-left: 250px; /* Sidebar space */
-            padding: 20px;
-            width: calc(100% - 250px);
-            overflow-y: auto;
-            margin-top: 60px; /* Space for the header */
-        }
-
-        /* Form and Posts */
-        .post-form {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 20px;
-        }
-
-        .post-input {
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
-
-        .category-container {
-            margin-bottom: 20px;
-        }
-
-        .category-label {
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .checkbox-container label {
-            margin-right: 10px;
-        }
-
-        .post-submit {
-            padding: 10px 20px;
-            background-color: #FF4500;
-            border: none;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .post-submit:hover {
-            background-color: #FFB84D;
-        }
-
-        .posts-list {
-            margin-top: 20px;
-        }
-
-        .post {
-            background-color: #f9f9f9;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .post-title {
-            font-weight: 600;
-            font-size: 18px;
-        }
-
-        .post-meta {
-            font-size: 14px;
-            color: #888;
-        }
-
-        .post-content {
-            margin-top: 10px;
-            font-size: 16px;
-        }
-
-        .post-form input,
-        .post-form button {
-            margin-top: 10px;
-        }
-        body{margin-top:20px;}
-
-/*==================================================
-  Post Contents CSS
-  ==================================================*/
-
-.post-content{
-  background: #f8f8f8;
-  border-radius: 4px;
-  width: 100%;
-  border: 1px solid #f1f2f2;
-  margin-bottom: 20px;
-  overflow: hidden;
-  position: relative;
-}
-
-.post-content img.post-image, video.post-video, .google-maps{
-  width: 100%;
-  height: auto;
-}
-
-.post-content .google-maps .map{
-  height: 300px;
-}
-
-.post-content .post-container{
-  padding: 20px;
-}
-
-.post-content .post-container .post-detail{
-  margin-left: 65px;
-  position: relative;
-}
-
-.post-content .post-container .post-detail .post-text{
-  line-height: 24px;
-  margin: 0;
-}
-
-.post-content .post-container .post-detail .reaction{
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-.post-content .post-container .post-detail .post-comment{
-  display: inline-flex;
-  margin: 10px auto;
-  width: 100%;
-}
-
-.post-content .post-container .post-detail .post-comment img.profile-photo-sm{
-  margin-right: 10px;
-}
-
-.post-content .post-container .post-detail .post-comment .form-control{
-  height: 30px;
-  border: 1px solid #ccc;
-  box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
-  margin: 7px 0;
-  min-width: 0;
-}
-
-img.profile-photo-md {
-    height: 50px;
-    width: 50px;
-    border-radius: 50%;
-}
-
-img.profile-photo-sm {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
-}
-
-.text-green {
-    color: #8dc63f;
-}
-
-.text-red {
-    color: #ef4136;
-}
-
-.following {
-    color: #8dc63f;
-    font-size: 12px;
-    margin-left: 20px;
-}
-
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.post-comment p {
-    display: block;
-    margin-bottom: 10px; /* Optional: adds space between paragraphs */
-}
-
-.comment-reaction {
-    display: flex;
-    gap: 10px; /* Space between the buttons */
-}
-
-.comment-reaction a {
-    display: inline-block;
-    text-decoration: none; /* Optional: removes underlining */
-}
-
-.profile-photo-sm {
-    margin-right: 10px; /* Optional: space between image and text */
-}
-    </style>
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <header class="header">
@@ -303,58 +13,36 @@ img.profile-photo-sm {
         <div class="header-left">
             <h2>Welcome, {{.Username}}!</h2>
         </div>
-        <div class="header-center">
-            <form method="GET" action="/home">
-                <button type="submit" name="category" value="General" class="filter-button">General</button>
-                <button type="submit" name="category" value="Gaming" class="filter-button">Gaming</button>
-                <button type="submit" name="category" value="Sport" class="filter-button">Sport</button>
-                <button type="submit" name="myposts" value="True" class="filter-button">My Posts</button>
-                <button type="submit" name="mylikedposts" value="True" class="filter-button">Posts I Liked</button>
-            </form>
-        </div>
-            <div class="header-right">
-                <a href="/home" class="nav-link">Home</a>
-                <a href="/profile" class="nav-link">My Profile</a>
-                <a href="/notifications" class="nav-link">Notifications</a>
-                <a href="/signout" class="btn btn-signout">Sign Out</a>
-            </div>
         {{else}}
         <h2>Welcome Guest</h2>
-        <div class="header-center">
-            <form method="GET" action="/home">
-                <button type="submit" name="category" value="General" class="filter-button">General</button>
-                <button type="submit" name="category" value="Gaming" class="filter-button">Gaming</button>
-                <button type="submit" name="category" value="Sport" class="filter-button">Sport</button>
-            </form>
-        </div>   
-        <div class="header-right">
-            <a href="/home" class="nav-link">Home</a>
-            <a href="/signin" class="btn btn-signout">Sign In</a>
-        </div>
         {{end}}
     </header>
+
     <div class="sidebar">
         {{if .Username}}
+        <div class="sidebar-logo">
+        </div>
         <div class="sidebar-links">
-            <a href="/home" class="sidebar-link">Home</a>
-            <a href="/profile" class="sidebar-link">Profile</a>
-            <a href="/myposts" class="sidebar-link">My Posts</a>
-            <a href="/mylikedposts" class="sidebar-link">Posts I Liked</a>
-            <a href="/notifications" class="sidebar-link">Notifications</a>
+                        <a href="/home" class="sidebar-link">Home</a>
+            <a href="/home?category=General" class="sidebar-link">General</a>
+            <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
+            <a href="/home?category=Sport" class="sidebar-link">Sport</a>
+            <a href="/home?myposts=True" class="sidebar-link">My Posts</a>
+            <a href="/home?mylikedposts=True" class="sidebar-link">Posts I Liked</a>
         </div>
         <div class="sidebar-options">
-            <a href="/settings" class="sidebar-option">Settings</a>
-            <a href="/signout" class="sidebar-option">Sign Out</a>
+            <a href="/signout" class="sidebar-link signout">Sign Out</a>
         </div>
         {{else}}
         <div class="sidebar-links">
             <a href="/home" class="sidebar-link">Home</a>
         </div>
         <div class="sidebar-options">
-            <a href="/signin" class="sidebar-option">Sign In</a>
+            <a href="/signin" class="sidebar-link signout">Sign In</a>
         </div>
         {{end}}
     </div>
+
     <div class="main-content">
         {{if .Username}}
         <form action="/home" method="post" class="post-form">
@@ -376,85 +64,77 @@ img.profile-photo-sm {
             <button type="submit" class="post-submit">Post</button>
         </form>
         {{end}}
+
         <div class="posts-list">
             {{range .DisplayedPosts}}
-            <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <div class="post-content">
-                            <div class="post-container">
-                                <img src="https://bootdey.com/img/Content/avatar/avatar6.png" alt="user" class="profile-photo-md pull-left">
-                                <div class="post-detail">
-                                <div class="user-info">
-                                    <h3><b>{{.PosterUsername}}</b></h3>
-                                    <p class="text-muted">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                                </div>
-                                <div class="reaction">
-                                    <form action="/post_like" method="POST" class="reaction-form">
-                                        <input type="hidden" name="postID" value="{{.PostID}}">
-                                        <button type="submit" class="btn text-green">
-                                            <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
-                                        </button>
-                                    </form>
-                                    <form action="/post_dislike" method="POST" class="reaction-form">
-                                        <input type="hidden" name="postID" value="{{.PostID}}">
-                                        <button type="submit" class="btn text-red">
-                                            <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
-                                        </button>
-                                    </form>
-                                </div>
-                                <div class="line-divider"></div>
-                                <div class="post-text">
-                                    <p>{{.PostText}}<i class="em em-anguished"></i> <i class="em em-anguished"></i> <i class="em em-anguished"></i></p>
-                                </div>
-                                <b>Category:</b>
-                                {{range $index, $category := .Categories}}
-                                {{if $index}}, {{end}}{{.}}
-                                {{end}}
-                                <div class="line-divider"></div>
-                                
-                                {{range .Comments}}
-                                <div class="post-comment">
-                                    <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="" class="profile-photo-sm">
-                                    <p><b>{{.CommenterUsername}} </b><i class="em em-laughing"></i>Commented on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                                    <p class="text-muted">{{.CommentText}}</p>
-                                    <div class="comment-reaction">
-                                        <form action="/comment_like" method="POST" class="reaction-form">
-                                            <input type="hidden" name="postID" value="{{.PostID}}">
-                                            <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                            <button type="submit" class="btn text-green">
-                                                <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
-                                            </button>
-                                        </form>
-                                        <form action="/comment_dislike" method="POST" class="reaction-form">
-                                            <input type="hidden" name="postID" value="{{.PostID}}">
-                                            <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                            <button type="submit" class="btn text-red">
-                                                <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                                {{end}}
+            <div class="post-content">
+                <div class="post-container">
+                    <img src="https://bootdey.com/img/Content/avatar/avatar6.png" alt="user" class="profile-photo-md pull-left">
+                    <div class="post-detail">
+                        <div class="user-info">
+                            <h3><b>{{.PosterUsername}}</b></h3>
+                            <p class="text-muted">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                        </div>
+                        <div class="reaction">
+                            <form action="/post_like" method="POST" class="reaction-form">
+                                <input type="hidden" name="postID" value="{{.PostID}}">
+                                <button type="submit" class="btn text-green">
+                                    <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                </button>
+                            </form>
+                            <form action="/post_dislike" method="POST" class="reaction-form">
+                                <input type="hidden" name="postID" value="{{.PostID}}">
+                                <button type="submit" class="btn text-red">
+                                    <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                </button>
+                            </form>
+                        </div>
+                        <div class="line-divider"></div>
+                        <div class="post-text">
+                            <p>{{.PostText}}</p>
+                        </div>
+                        <b>Category:</b>
+                        {{range $index, $category := .Categories}}
+                        {{if $index}}, {{end}}{{.}}
+                        {{end}}
+                        <div class="line-divider"></div>
+                        {{range .Comments}}
+                        <div class="post-comment">
+                            <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="" class="profile-photo-sm">
+                            <p><b>{{.CommenterUsername}}</b> Commented on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                            <p class="text-muted">{{.CommentText}}</p>
+                            <div class="comment-reaction">
+                                <form action="/comment_like" method="POST" class="reaction-form">
+                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                    <button type="submit" class="btn text-green">
+                                        <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                    </button>
+                                </form>
+                                <form action="/comment_dislike" method="POST" class="reaction-form">
+                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                    <button type="submit" class="btn text-red">
+                                        <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        {{end}}
 
-                                <div class="post-comment">
-                                    <form action="/create_comment" method="POST">
-                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="" class="profile-photo-sm">
-                                        <input type="text" class="form-control" name="textcomment" placeholder="Post a comment" required>
-                                        <input type="hidden" name="postID" value="{{.PostID}}"> 
-                                        <button type="submit">Send comment</button>
-                                    </form>
-                                    
-                                </div>
-                                </div>
-                            </div>
-                            </div>
+                        <div class="post-comment">
+                            <form action="/create_comment" method="POST">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="" class="profile-photo-sm">
+                                <input type="text" class="form-control" name="textcomment" placeholder="Post a comment" required>
+                                <input type="hidden" name="postID" value="{{.PostID}}"> 
+                                <button type="submit" class="btn btn-primary">Comment</button>
+                            </form>
                         </div>
                     </div>
                 </div>
+            </div>
             {{end}}
-        </div> 
+        </div>
     </div>
 </body>
 </html>
