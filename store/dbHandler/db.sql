@@ -205,3 +205,10 @@ CREATE TABLE Users
   PRIMARY KEY (User_ID AUTOINCREMENT),
   FOREIGN KEY (User_Role_ID) REFERENCES User_Roles (User_Role_ID)
 );
+
+-- Creating Defualt Categories
+INSERT INTO Categories (Category_Text, Created_By_ID, Creation_Time, Last_Updated_By_ID, Last_Updated_Time)
+VALUES 
+('General', 1, CURRENT_TIMESTAMP, 1, CURRENT_TIMESTAMP),
+('Gaming', 1, CURRENT_TIMESTAMP, 1, CURRENT_TIMESTAMP),
+('Sport', 1, CURRENT_TIMESTAMP, 1, CURRENT_TIMESTAMP);
