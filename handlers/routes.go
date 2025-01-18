@@ -40,6 +40,10 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		LikeCommentHandler(w, r)
 	case "/dislike_comment":
 		DislikeCommentHandler(w, r)
+	case "/like_post":
+		LikePostHandler(w, r)
+	case "/dislike_post":
+		DislikePostHandler(w, r)	
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}

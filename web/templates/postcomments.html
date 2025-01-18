@@ -8,42 +8,60 @@
 </head>
 
 <body>
-    <h2>Username: {{.Username}}</h2>
-    <h2>Post Content: {{.PostText}}</h2>
+    <div class="post-data">
+        <h2>Username: {{.Username}}</h2>
+        <h2>Post Content: {{.PostText}}</h2>
+        <div class="post-likes-section">
+            <!-- Like Form (for post) -->
+            <form action="/like_post" method="POST" style="display:inline;">
+                <input type="hidden" name="userID" value="{{$.UserID}}">
+                <input type="hidden" name="postID" value="{{$.ID}}">
+                <button type="submit" name="action" value="like">👍 Like</button>
+            </form> 
+
+            <!-- Dislike Form (for post) -->
+            <form action="/dislike_post" method="POST" style="display:inline;">
+                <input type="hidden" name="userID" value="{{$.UserID}}">
+                <input type="hidden" name="postID" value="{{$.ID}}">
+                <button type="submit" name="action" value="dislike">👎 Dislike</button>
+            </form>
+        </div>
+    </div>
+
     <h3>Comments:</h3>
     <div class="comments">
         {{range .Comments}}
             <div class="comment">
-                
                 <p><strong>Comment Text:</strong> {{.CommentText}} <br> 
-                <strong>Posted by</strong> {{.CommentUser}} <br> 
+                <strong>Posted by:</strong> {{.CommentUser}} <br> 
                 <strong>On:</strong> {{.CreationTime}}</p>
                 <p><strong>Likes:</strong> {{.LikesCount}} | <strong>Dislikes:</strong> {{.DislikesCount}}</p>
                 <div class="liksection">
-                <form action="/like_comment" style="display:inline;">
-                    <input type="hidden" name="userID" value="{{$.UserID}}">
-                    <input type="hidden" name="postID" value="{{$.ID}}">
-                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                    <button type="submit" name="action" value="like">👍 Like</button>
-                </form> 
-                
-                <form action="/dislike_comment" method="POST" style="display:inline;">
-                    <input type="hidden" name="userID" value="{{$.UserID}}">
-                    <input type="hidden" name="postID" value="{{$.ID}}">
-                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                    <button type="submit" name="action" value="dislike">👎 Dislike</button>
-                </form>
+                    <!-- Comment Like Form -->
+                    <form action="/like_comment" method="POST" style="display:inline;">
+                        <input type="hidden" name="userID" value="{{$.UserID}}">
+                        <input type="hidden" name="postID" value="{{$.ID}}">
+                        <input type="hidden" name="commentID" value="nil">
+                        <button type="submit" name="action" value="like">👍 Like</button>
+                    </form> 
+
+                    <!-- Comment Dislike Form -->
+                    <form action="/dislike_comment" method="POST" style="display:inline;">
+                        <input type="hidden" name="userID" value="{{$.UserID}}">
+                        <input type="hidden" name="postID" value="{{$.ID}}">
+                        <input type="hidden" name="commentID" value="nil">
+                        <button type="submit" name="action" value="dislike">👎 Dislike</button>
+                    </form>
                 </div>
-              
             </div>
         {{else}}
             <div class="comment">
                 <p>No comments available.</p>
             </div>
         {{end}}
-        
+
         <!-- Comment Form -->
-        <form action="/create_Comment" method="POST" class="comment-form">
+        <form action="/create_comment" method="POST" class="comment-form">
             <input type="hidden" name="postID" value="{{.ID}}">
             <label for="textcomment">Comment:</label>
             <textarea id="textcomment" name="textcomment" placeholder="Enter your comment here...." required rows="4"></textarea>
