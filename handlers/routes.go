@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
 	"os"
@@ -19,6 +20,7 @@ var templates = map[string]string{
 func MainHandler(w http.ResponseWriter, r *http.Request) {
 	if loadError != nil {
 		ErrorPage(w, http.StatusInternalServerError)
+		fmt.Println("case 0")
 		return
 	}
 	switch r.URL.Path {
@@ -36,6 +38,8 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		CommentHandler(w,r)
 	case "/postscomment":
 		ViewHandler(w,r)	
+	case "/filter":
+		FilterPostsHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
@@ -61,9 +65,11 @@ func RenderTemplate(w http.ResponseWriter, path string, data interface{}) {
 	tmpl, err := template.ParseFiles(path)
 	if err != nil {
 		ErrorPage(w, http.StatusInternalServerError)
+		fmt.Println("case 1")
 		return
 	}
 	if err := tmpl.Execute(w, data); err != nil {
 		ErrorPage(w, http.StatusInternalServerError)
+		fmt.Println("case 2")
 	}
 }

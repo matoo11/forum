@@ -32,6 +32,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		RenderTemplate(w, "./web/templates/sayedhome.html", data)
 		return
 	}
+	
 	if r.Method == http.MethodPost {
 		message := r.FormValue("post")
 		categories := r.Form["category"]

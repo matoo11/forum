@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"forum/store/dbHandler"
+	"strings"
 	"time"
 )
 
@@ -271,3 +272,141 @@ func GetPostTextByID(postID int) (string, error) {
 //* Return: post - type Post
 
 //===================================================================================
+
+func ConvertBlogPostToPost(blogPost BlogPost) Post {
+    return Post{
+        PostID:          blogPost.ID, // Assuming ID maps to PostID
+        PostText:        blogPost.Content,
+        UserID:          0, // Placeholder, set as needed
+        ImageID:         0, // Placeholder, set as needed
+        CategoryID:      []string{}, // Placeholder, set as needed
+        Username:        "", // Placeholder, set as needed
+        CreatedByID:     0, // Placeholder, set as needed
+        CreationTime:    "", // Placeholder, set as needed
+        LastUpdatedByID: 0, // Placeholder, set as needed
+        LastUpdatedTime: time.Time{}, // Placeholder, set as needed
+        IsActive:        true, // Set based on your logic
+        Comments:        []Comment{}, // Placeholder, set as needed
+    }
+}
+func GetPostsByCategories(categoryNames []string) ([]Post, error) {
+    var posts []Post
+
+    // Check if the database connection is nil
+    if dbHandler.DB == nil {
+        return nil, fmt.Errorf("database connection is not initialized")
+    }
+
+    // Step 1: Check if "General" is in the categoryNames
+    isGeneralSelected := false
+    for _, name := range categoryNames {
+        if name == "General" {
+            isGeneralSelected = true
+            break
+        }
+    }
+
+    if isGeneralSelected {
+        // If "General" is selected, fetch all posts
+        query := `
+            SELECT DISTINCT p.Post_ID, p.Post_Text, p.User_ID, p.Image_ID, u.User_Name, 
+                            p.Created_By_ID, p.Creation_Time, p.Last_Updated_By_ID, 
+                            p.Last_Updated_Time, p.Is_Active
+            FROM Posts p
+            INNER JOIN Users u ON p.User_ID = u.User_ID
+            WHERE p.Is_Active = TRUE
+        `
+        rows, err := dbHandler.DB.Query(query)
+        if err != nil {
+            return nil, fmt.Errorf("error fetching all posts: %v", err)
+        }
+        defer rows.Close()
+
+        for rows.Next() {
+            var post Post
+            if err := rows.Scan(&post.PostID, &post.PostText, &post.UserID, &post.ImageID, &post.Username,
+                &post.CreatedByID, &post.CreationTime, &post.LastUpdatedByID,
+                &post.LastUpdatedTime, &post.IsActive); err != nil {
+                return nil, fmt.Errorf("error scanning post: %v", err)
+            }
+            posts = append(posts, post)
+        }
+        return posts, nil
+    }
+
+    // Step 2: Fetch Category IDs for non-"General" categories
+    placeholders := make([]string, len(categoryNames))
+    for i := range categoryNames {
+        placeholders[i] = "?"
+    }
+
+    categoryQuery := `
+        SELECT Category_ID 
+        FROM Categories 
+        WHERE Category_Text IN (` + strings.Join(placeholders, ",") + `)
+          AND Is_Active = TRUE
+    `
+    args := make([]interface{}, len(categoryNames))
+    for i, name := range categoryNames {
+        args[i] = name
+    }
+
+    rows, err := dbHandler.DB.Query(categoryQuery, args...)
+    if err != nil {
+        return nil, fmt.Errorf("error fetching category IDs: %v", err)
+    }
+    defer rows.Close()
+
+    var categoryIDs []int
+    for rows.Next() {
+        var categoryID int
+        if err := rows.Scan(&categoryID); err != nil {
+            return nil, fmt.Errorf("error scanning category ID: %v", err)
+        }
+        categoryIDs = append(categoryIDs, categoryID)
+    }
+    if len(categoryIDs) == 0 {
+        return posts, nil // No matching categories found
+    }
+
+    // Step 3: Fetch Posts by Category IDs
+    placeholders = make([]string, len(categoryIDs))
+    for i := range categoryIDs {
+        placeholders[i] = "?"
+    }
+
+    postQuery := `
+        SELECT DISTINCT p.Post_ID, p.Post_Text, p.User_ID, p.Image_ID, u.User_Name, 
+                        p.Created_By_ID, p.Creation_Time, p.Last_Updated_By_ID, 
+                        p.Last_Updated_Time, p.Is_Active
+        FROM Posts p
+        INNER JOIN Post_Categories pc ON p.Post_ID = pc.Post_ID
+        INNER JOIN Users u ON p.User_ID = u.User_ID
+        WHERE pc.Category_ID IN (` + strings.Join(placeholders, ",") + `)
+          AND p.Is_Active = TRUE
+    `
+    postArgs := make([]interface{}, len(categoryIDs))
+    for i, id := range categoryIDs {
+        postArgs[i] = id
+    }
+
+    rows, err = dbHandler.DB.Query(postQuery, postArgs...)
+    if err != nil {
+        return nil, fmt.Errorf("error fetching posts: %v", err)
+    }
+    defer rows.Close()
+
+    for rows.Next() {
+        var post Post
+        if err := rows.Scan(&post.PostID, &post.PostText, &post.UserID, &post.ImageID, &post.Username,
+            &post.CreatedByID, &post.CreationTime, &post.LastUpdatedByID,
+            &post.LastUpdatedTime, &post.IsActive); err != nil {
+            return nil, fmt.Errorf("error scanning post: %v", err)
+        }
+        posts = append(posts, post)
+    }
+
+    return posts, nil
+}
+
+

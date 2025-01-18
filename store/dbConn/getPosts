@@ -1,0 +1,70 @@
+
+package dbConn
+
+import (
+	"database/sql"
+	"forum/store/dbHandler"
+)
+
+func GetPostsByUserID(db *sql.DB, userID int) ([]Post, error) {
+	rows, err := db.Query("SELECT id, title, content, user_id FROM posts WHERE user_id = ?", userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var posts []Post
+	for rows.Next() {
+		var post Post
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.UserID); err != nil {
+			return nil, err
+		}
+		posts = append(posts, post)
+	}
+	return posts, nil
+}
+
+
+
+import (
+
+    "database/sql"
+
+    "forum/store/dbHandler"
+
+)
+
+
+func GetPostsByUserID(db *sql.DB, userID int) ([]Post, error) {
+
+    rows, err := db.Query("SELECT id, title, content, user_id FROM posts WHERE user_id = ?", userID)
+
+    if err != nil {
+
+        return nil, err
+
+    }
+
+    defer rows.Close()
+
+
+
+    var posts []Post
+
+    for rows.Next() {
+
+        var post Post
+
+        if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.UserID); err != nil {
+
+            return nil, err
+
+        }
+
+        posts = append(posts, post)
+
+    }
+
+    return posts, nil
+
+}

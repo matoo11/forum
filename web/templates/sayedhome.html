@@ -10,38 +10,59 @@
     <div class="sidebar">
         <a href="#welcome" class="sidebar-item">Welcome</a>
         <a href="#home" class="sidebar-item">Home</a>
-        <a href="#profile" class="sidebar-item">My Profile</a>
-        <a href="#likes" class="sidebar-item">My Likes</a>
+        <!-- <a href="#profile" class="sidebar-item">My Profile</a> -->
+        <!-- <a href="#likes" class="sidebar-item">My Likes</a> -->
         <a href="#post" class="sidebar-item">Create Post</a>
-        <a href="#settings" class="sidebar-item">Settings</a>
+        <!-- <a href="#settings" class="sidebar-item">Settings</a> -->
         <a href="#Posts" class="sidebar-item">Posts</a>
+        <a href="./web/templates/index.html" class="sidebar-item">Logout</a>
     </div>
 
     <div id="home" class="content">
         <h2>Welcome to Home</h2>
         <p>Below are the latest posts:</p>
+        <div class="filter-section">
+            <h3>Filter by Category:</h3>
+            <form id="filter-form" action="/filter" method="POST">
+                <label>
+                    <input type="checkbox" name="category" value="General"> General
+                </label>
+                <label>
+                    <input type="checkbox" name="category" value="Sport"> Sport
+                </label>
+                <label>
+                    <input type="checkbox" name="category" value="Gaming"> Gaming
+                </label>
+                <button type="submit" class="btn">Apply Filter</button>
+            </form>
+        </div>
         <div class="posts-list">
-            {{range .Posts}}
-            <div class="post">
-                <h2 class="post-title">{{.Username}}</h2>
-                <p class="post-meta">Posted on {{.CreationTime}}</p>
-                <p class="post-content">{{.PostText}}</p>
-                <form action="/create_Comment" method="POST">
-                    <input type="hidden" name="postID" value="{{.PostID}}">
-                    <label for="comment">Comment:</label>
-                    <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
-                    <button type="submit">Send comment</button>
-                </form>
-                <form action="/postscomment">
-                    <input type="hidden" name="postID" value="{{.PostID}}">
-                    <input type="hidden" name="PostText" value="{{.PostText}}">
-                    <input type="hidden" name="Username" value="{{.Username}}">
-                    <button type="submit">View comments</button>
-                </form>
-            </div>
+            {{if .Posts}}
+                {{range .Posts}}
+                <div class="post">
+                    <h2 class="post-title">{{.Username}}</h2>
+                    <p class="post-meta">Posted on {{.CreationTime}}</p>
+                    <p class="post-content">{{.PostText}}</p>
+                    <form action="/create_Comment" method="POST">
+                        <input type="hidden" name="postID" value="{{.PostID}}">
+                        <label for="comment">Comment:</label>
+                        <input type="text" id="textcomment" name="textcomment" placeholder="Enter your comment here....">
+                        <button type="submit">Send comment</button>
+                    </form>
+                    <form action="/postscomment">
+                        <input type="hidden" name="postID" value="{{.PostID}}">
+                        <input type="hidden" name="PostText" value="{{.PostText}}">
+                        <input type="hidden" name="Username" value="{{.Username}}">
+                        <button type="submit">View comments</button>
+                    </form>
+                </div>
+                {{end}}
+            {{else}}
+                <p>No posts found for the selected categories.</p>
             {{end}}
         </div>
     </div>
+    
 
     <div id="Posts" class="content">
         <h2>Posts Section</h2>

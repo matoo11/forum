@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/home.css" rel="stylesheet">
+    <title>Filtered Posts</title>
+</head>
+<body>
+    <div class="content">
+        <h2>Filtered Posts</h2>
+        <div class="posts-list">
+            {{if .Posts}}
+                {{range .Posts}}
+                <div class="post" style="background-color: white; border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
+                    <h2 class="post-title">{{.Username}}</h2>
+                    <p class="post-meta">Posted on {{.CreationTime}}</p>
+                    <p class="post-content">{{.PostText}}</p>
+                </div>
+                {{end}}
+            {{else}}
+                <p>No posts found. Please adjust your filters and try again.</p>
+            {{end}}
+        </div>
+        <a href="/home" class="btn">Back to Home</a>
+    </div>
+</body>
+</html>
