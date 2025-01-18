@@ -8,11 +8,11 @@
 
 
 <body>
-    <div>
+    <!-- <div>
         <fieldset action="/signout" method="post">
             <button type="submit" value="Submit" class="btn-logout">Log Out</button>
         </fieldset>
-    </div>
+    </div> -->
             
 
     <div class="welcomePage">
@@ -21,11 +21,13 @@
             <h2>Welcome, {{.Username}}!</h2>
             <p>You are successfully logged in.</p>
             <a href="/signout" class="btn btn-logout">Logout</a>
+            <a href="/home" class="btn btn-logout">Home</a>
         {{else}}
             <!-- Guest page -->
             <h2>Welcome Guest</h2>
             <p>Please log in to access your account.</p>
             <a href="/signin" class="btn">Login</a>
+            <a href="/home" class="btn btn-logout">Home</a>
         {{end}}
     </div>
 

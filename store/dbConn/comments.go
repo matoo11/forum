@@ -1,14 +1,11 @@
 package dbConn
-
 import (
 	"database/sql"
 	"fmt"
 	"log"
 	"time"
-
 	"forum/store/dbHandler"
 )
-
 type Comment struct {
 	CommentID       int
 	CommentText     string
@@ -19,7 +16,6 @@ type Comment struct {
 	LastUpdatedTime time.Time
 	IsActive        bool
 }
-
 func CreateComment(comment Comment) error {
 	statement := `INSERT INTO Comments 
 		( 
@@ -28,28 +24,27 @@ func CreateComment(comment Comment) error {
             Created_By_ID, 
             Creation_Time, 
             Last_Updated_By_ID, 
-            Last_Updated_Time, 
+            Last_Updated_Time
         ) 
         VALUES (?, ?, ?, ?, ?, ?)`
-	// formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
-	//! // FIXME: need to be taken from front-end
-
+	formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
+	
 	_, err := dbHandler.DB.Exec(
 		statement,
 		comment.CommentText,
 		comment.PostID,
 		comment.CreatedByID,
-		comment.CreationTime,
+		formattedCurrentTime,
 		comment.LastUpdatedByID,
 		comment.LastUpdatedTime,
-		comment.IsActive,
+		formattedCurrentTime,
 	)
 	if err != nil {
+		fmt.Print(err)
 		return err
 	}
 	return nil
 }
-
 func DeleteComment(comment Comment, loggedInUserID int) error {
 	var createdByID int
 	statement := `SELECT Created_By_ID FROM Comments WHERE Comment_ID = ?`
@@ -66,23 +61,19 @@ func DeleteComment(comment Comment, loggedInUserID int) error {
 		log.Fatal(err)
 		return err
 	}
-
 	return nil
 }
-//===================================================================================
+// ===================================================================================
 func GetCommentsByPostID(postID int) ([]Comment, error) {
 	var comments []Comment
-
 	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
 		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
 		FROM Comments WHERE Post_ID = ?`
-
 	data, err := dbHandler.DB.Query(statement, postID)
 	if err != nil {
 		return nil, err
 	}
 	defer data.Close()
-
 	for data.Next() {
 		var comment Comment
 		err := data.Scan(&comment.CommentID, &comment.CommentText, &comment.PostID,
@@ -93,23 +84,18 @@ func GetCommentsByPostID(postID int) ([]Comment, error) {
 		}
 		comments = append(comments, comment)
 	}
-
 	if err := data.Err(); err != nil {
 		return nil, err
 	}
-
 	return comments, nil
 }
-//===================================================================================
+// ===================================================================================
 func GetCommentByID(ID int) (Comment, error) {
 	var comment Comment
-
 	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
 		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
 		FROM Comments WHERE Comment_ID = ?`
-
 	row := dbHandler.DB.QueryRow(statement, ID)
-
 	err := row.Scan(&comment.CommentID, &comment.CommentText, &comment.PostID,
 		&comment.CreatedByID, &comment.CreationTime, &comment.LastUpdatedByID,
 		&comment.LastUpdatedTime, &comment.IsActive)
@@ -119,7 +105,6 @@ func GetCommentByID(ID int) (Comment, error) {
 		}
 		return comment, err
 	}
-
 	return comment, nil
 }
 //===================================================================================
