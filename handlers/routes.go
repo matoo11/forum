@@ -33,7 +33,7 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 	case "/home":
 		HomeHandler(w, r)
 	case "/create_comment":
-		CommentHandler(w, r)
+		CreateCommentHandler(w, r)
 	case "/postscomment":
 		ViewHandler(w, r)
 	case "/post_like":
