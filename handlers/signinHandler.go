@@ -64,7 +64,23 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
-			SetSessionHandler(w, session.SessionID)
+			_, err := r.Cookie("session_id")
+			if err != nil {
+				if err == http.ErrNoCookie {
+					dbConn.DeleteSession(session.SessionID)
+					sessionID, err := dbConn.CreateSession(user.UserID)
+					if err != nil {
+						http.Error(w, "Failed to create session", http.StatusInternalServerError)
+						return
+					}
+					SetSessionHandler(w, sessionID)
+				} else {
+					http.Error(w, "Failed to retrieve session cookie", http.StatusInternalServerError)
+					return
+				}
+			} else {
+				SetSessionHandler(w, session.SessionID)
+			}
 		} else {
 			sessionID, err := dbConn.CreateSession(user.UserID)
 			if err != nil {
@@ -74,6 +90,7 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 			SetSessionHandler(w, sessionID)
 		}
 		http.Redirect(w, r, "/home", http.StatusFound)
+
 	} else {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
