@@ -69,7 +69,7 @@
             {{range .DisplayedPosts}}
             <div class="post-content">
                 <div class="post-container">
-                    <img src="https://bootdey.com/img/Content/avatar/avatar6.png" alt="user" class="profile-photo-md pull-left">
+                    <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left">
                     <div class="post-detail">
                         <div class="user-info">
                             <h3><b>{{.PosterUsername}}</b></h3>
@@ -100,7 +100,7 @@
                         <div class="line-divider"></div>
                         {{range .Comments}}
                         <div class="post-comment">
-                            <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="" class="profile-photo-sm">
+                            <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
                             <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
                            
                             <div class="comment-reaction">
@@ -124,7 +124,7 @@
 
                         <div class="post-comment">
                             <form action="/create_comment" method="POST">
-                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="" class="profile-photo-sm">
+                                <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
                                 <input type="text" class="form-control" name="textcomment" placeholder="Post a comment" required>
                                 <input type="hidden" name="postID" value="{{.PostID}}"> 
                                <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
