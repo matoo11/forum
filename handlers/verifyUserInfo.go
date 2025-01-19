@@ -42,6 +42,7 @@ func VerifyUserInfo(userInfo SignupRequest) error {
 		func() error { return VerifyUsername(userInfo.Username) },
 		func() error { return VerifyEmail(userInfo.Email) },
 		func() error { return VerifyPassword(userInfo.Password) },
+		func() error { return VerifyConfirmPassword(userInfo.ConfirmPassword, userInfo.Password) },
 		func() error { return VerifyName(userInfo.FirstName) },
 		func() error { return VerifyName(userInfo.LastName) },
 		func() error { return VerifyDateOfBirth(userInfo.DateOfBirth) },
@@ -74,7 +75,7 @@ func VerifyUsername(username string) error {
 	}
 
 	exists, err := IsUsernameExists(username)
-	if err !=nil {
+	if err != nil {
 		return err
 	}
 
@@ -104,7 +105,7 @@ func VerifyEmail(email string) error {
 	}
 
 	exists, err := IsEmailExists(email)
-	if err !=nil {
+	if err != nil {
 		return err
 	}
 
@@ -118,6 +119,18 @@ func VerifyEmail(email string) error {
 func VerifyPassword(password string) error {
 	if len(password) < MinPasswordLength {
 		return fmt.Errorf("password must be at least %d characters long", MinPasswordLength)
+	}
+
+	if len(password) > MaxPasswordLength {
+		return fmt.Errorf("password must not exceed max length of %d characters", MaxPasswordLength)
+	}
+
+	return nil
+}
+
+func VerifyConfirmPassword(confirmPassword, password string) error {
+	if password != confirmPassword {
+		return fmt.Errorf("passwords do not match")
 	}
 
 	if len(password) > MaxPasswordLength {
@@ -220,7 +233,7 @@ func CalculateAge(dob *time.Time) (int, error) {
 	return age, nil
 }
 
-func IsUsernameExists(username string) (bool,error) {
+func IsUsernameExists(username string) (bool, error) {
 	var exists bool
 	err := dbHandler.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE User_Name = ?)", username).Scan(&exists)
 	if err != nil {
@@ -229,7 +242,7 @@ func IsUsernameExists(username string) (bool,error) {
 	return exists, nil
 }
 
-func IsEmailExists(email string) (bool,error) {
+func IsEmailExists(email string) (bool, error) {
 	var exists bool
 	err := dbHandler.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE Email = ?)", email).Scan(&exists)
 	if err != nil {
