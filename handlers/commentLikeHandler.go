@@ -23,7 +23,7 @@ func CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Error(w, "sign in to like a comment", http.StatusInternalServerError)
+		http.Redirect(w, r, "/signin?error=commentLike", http.StatusFound)
 		return
 	}
 

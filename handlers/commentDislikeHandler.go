@@ -23,7 +23,7 @@ func CommentDislikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Error(w, "sign in to dislike a comment", http.StatusInternalServerError)
+		http.Redirect(w, r, "/signin?error=commentDislike", http.StatusFound)
 		return
 	}
 

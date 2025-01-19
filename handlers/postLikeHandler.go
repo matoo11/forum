@@ -16,7 +16,7 @@ func PostLikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Error(w, "sign in to like a post", http.StatusInternalServerError)
+		http.Redirect(w, r, "/signin?error=postLike", http.StatusFound)
 		return
 	}
 

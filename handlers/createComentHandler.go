@@ -22,7 +22,7 @@ func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Error(w, "sign in to write a comment", http.StatusInternalServerError)
+		http.Redirect(w, r, "/signin?error=createComment", http.StatusFound)
 		return
 	}
 

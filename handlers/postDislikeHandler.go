@@ -16,7 +16,7 @@ func PostDislikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Error(w, "sign in to dislike a post", http.StatusInternalServerError)
+		http.Redirect(w, r, "/signin?error=postDislike", http.StatusFound)
 		return
 	}
 
