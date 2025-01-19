@@ -45,8 +45,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		LoggedInUsername = ""
 		fmt.Println(err)
 	} else {
-		LoggedinUserID = session.UserID
-		user, err := dbConn.GetUserByID(LoggedinUserID)
+		LoggedInUserID = session.UserID
+		user, err := dbConn.GetUserByID(LoggedInUserID)
 		if err != nil {
 			fmt.Println(err)
 		}
