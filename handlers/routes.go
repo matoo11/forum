@@ -32,23 +32,30 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		SignoutHandler(w, r)
 	case "/home":
 		HomeHandler(w, r)
-	case "/create_post":
-		CreatePostHandler(w, r)
-	case "/create_Comment":
-		CommentHandler(w,r)
-	case "/postcomments":
-		ViewHandler(w,r)
+	case "/create_comment":
+		CommentHandler(w, r)
+	case "/postscomment":
+		ViewHandler(w, r)
+	case "/post_like":
+		PostLikeHandler(w, r)
+	case "/post_dislike":
+		PostDislikeHandler(w, r)
+	case "/comment_like":
+		CommentLikeHandler(w, r)
+	case "/comment_dislike":
+		CommentDislikeHandler(w, r)
 	default:
 		ErrorPage(w, http.StatusNotFound)
 	}
 }
 
 func ErrorPage(w http.ResponseWriter, status int) {
-	_, err := os.Stat("./templates/error.html")
+	_, err := os.Stat("./web/templates/error.html")
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return
 	}
+
 	w.WriteHeader(status)
 	RenderTemplate(w, templates["error"], struct {
 		ErrorStatus int

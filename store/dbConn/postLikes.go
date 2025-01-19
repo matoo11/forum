@@ -53,8 +53,8 @@ func AddPostLikeOrDislike(userID, postID int, like bool) error {
 								Post_Like = ?,
 								Last_Updated_By_ID = ?,
 								Last_Updated_Time = ?
-								WHERE User_ID = ?`
-			_, err := dbHandler.DB.Exec(updateStatement, like, userID, formattedCurrentTime, userID)
+								WHERE User_ID = ? AND Post_ID = ?`
+			_, err := dbHandler.DB.Exec(updateStatement, like, userID, formattedCurrentTime, userID, postID)
 			if err != nil {
 				return fmt.Errorf("failed to update Post_Like: %v", err)
 			}
@@ -64,8 +64,8 @@ func AddPostLikeOrDislike(userID, postID int, like bool) error {
 								Post_Like = NULL, 
 								Last_Updated_By_ID = ?, 
 								Last_Updated_Time = ? 
-								WHERE User_ID = ?`
-			_, err := dbHandler.DB.Exec(updateStatement, userID, formattedCurrentTime, userID)
+								WHERE User_ID = ? AND Post_ID = ?`
+			_, err := dbHandler.DB.Exec(updateStatement, userID, formattedCurrentTime, userID, postID)
 			if err != nil {
 				return fmt.Errorf("failed to reset Post_Like: %v", err)
 			}
