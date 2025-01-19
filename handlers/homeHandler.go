@@ -111,9 +111,20 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
 		message := r.FormValue("post")
 		categories := r.Form["category"]
+
 		if message == "" {
-			ErrorPage(w,http.StatusBadRequest)
+			ErrorPage(w, http.StatusBadRequest)
+			return
 		}
+		
+		for _, category := range categories {
+			if category == "" || category == "General" || category == "Sport" || category == "Gaming" {
+				continue
+			}
+			ErrorPage(w, http.StatusBadRequest)
+			return
+		}
+
 		post := dbConn.Post{
 			PostText: message,
 			UserID:   session.UserID,
@@ -122,7 +133,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/home", http.StatusFound)
 		return
 	}
-	ErrorPage(w,http.StatusMethodNotAllowed)
+	ErrorPage(w, http.StatusMethodNotAllowed)
 }
 
 func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
