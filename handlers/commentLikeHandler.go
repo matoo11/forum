@@ -21,14 +21,13 @@ func CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid comment ID", http.StatusBadRequest)
 		return
 	}
-	session, err := dbConn.GetSessionFromCookie(r)
 
-	if err != nil {
+	if LoggedInUserID == 0 {
 		http.Error(w, "sign in to like a comment", http.StatusInternalServerError)
 		return
 	}
 
-	dbConn.AddCommentLike(session.UserID, postIDInt, commentIDInt)
+	dbConn.AddCommentLike(LoggedInUserID, postIDInt, commentIDInt)
 
 	http.Redirect(w, r, "/home", http.StatusFound)
 }

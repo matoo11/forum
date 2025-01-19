@@ -14,14 +14,13 @@ func PostLikeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid post ID", http.StatusBadRequest)
 		return
 	}
-	session, err := dbConn.GetSessionFromCookie(r)
 
-	if err != nil {
+	if LoggedInUserID == 0 {
 		http.Error(w, "sign in to like a post", http.StatusInternalServerError)
 		return
 	}
 
-	dbConn.AddPostLike(session.UserID, postIDInt)
+	dbConn.AddPostLike(LoggedInUserID, postIDInt)
 
 	http.Redirect(w, r, "/home", http.StatusFound)
 }

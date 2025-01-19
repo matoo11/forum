@@ -21,14 +21,13 @@ func CommentDislikeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid comment ID", http.StatusBadRequest)
 		return
 	}
-	session, err := dbConn.GetSessionFromCookie(r)
 
-	if err != nil {
+	if LoggedInUserID == 0 {
 		http.Error(w, "sign in to dislike a comment", http.StatusInternalServerError)
 		return
 	}
 
-	dbConn.AddCommentDislike(session.UserID, postIDInt, commentIDInt)
+	dbConn.AddCommentDislike(LoggedInUserID, postIDInt, commentIDInt)
 
 	http.Redirect(w, r, "/home", http.StatusFound)
 }
