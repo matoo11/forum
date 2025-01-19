@@ -45,22 +45,23 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		username = strings.TrimSpace(username)
 
 		if username == "" || password == "" {
-			ErrorPage(w,http.StatusBadRequest)
+			ErrorPage(w, http.StatusBadRequest)
 			return
 		}
 		user, err := dbConn.VerifyUserPassword(username, password)
 		if err != nil {
-			ErrorPage(w,http.StatusBadRequest)
+			ErrorPage(w, http.StatusBadRequest)
 			return
 		}
 		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
 		if err != nil {
-			ErrorPage(w,http.StatusInternalServerError)
+			ErrorPage(w, http.StatusInternalServerError)
 			return
 		}
+
 		session, err := dbConn.GetActiveSessionForUser(user.UserID)
 		if err != nil {
-			ErrorPage(w,http.StatusInternalServerError)
+			ErrorPage(w, http.StatusInternalServerError)
 			return
 		}
 		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
@@ -70,21 +71,43 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 					dbConn.DeleteSession(session.SessionID)
 					sessionID, err := dbConn.CreateSession(user.UserID)
 					if err != nil {
-						ErrorPage(w,http.StatusInternalServerError)
+						ErrorPage(w, http.StatusInternalServerError)
 						return
 					}
 					SetSessionHandler(w, sessionID)
 				} else {
-					ErrorPage(w,http.StatusInternalServerError)
+					ErrorPage(w, http.StatusInternalServerError)
 					return
 				}
 			} else {
-				SetSessionHandler(w, session.SessionID)
+
+				session, err := dbConn.GetActiveSessionForUser(user.UserID)
+				if err != nil {
+					ErrorPage(w, http.StatusInternalServerError)
+					return
+				}
+				cookie, err := r.Cookie("session_id")
+				if err != nil {
+					ErrorPage(w, http.StatusInternalServerError)
+					return
+				}
+				if cookie.Value == session.SessionID {
+					SetSessionHandler(w, session.SessionID)
+				} else {
+					dbConn.DeleteSession(session.SessionID)
+					sessionID, err := dbConn.CreateSession(user.UserID)
+					if err != nil {
+						ErrorPage(w, http.StatusInternalServerError)
+						return
+					}
+					SetSessionHandler(w, sessionID)
+				}
+
 			}
 		} else {
 			sessionID, err := dbConn.CreateSession(user.UserID)
 			if err != nil {
-				ErrorPage(w,http.StatusInternalServerError)
+				ErrorPage(w, http.StatusInternalServerError)
 				return
 			}
 			SetSessionHandler(w, sessionID)
@@ -92,7 +115,7 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/home", http.StatusFound)
 
 	} else {
-		ErrorPage(w,http.StatusMethodNotAllowed)
+		ErrorPage(w, http.StatusMethodNotAllowed)
 	}
 }
 
