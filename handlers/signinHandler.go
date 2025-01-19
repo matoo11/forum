@@ -45,12 +45,14 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		username = strings.TrimSpace(username)
 
 		if username == "" || password == "" {
-			http.Error(w, "Username and password are required", http.StatusBadRequest)
+			ErrorPage(w,http.StatusBadRequest)
+			// http.Error(w, "Username and password are required", http.StatusBadRequest)
 			return
 		}
 		user, err := dbConn.VerifyUserPassword(username, password)
 		if err != nil {
-			http.Error(w, "Invalid username or password", http.StatusUnauthorized)
+			ErrorPage(w,http.StatusBadRequest)
+			// http.Error(w, "Invalid username or password", http.StatusUnauthorized)
 			return
 		}
 		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
@@ -95,6 +97,15 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
 }
+
+// func RenderSigninFeedback(w http.ResponseWriter, feedback string) {
+// 	signUpFeedback := struct {
+// 		Feedback string
+// 	}{
+// 		Feedback: feedback,
+// 	}
+// 	RenderTemplate(w, templates["signin"], signUpFeedback)
+// }
 
 // func GetSessionHandler(w http.ResponseWriter, r *http.Request) {
 // 	cookie, err := r.Cookie("session_id")
