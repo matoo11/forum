@@ -101,8 +101,8 @@
                         {{range .Comments}}
                         <div class="post-comment">
                             <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="" class="profile-photo-sm">
-                            <p><b>{{.CommenterUsername}}</b> Commented on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                            <p class="text-muted">{{.CommentText}}</p>
+                            <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                           
                             <div class="comment-reaction">
                                 <form action="/comment_like" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
@@ -127,7 +127,7 @@
                                 <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="" class="profile-photo-sm">
                                 <input type="text" class="form-control" name="textcomment" placeholder="Post a comment" required>
                                 <input type="hidden" name="postID" value="{{.PostID}}"> 
-                                <button type="submit" class="btn btn-primary">Comment</button>
+                               <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
                             </form>
                         </div>
                     </div>
