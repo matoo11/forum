@@ -11,7 +11,7 @@ func PostDislikeHandler(w http.ResponseWriter, r *http.Request) {
 
 	postIDInt, err := strconv.Atoi(postID)
 	if err != nil {
-		http.Error(w, "invalid post ID", http.StatusBadRequest)
+		ErrorPage(w,http.StatusBadRequest)
 		return
 	}
 

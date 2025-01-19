@@ -46,23 +46,21 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 
 		if username == "" || password == "" {
 			ErrorPage(w,http.StatusBadRequest)
-			// http.Error(w, "Username and password are required", http.StatusBadRequest)
 			return
 		}
 		user, err := dbConn.VerifyUserPassword(username, password)
 		if err != nil {
 			ErrorPage(w,http.StatusBadRequest)
-			// http.Error(w, "Invalid username or password", http.StatusUnauthorized)
 			return
 		}
 		err = dbConn.DeleteInactiveSessionsForUser(user.UserID)
 		if err != nil {
-			http.Error(w, "Failed to delete inactive sessions", http.StatusInternalServerError)
+			ErrorPage(w,http.StatusInternalServerError)
 			return
 		}
 		session, err := dbConn.GetActiveSessionForUser(user.UserID)
 		if err != nil {
-			http.Error(w, "Failed to check active session", http.StatusInternalServerError)
+			ErrorPage(w,http.StatusInternalServerError)
 			return
 		}
 		if session != nil && session.IsActive && session.ExpiryTime.After(time.Now()) {
@@ -72,12 +70,12 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 					dbConn.DeleteSession(session.SessionID)
 					sessionID, err := dbConn.CreateSession(user.UserID)
 					if err != nil {
-						http.Error(w, "Failed to create session", http.StatusInternalServerError)
+						ErrorPage(w,http.StatusInternalServerError)
 						return
 					}
 					SetSessionHandler(w, sessionID)
 				} else {
-					http.Error(w, "Failed to retrieve session cookie", http.StatusInternalServerError)
+					ErrorPage(w,http.StatusInternalServerError)
 					return
 				}
 			} else {
@@ -86,7 +84,7 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		} else {
 			sessionID, err := dbConn.CreateSession(user.UserID)
 			if err != nil {
-				http.Error(w, "Failed to create session", http.StatusInternalServerError)
+				ErrorPage(w,http.StatusInternalServerError)
 				return
 			}
 			SetSessionHandler(w, sessionID)
@@ -94,7 +92,7 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/home", http.StatusFound)
 
 	} else {
-		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
+		ErrorPage(w,http.StatusMethodNotAllowed)
 	}
 }
 

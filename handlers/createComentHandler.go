@@ -11,13 +11,13 @@ func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 	postID := r.FormValue("postID")
 
 	if comment == "" {
-		http.Error(w, "comment text cannot be empty", http.StatusBadRequest)
+		ErrorPage(w,http.StatusBadRequest)
 		return
 	}
 
 	postIDInt, err := strconv.Atoi(postID)
 	if err != nil {
-		http.Error(w, "invalid post ID", http.StatusBadRequest)
+		ErrorPage(w,http.StatusBadRequest)
 		return
 	}
 
@@ -35,7 +35,7 @@ func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = dbConn.CreateComment(newComment)
 	if err != nil {
-		http.Error(w, "Error saving comment", http.StatusInternalServerError)
+		ErrorPage(w,http.StatusInternalServerError)
 		return
 	}
 	http.Redirect(w, r, "/home", http.StatusFound)

@@ -34,8 +34,6 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 		HomeHandler(w, r)
 	case "/create_comment":
 		CreateCommentHandler(w, r)
-	case "/postscomment":
-		ViewHandler(w, r)
 	case "/post_like":
 		PostLikeHandler(w, r)
 	case "/post_dislike":

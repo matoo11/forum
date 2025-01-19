@@ -112,7 +112,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		message := r.FormValue("post")
 		categories := r.Form["category"]
 		if message == "" {
-			http.Error(w, "post text cannot be empty", http.StatusBadRequest)
+			ErrorPage(w,http.StatusBadRequest)
 		}
 		post := dbConn.Post{
 			PostText: message,
@@ -122,7 +122,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/home", http.StatusFound)
 		return
 	}
-	http.Error(w, "invalid request method", http.StatusMethodNotAllowed)
+	ErrorPage(w,http.StatusMethodNotAllowed)
 }
 
 func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {

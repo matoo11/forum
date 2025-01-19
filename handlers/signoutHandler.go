@@ -11,7 +11,7 @@ func SignoutHandler(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		err := dbConn.DeleteSession(cookie.Value)
 		if err != nil {
-			http.Error(w, "Failed to delete session", http.StatusInternalServerError)
+			ErrorPage(w,http.StatusInternalServerError)
 			return
 		}
 	}

@@ -32,7 +32,7 @@ func SignupHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
 		requestBody, err := ParseSignupRequest(r)
 		if err != nil {
-			http.Error(w, "error parsing signup request", http.StatusBadRequest)
+			ErrorPage(w,http.StatusBadRequest)
 			return
 		}
 
@@ -46,14 +46,14 @@ func SignupHandler(w http.ResponseWriter, r *http.Request) {
 		userInfo:= GenerateNewValidUser(requestBody)
 
 		if err= dbConn.CreateUser(userInfo); err!=nil {
-			http.Error(w, err.Error() , http.StatusInternalServerError)
+			ErrorPage(w,http.StatusInternalServerError)
 			return 
 		}
 
 		feedback := "Registration successful!"
 		RenderSignupFeedback(w, feedback, "success")
 	} else {
-		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
+		ErrorPage(w,http.StatusMethodNotAllowed)
 	}
 }
 
