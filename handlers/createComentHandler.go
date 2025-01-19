@@ -6,7 +6,7 @@ import (
 	"strconv"
 )
 
-func CommentHandler(w http.ResponseWriter, r *http.Request) {
+func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 	comment := r.FormValue("textcomment")
 	postID := r.FormValue("postID")
 
@@ -21,9 +21,7 @@ func CommentHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	session, err := dbConn.GetSessionFromCookie(r)
-	LoggedinUserID := session.UserID
-	if err != nil {
+	if LoggedInUserID == 0 {
 		http.Error(w, "sign in to write a comment", http.StatusInternalServerError)
 		return
 	}
@@ -31,8 +29,8 @@ func CommentHandler(w http.ResponseWriter, r *http.Request) {
 	newComment := dbConn.Comment{
 		CommentText:     comment,
 		PostID:          postIDInt,
-		CreatedByID:     LoggedinUserID,
-		LastUpdatedByID: LoggedinUserID,
+		CreatedByID:     LoggedInUserID,
+		LastUpdatedByID: LoggedInUserID,
 	}
 
 	err = dbConn.CreateComment(newComment)
