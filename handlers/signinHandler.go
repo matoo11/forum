@@ -3,6 +3,7 @@ package handlers
 import (
 	"forum/store/dbConn"
 	"net/http"
+	"strings"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -16,6 +17,8 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
 		username := r.FormValue("username")
 		password := r.FormValue("password")
+		username = strings.TrimSpace(username)
+
 		if username == "" || password == "" {
 			http.Error(w, "Username and password are required", http.StatusBadRequest)
 			return
