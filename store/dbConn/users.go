@@ -27,6 +27,7 @@ type User struct {
 
 func CreateUser(user User) error {
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
+	fmt.Println(string(hashedPassword))
 	if err != nil {
 		return fmt.Errorf("failed to hash password: %v", err)
 	}
@@ -55,7 +56,7 @@ func CreateUser(user User) error {
 }
 
 func GetUserByID(userID int) (User, error) {
-	statement := "SELECT * FROM Users WHERE User_ID = (?)"
+	statement := "SELECT * FROM Users WHERE User_ID = ? AND Is_Active = 1"
 	var user User
 	err := dbHandler.DB.QueryRow(statement, userID).Scan(&user.UserID, &user.Username, &user.Password, &user.Email, &user.FirstName, &user.LastName, &user.DateOfBirth, &user.UserRoleID, &user.CreatedByID, &user.CreationTime, &user.LastUpdatedByID, &user.LastUpdatedTime, &user.IsActive)
 	if err != nil {

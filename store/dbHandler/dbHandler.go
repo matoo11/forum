@@ -6,8 +6,10 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 
 	_ "github.com/mattn/go-sqlite3"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var DB *sql.DB
@@ -61,8 +63,9 @@ func ReCreateDB(sqlCommandsFilePath, dbFilePath string) error {
 		}
 	}
 
-	// if err = dbConn.CreateAdminUser(); err != nil {
-	// 	return err
+	// err = CreateAdminUser()
+	// if err != nil {
+	// 	log.Println("Creation of Admin user failed")
 	// }
 
 	log.Println("Database has been successfully re-created")
@@ -73,4 +76,54 @@ func ReCreateDB(sqlCommandsFilePath, dbFilePath string) error {
 func FileExists(filename string) bool {
 	info, err := os.Stat(filename)
 	return err == nil && !info.IsDir()
+}
+
+func CreateAdminUser() error {
+	user := struct {
+		Username, Password, Email string
+		FirstName, LastName       string
+		DateOfBirth               *time.Time
+		UserRoleID                int
+		CreatedByID               int
+		CreationTime              time.Time
+		LastUpdatedByID           int
+		LastUpdatedTime           time.Time
+		IsActive                  bool
+	}{
+		Username:   "admin",
+		Password:   "q1w2e3r4",
+		Email:      "Admin@Reboot01.com",
+		FirstName:  "John",
+		LastName:   "Doe",
+		UserRoleID: 1,
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
+	fmt.Println(string(hashedPassword))
+	if err != nil {
+		return fmt.Errorf("failed to hash password: %v", err)
+	}
+
+	statement := `INSERT INTO Users 
+        (User_Name, 
+		Password, 
+		Email, 
+		First_Name, 
+		Last_Name,
+		User_Role_ID,
+		Date_Of_Birth, 
+		Created_By_ID, 
+		Creation_Time, 
+		Last_Updated_By_ID, 
+		Last_Updated_Time)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?)`
+
+	currentTime := time.Now().Format("2006-01-02 15:04:05")
+
+	_, err = DB.Exec(statement, user.Username, hashedPassword, user.Email, user.FirstName, user.LastName, user.UserRoleID, currentTime, 1, currentTime, 1, currentTime)
+	if err != nil {
+		return fmt.Errorf("failed to create user: %v", err)
+	}
+
+	return nil
 }

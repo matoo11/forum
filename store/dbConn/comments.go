@@ -45,9 +45,10 @@ func CreateComment(comment Comment) error {
 	}
 	return nil
 }
+
 func DeleteComment(comment Comment, loggedInUserID int) error {
 	var createdByID int
-	statement := `SELECT Created_By_ID FROM Comments WHERE Comment_ID = ?`
+	statement := `SELECT Created_By_ID FROM Comments WHERE Comment_ID = ? AND Is_Active = 1`
 	err := dbHandler.DB.QueryRow(statement, comment.CommentID).Scan(&createdByID)
 	if err != nil {
 		return err
@@ -63,12 +64,13 @@ func DeleteComment(comment Comment, loggedInUserID int) error {
 	}
 	return nil
 }
+
 // ===================================================================================
 func GetCommentsByPostID(postID int) ([]Comment, error) {
 	var comments []Comment
 	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
 		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
-		FROM Comments WHERE Post_ID = ?`
+		FROM Comments WHERE Post_ID = ? AND Is_Active = 1`
 	data, err := dbHandler.DB.Query(statement, postID)
 	if err != nil {
 		return nil, err
@@ -89,12 +91,13 @@ func GetCommentsByPostID(postID int) ([]Comment, error) {
 	}
 	return comments, nil
 }
+
 // ===================================================================================
 func GetCommentByID(ID int) (Comment, error) {
 	var comment Comment
 	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
 		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
-		FROM Comments WHERE Comment_ID = ?`
+		FROM Comments WHERE Comment_ID = ? AND Is_Active = 1`
 	row := dbHandler.DB.QueryRow(statement, ID)
 	err := row.Scan(&comment.CommentID, &comment.CommentText, &comment.PostID,
 		&comment.CreatedByID, &comment.CreationTime, &comment.LastUpdatedByID,

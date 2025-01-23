@@ -8,7 +8,7 @@ import (
 
 func SignIn(usernameInput, passwordInput string) error {
 	var statement string
-	statement = "SELECT User_ID FROM Users WHERE User_Name = ?"
+	statement = "SELECT User_ID FROM Users WHERE User_Name = ? AND Is_Active = 1"
 
 	var userID int
 	err := dbHandler.DB.QueryRow(statement, usernameInput).Scan(&userID)
@@ -20,7 +20,7 @@ func SignIn(usernameInput, passwordInput string) error {
 		return fmt.Errorf("username does not exist")
 	}
 
-	statement = "SELECT User_ID FROM Sessions WHERE User_ID = ?"
+	statement = "SELECT User_ID FROM Sessions WHERE User_ID = ? AND Is_Active = 1"
 	rows, err := dbHandler.DB.Query(statement, usernameInput)
 	if err != nil {
 		log.Fatal(err)

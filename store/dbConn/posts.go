@@ -52,6 +52,7 @@ func CreatePost(post Post, categories []string) error {
 	}
 
 	statement = `SELECT Post_ID FROM Posts
+				WHERE Is_Active = 1
 				ORDER BY Post_ID DESC
 				LIMIT 1;`
 
@@ -98,7 +99,7 @@ func CreatePost(post Post, categories []string) error {
 }
 
 func GetCategoryIDFromCategoryText(categoryText string) (int, error) {
-	statement := `SELECT Category_ID FROM Categories WHERE Category_Text = ?`
+	statement := `SELECT Category_ID FROM Categories WHERE Category_Text = ? AND Is_Active = 1`
 
 	var CategoryID int
 	err := dbHandler.DB.QueryRow(statement, categoryText).Scan(&CategoryID)
@@ -110,6 +111,16 @@ func GetCategoryIDFromCategoryText(categoryText string) (int, error) {
 		return 0, err
 	}
 	return CategoryID, nil
+}
+
+func DeletePost(post Post) error {
+	statement := "DELETE FROM Posts WHERE Post_ID = ?"
+
+	_, err := dbHandler.DB.Exec(statement, post.PostID)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func CreatePostWithImage(post Post) error {
@@ -145,123 +156,3 @@ func CreatePostWithImage(post Post) error {
 	return nil
 }
 
-//===================================================================================
-
-// TODO: Create a DeletePost Method
-// ? This method deletes the post from the DB
-// ! Check if the post belong to the current active user
-// * Parameter: post - type Post
-// * Return: error
-func DeletePost(post Post) error {
-	statement := "DELETE FROM Posts WHERE Post_ID = ?"
-
-	_, err := dbHandler.DB.Exec(statement, post.PostID)
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-//===================================================================================
-
-// TODO: Create a GetAllPosts Method
-// ? This method retrives all posts from the DB
-// ! We need to limit the amount of posts retrived from the database
-// * Parameter: limits - type int
-// *Return: posts - type []Post
-// func GetPosts() []Post {
-// 	statement := "SELECT * FROM Posts ORDER BY Creation_Time DESC"
-
-// 	rows, err := dbHandler.DB.Query(statement)
-// 	if err != nil {
-// 		fmt.Println("error here")
-// 		return nil
-// 	}
-
-// 	var posts []Post
-// 	for rows.Next() {
-// 		var post Post
-// 		var Ctime time.Time
-// 		if err := rows.Scan(
-// 			&post.PostID,
-// 			&post.PostText,
-// 			&post.UserID,
-// 			&post.ImageID,
-// 			&post.CreatedByID,
-// 			&Ctime,
-// 			&post.LastUpdatedByID,
-// 			&post.LastUpdatedTime,
-// 			&post.IsActive,
-// 		); err != nil {
-// 			fmt.Println("Error rows")
-// 		}
-// 		user, err := GetUserByID(post.UserID)
-// 		if err != nil {
-// 			fmt.Println(err)
-// 		}
-// 		commentss, err := GetCommentsByPostID(post.PostID)
-// 		if err != nil {
-// 			fmt.Println(err)
-// 		}
-// 		post.Comments = commentss
-
-// 		post.CreationTime = Ctime.Format("2006-01-02 15:04:05")
-// 		post.Username = user.Username
-// 		posts = append(posts, post)
-// 	}
-
-// 	return posts
-// }
-
-func GetUserFromPost(postID int) (string, error) {
-	query := `
-		SELECT u.User_Name
-		FROM Users u
-		JOIN Posts p ON u.User_ID = p.User_ID
-		WHERE p.Post_ID = ?;
-	`
-
-	row := dbHandler.DB.QueryRow(query, postID)
-
-	var username string
-	err := row.Scan(&username)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			return "", fmt.Errorf("no user found for post ID %d", postID)
-		}
-		return "", err
-	}
-
-	return username, nil
-}
-
-//===================================================================================
-
-func GetPostTextByID(postID int) (string, error) {
-	query := `SELECT Post_Text FROM Posts WHERE Post_ID = ?`
-	row := dbHandler.DB.QueryRow(query, postID)
-	var postText string
-	err := row.Scan(&postText)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			return "", fmt.Errorf("no post found with ID %d", postID)
-		}
-		return "", err
-	}
-	return postText, nil
-}
-
-// TODO: Create a GetPostsByUserID Method
-//? This method retrieves all posts made by a specific user
-//! We need to limit the amount of posts taken from the database to the most recent posts only
-//* Parameter: userID - type int
-//* Return: posts - type []Post
-
-//===================================================================================
-
-// TODO: Create a GetPostByID Method
-//? This Method retrieves a specific post by its ID
-//* Parameter: postID - type int
-//* Return: post - type Post
-
-//===================================================================================

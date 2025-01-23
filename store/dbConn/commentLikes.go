@@ -26,7 +26,7 @@ func AddCommentLikeOrDislike(userID, postID, commentID int, like bool) error {
 
 	var commentLikeValue *bool
 
-	statement := `SELECT Comment_Like FROM Comment_Likes WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ?`
+	statement := `SELECT Comment_Like FROM Comment_Likes WHERE User_ID = ? AND Post_ID = ? AND Comment_ID = ? AND Is_Active = 1`
 	err := dbHandler.DB.QueryRow(statement, userID, postID, commentID).Scan(&commentLikeValue)
 
 	if err != nil {

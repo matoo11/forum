@@ -55,7 +55,7 @@ func CreateSession(userID int) (string, error) {
 func GetSessionFromDB(sessionID string) (*Session, error) {
 	var session Session
 	statement := `SELECT Session_ID, Expiry_Time, User_ID, Created_By_ID, Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active
-                  FROM Sessions WHERE Session_ID = ?`
+                  FROM Sessions WHERE Session_ID = ? AND Is_Active = 1`
 	row := dbHandler.DB.QueryRow(statement, sessionID)
 	err := row.Scan(&session.SessionID, &session.ExpiryTime, &session.UserID, &session.CreatedByID, &session.CreationTime, &session.LastUpdatedByID, &session.LastUpdatedTime, &session.IsActive)
 	if err != nil {

@@ -25,7 +25,7 @@ func AddPostLikeOrDislike(userID, postID int, like bool) error {
 	formattedCurrentTime := currentTime.Format("2006-01-02 15:04:05")
 
 	var postLikeValue *bool
-	statement := `SELECT Post_Like FROM Post_Likes WHERE User_ID = ? AND Post_ID = ?`
+	statement := `SELECT Post_Like FROM Post_Likes WHERE User_ID = ? AND Post_ID = ? AND Is_Active = 1`
 	err := dbHandler.DB.QueryRow(statement, userID, postID).Scan(&postLikeValue)
 
 	if err != nil {
