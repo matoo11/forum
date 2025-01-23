@@ -108,31 +108,12 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		RenderTemplate(w, "./web/templates/home.html", data)
 		return
 	}
+
 	if r.Method == http.MethodPost {
-		message := r.FormValue("post")
-		categories := r.Form["category"]
-
-		if message == "" {
-			ErrorPage(w, http.StatusBadRequest)
-			return
-		}
-		
-		for _, category := range categories {
-			if category == "" || category == "General" || category == "Sport" || category == "Gaming" {
-				continue
-			}
-			ErrorPage(w, http.StatusBadRequest)
-			return
-		}
-
-		post := dbConn.Post{
-			PostText: message,
-			UserID:   session.UserID,
-		}
-		dbConn.CreatePost(post, categories)
-		http.Redirect(w, r, "/home", http.StatusFound)
+		CreatePostHandler(w,r)
 		return
 	}
+	
 	ErrorPage(w, http.StatusMethodNotAllowed)
 }
 
