@@ -19,14 +19,17 @@ func OpenDB() error {
 	dbFilePath := "./store/dbHandler/forum.db"
 	sqlCommandsFilePath := "./store/dbHandler/db.sql"
 	var err error
+	var recreatedFlag bool
 
 	// Check if the database file exists and recreate it if it doesn't
 	if FileExists(dbFilePath) {
 		log.Printf("Database file %s already exists. Skipping recreation.\n", dbFile)
 	} else {
-		if err := ReCreateDB(sqlCommandsFilePath, dbFilePath); err != nil {
+		err := ReCreateDB(sqlCommandsFilePath, dbFilePath)
+		if err != nil {
 			return err
 		}
+		recreatedFlag = true
 	}
 
 	DB, err = sql.Open("sqlite3", dbFilePath)
@@ -34,10 +37,12 @@ func OpenDB() error {
 		return fmt.Errorf("failed to open DB: %v", err)
 	}
 
-	err = CreateAdminUser()
-	if err != nil {
-		log.Print(err)
-		// log.Println("Creation of Admin user failed")
+	if recreatedFlag {
+		err = CreateAdminUser()
+		if err != nil {
+			log.Print(err)
+			// log.Println("Creation of Admin user failed")
+		}
 	}
 
 	return nil
