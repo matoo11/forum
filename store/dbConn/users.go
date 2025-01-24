@@ -27,7 +27,6 @@ type User struct {
 
 func CreateUser(user User) error {
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
-	fmt.Println(string(hashedPassword))
 	if err != nil {
 		return fmt.Errorf("failed to hash password: %v", err)
 	}
