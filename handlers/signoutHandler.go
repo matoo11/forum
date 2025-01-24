@@ -11,7 +11,7 @@ func SignoutHandler(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		err := dbConn.DeleteSession(cookie.Value)
 		if err != nil {
-			ErrorPage(w,http.StatusInternalServerError)
+			ErrorPage(w, http.StatusInternalServerError)
 			return
 		}
 	}
@@ -24,6 +24,9 @@ func SignoutHandler(w http.ResponseWriter, r *http.Request) {
 		HttpOnly: true,
 		Secure:   false,
 	})
+
+	LoggedInUserID = 0
+	LoggedInUsername = ""
 
 	http.Redirect(w, r, "/", http.StatusFound)
 }

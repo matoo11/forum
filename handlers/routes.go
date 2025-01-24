@@ -23,7 +23,11 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	switch r.URL.Path {
 	case "/":
-		RenderTemplate(w, templates["index"], nil)
+		RenderTemplate(w, templates["index"], struct {
+			Username string
+		}{
+			Username: LoggedInUsername,
+		})
 	case "/signin":
 		SigninHandler(w, r)
 	case "/signup":
