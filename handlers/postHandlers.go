@@ -10,6 +10,12 @@ import (
 func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	message := r.FormValue("post")
 	categories := r.Form["category"]
+	validCategories := map[string]bool{
+		"":        true,
+		"General": true,
+		"Sport":   true,
+		"Gaming":  true,
+	}
 
 	if message == "" {
 		ErrorPage(w, http.StatusBadRequest)
@@ -17,11 +23,10 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	for _, category := range categories {
-		if category == "" || category == "General" || category == "Sport" || category == "Gaming" {
-			continue
+		if !validCategories[category] {
+			ErrorPage(w, http.StatusBadRequest)
+			return
 		}
-		ErrorPage(w, http.StatusBadRequest)
-		return
 	}
 
 	post := dbConn.Post{
