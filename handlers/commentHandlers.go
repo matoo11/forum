@@ -7,10 +7,10 @@ import (
 )
 
 func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
-	comment := r.FormValue("textcomment")
+	commentText := r.FormValue("commentText")
 	postID := r.FormValue("postID")
 
-	if comment == "" {
+	if commentText == "" {
 		ErrorPage(w, http.StatusBadRequest)
 		return
 	}
@@ -27,7 +27,7 @@ func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	newComment := dbConn.Comment{
-		CommentText:     comment,
+		CommentText:     commentText,
 		PostID:          postIDInt,
 		CreatedByID:     LoggedInUserID,
 		LastUpdatedByID: LoggedInUserID,
@@ -41,7 +41,7 @@ func CreateCommentHandler(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/home", http.StatusFound)
 }
 
-func CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
+func CommentLikeDislikeHandler(w http.ResponseWriter, r *http.Request, actionType string) {
 	postID := r.FormValue("postID")
 	commentID := r.FormValue("commentID")
 
@@ -58,37 +58,30 @@ func CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Redirect(w, r, "/signin?error=commentLike", http.StatusFound)
+		http.Redirect(w, r, "/signin?error="+actionType, http.StatusFound)
 		return
 	}
 
-	dbConn.AddCommentLike(LoggedInUserID, postIDInt, commentIDInt)
+	switch actionType {
+	case "commentLike":
+		err = dbConn.AddCommentLike(LoggedInUserID, postIDInt, commentIDInt)
+		if err != nil {
+			ErrorPage(w, http.StatusBadRequest)
+		}
+	case "commentDislike":
+		err = dbConn.AddCommentDislike(LoggedInUserID, postIDInt, commentIDInt)
+		if err != nil {
+			ErrorPage(w, http.StatusBadRequest)
+		}
+	}
 
 	http.Redirect(w, r, "/home", http.StatusFound)
 }
 
+func CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
+	CommentLikeDislikeHandler(w, r, "commentLike")
+}
+
 func CommentDislikeHandler(w http.ResponseWriter, r *http.Request) {
-	postID := r.FormValue("postID")
-	commentID := r.FormValue("commentID")
-
-	postIDInt, err := strconv.Atoi(postID)
-	if err != nil {
-		ErrorPage(w, http.StatusBadRequest)
-		return
-	}
-
-	commentIDInt, err := strconv.Atoi(commentID)
-	if err != nil {
-		ErrorPage(w, http.StatusBadRequest)
-		return
-	}
-
-	if LoggedInUserID == 0 {
-		http.Redirect(w, r, "/signin?error=commentDislike", http.StatusFound)
-		return
-	}
-
-	dbConn.AddCommentDislike(LoggedInUserID, postIDInt, commentIDInt)
-
-	http.Redirect(w, r, "/home", http.StatusFound)
+	CommentLikeDislikeHandler(w, r, "commentDislike")
 }
