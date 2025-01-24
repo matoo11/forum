@@ -75,7 +75,6 @@ func CreatePost(post Post, categories []string) error {
     (?, ?, ?, ?, ?, ?)`
 
 	for _, category := range categories {
-		fmt.Println(category)
 		categoryID, err := GetCategoryIDFromCategoryText(category)
 		if err != nil {
 			return err
@@ -155,4 +154,3 @@ func CreatePostWithImage(post Post) error {
 
 	return nil
 }
-
