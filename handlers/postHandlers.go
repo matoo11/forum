@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"forum/store/dbConn"
+	"log"
 	"net/http"
 	"strconv"
 )
@@ -31,7 +32,8 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/home", http.StatusFound)
 }
 
-func PostLikeHandler(w http.ResponseWriter, r *http.Request) {
+func PostLikeDislikeHandler(w http.ResponseWriter, r *http.Request, actionType string) {
+
 	postID := r.FormValue("postID")
 
 	postIDInt, err := strconv.Atoi(postID)
@@ -41,30 +43,37 @@ func PostLikeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if LoggedInUserID == 0 {
-		http.Redirect(w, r, "/signin?error=postLike", http.StatusFound)
+		http.Redirect(w, r, "/signin?error="+actionType, http.StatusFound)
 		return
 	}
 
-	dbConn.AddPostLike(LoggedInUserID, postIDInt)
+	switch actionType {
+	case "postLike":
+		err = dbConn.AddPostLike(LoggedInUserID, postIDInt)
+		if err != nil {
+			ErrorPage(w, http.StatusBadRequest)
+			return
+		}
+	case "postDislike":
+		err = dbConn.AddPostDislike(LoggedInUserID, postIDInt)
+		if err != nil {
+			ErrorPage(w, http.StatusBadRequest)
+			return
+		}
+	default:
+		log.Printf("invalid post action type: %s", actionType)
+		ErrorPage(w, http.StatusBadRequest)
+		return
+	}
 
 	http.Redirect(w, r, "/home", http.StatusFound)
+
+}
+
+func PostLikeHandler(w http.ResponseWriter, r *http.Request) {
+	PostLikeDislikeHandler(w, r, "postLike")
 }
 
 func PostDislikeHandler(w http.ResponseWriter, r *http.Request) {
-	postID := r.FormValue("postID")
-
-	postIDInt, err := strconv.Atoi(postID)
-	if err != nil {
-		ErrorPage(w, http.StatusBadRequest)
-		return
-	}
-
-	if LoggedInUserID == 0 {
-		http.Redirect(w, r, "/signin?error=postDislike", http.StatusFound)
-		return
-	}
-
-	dbConn.AddPostDislike(LoggedInUserID, postIDInt)
-
-	http.Redirect(w, r, "/home", http.StatusFound)
+	PostLikeDislikeHandler(w, r, "postDislike")
 }
