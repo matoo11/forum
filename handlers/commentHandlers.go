@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"forum/store/dbConn"
+	"log"
 	"net/http"
 	"strconv"
 )
@@ -67,12 +68,18 @@ func CommentLikeDislikeHandler(w http.ResponseWriter, r *http.Request, actionTyp
 		err = dbConn.AddCommentLike(LoggedInUserID, postIDInt, commentIDInt)
 		if err != nil {
 			ErrorPage(w, http.StatusBadRequest)
+			return
 		}
 	case "commentDislike":
 		err = dbConn.AddCommentDislike(LoggedInUserID, postIDInt, commentIDInt)
 		if err != nil {
 			ErrorPage(w, http.StatusBadRequest)
+			return
 		}
+	default:
+		log.Printf("invalid comment action type: %s", actionType)
+		ErrorPage(w, http.StatusBadRequest)
+		return
 	}
 
 	http.Redirect(w, r, "/home", http.StatusFound)
