@@ -4,142 +4,225 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- <style>
-        *{
-            background-color: black;
-        }
-    </style> -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-    <header class="header">
-        {{if .Username}}
-        <div class="header-left">
-            <h2>Welcome, {{.Username}}!</h2>
-        </div>
-        {{else}}
-        <h2>Welcome Guest</h2>
-        {{end}}
-    </header>
-
+    <!-- sidebar starts -->
     <div class="sidebar">
         {{if .Username}}
-        <div class="sidebar-logo">
-        </div>
-        <div class="sidebar-links">
-                        <a href="/home" class="sidebar-link">Home</a>
-            <a href="/home?category=General" class="sidebar-link">General</a>
-            <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
-            <a href="/home?category=Sport" class="sidebar-link">Sport</a>
-            <a href="/home?myposts=True" class="sidebar-link">My Posts</a>
-            <a href="/home?mylikedposts=True" class="sidebar-link">Posts I Liked</a>
-        </div>
-        <div class="sidebar-options">
-            <a href="/signout" class="sidebar-link signout">Sign Out</a>
-        </div>
+        <a href="/home" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption active">
+                <span class="material-symbols-outlined">
+                    home
+                </span>
+                <h2>
+                    Home
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=General" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    all_inclusive
+                </span>
+                <h2>
+                    General
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=Gaming" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    stadia_controller
+                </span>
+                <h2>
+                    Gaming
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=Sport" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    sports_soccer
+                </span>
+                <h2>
+                    Sport
+                </h2>
+            </div>
+        </a>
+        <a href="/home?myposts=True" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    post
+                </span>
+                <h2>
+                    My Posts
+                </h2>
+            </div>
+        </a>
+        <a href="/home?mylikedposts=True" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    favorite
+                </span>
+                <h2>
+                    Favorite
+                </h2>
+            </div>
+        </a>
+        <a href="/signout" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    logout
+                </span>
+                <h2>
+                    Logout
+                </h2>
+            </div>
+        </a>
         {{else}}
-        <div class="sidebar-links">
-            <a href="/home" class="sidebar-link">Home</a>
-        </div>
-        <div class="sidebar-options">
-            <a href="/signin" class="sidebar-link signout">Sign In</a>
-        </div>
+        <a href="/home" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption active">
+                <span class="material-symbols-outlined">
+                    home
+                </span>
+                <h2>
+                    Home
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=General" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    all_inclusive
+                </span>
+                <h2>
+                    General
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=Gaming" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    stadia_controller
+                </span>
+                <h2>
+                    Gaming
+                </h2>
+            </div>
+        </a>
+        <a href="/home?category=Sport" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    sports_soccer
+                </span>
+                <h2>
+                    Sport
+                </h2>
+            </div>
+        </a>
+        <a href="/signin" style="text-decoration: none; color: inherit;">
+            <div class="sidebarOption">
+                <span class="material-symbols-outlined">
+                    login
+                </span>
+                <h2>
+                    Login
+                </h2>
+            </div>
+        </a>
         {{end}}
-    </div>
 
-    <div class="main-content">
+    </div>
+    <!-- sidebar ends -->
+
+    <!-- feed starts -->
+    <div class="feed">
+        <div class="feed__header">
+            <h2>Home</h2>
+        </div>
+
+        <!-- postbox starts -->
         {{if .Username}}
-        <form action="/home" method="post" class="post-form">
-            <textarea id="postt" name="post" placeholder="Enter a message" required class="post-input"></textarea>
-            <div class="category-container">
-                <div class="category-label">Choose your categories:</div>
-                <div class="checkbox-container">
-                    <label>
-                        <input type="checkbox" name="category" value="General"> General
+        <div class="postBox">
+            <form action="/home" method="post">
+                <div class="postbox__input">
+                    <img src="../static/images/no-profile-picture-icon.webp" alt=""/>
+                    <input type="text" name="post" placeholder="Share your thoughts.." required />
+                    <button class="postBox__postButton" type="submit">Post</button>
+                </div>
+
+                <div class="category-footer">
+                    <label class="category-option">
+                        <input type="checkbox" name="category" value="General" />
+                        <span class="material-symbols-outlined">public</span>
+                        <span>General</span>
                     </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Sport"> Sport
+                    <label class="category-option">
+                        <input type="checkbox" name="category" value="Gaming" />
+                        <span class="material-symbols-outlined">sports_esports</span>
+                        <span>Gaming</span>
                     </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Gaming"> Gaming
+                    <label class="category-option">
+                        <input type="checkbox" name="category" value="Sports" />
+                        <span class="material-symbols-outlined">sports_soccer</span>
+                        <span>Sports</span>
                     </label>
                 </div>
-            </div>
-            <button type="submit" class="post-submit">Post</button>
-        </form>
+            </form>
+        </div>
         {{end}}
+        <!-- postbox ends -->
 
-        <div class="posts-list">
+        <!-- postList starts -->
+        <div class="postList">
             {{range .DisplayedPosts}}
-            <div class="post-content">
-                <div class="post-container">
-                    <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left">
-                    <div class="post-detail">
-                        <div class="user-info">
-                            <h3><b>{{.PosterUsername}}</b></h3>
-                            <p class="text-muted">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
+            <div class="post">
+                <div class="post__avatar">
+                    <img src="../static/images/no-profile-picture-icon.webp" alt=""/>
+                </div>
+                <div class="post__body">
+                    <div class="post__header">
+                        <div class="post__headerText">
+                            <h3>{{.PosterUsername}}
+                                <span class="post__headerSpecial">
+                                    <span class="material-symbols-outlined post__badge">
+                                        verified
+                                    </span> {{.PosterUsername}}
+                                    . {{.PostTime.Format "January 2, 2006 at 3:04pm"}}
+                                </span>
+                            </h3>
                         </div>
-                        <div class="reaction">
-                            <form action="/post_like" method="POST" class="reaction-form">
-                                <input type="hidden" name="postID" value="{{.PostID}}">
-                                <button type="submit" class="btn text-green">
-                                    <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
-                                </button>
-                            </form>
-                            <form action="/post_dislike" method="POST" class="reaction-form">
-                                <input type="hidden" name="postID" value="{{.PostID}}">
-                                <button type="submit" class="btn text-red">
-                                    <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
-                                </button>
-                            </form>
+                        <div class="post_headerDescription">
+                            <p>
+                                {{.PostText}}
+                            </p>
                         </div>
-                        <div class="line-divider"></div>
-                        <div class="post-text">
-                            <p>{{.PostText}}</p>
-                        </div>
-                        <b>Category:</b>
-                        {{range $index, $category := .Categories}}
-                        {{if $index}}, {{end}}{{.}}
-                        {{end}}
-                        <div class="line-divider"></div>
-                        {{range .Comments}}
-                        <div class="post-comment">
-                            <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
-                            <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                           
-                            <div class="comment-reaction">
-                                <form action="/comment_like" method="POST" class="reaction-form">
-                                    <input type="hidden" name="postID" value="{{.PostID}}">
-                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                    <button type="submit" class="btn text-green">
-                                        <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
-                                    </button>
-                                </form>
-                                <form action="/comment_dislike" method="POST" class="reaction-form">
-                                    <input type="hidden" name="postID" value="{{.PostID}}">
-                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                    <button type="submit" class="btn text-red">
-                                        <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                        {{end}}
+                    </div>
 
-                        <div class="post-comment">
-                            <form action="/create_comment" method="POST">
-                                <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
-                                <input type="text" class="form-control" name="commentText" placeholder="Post a comment" required>
-                                <input type="hidden" name="postID" value="{{.PostID}}"> 
-                               <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
-                            </form>
-                        </div>
+                    <img src="../static/images/bg.jpg" alt="">
+
+                    <div class="post__footer">
+                        <span class="material-symbols-outlined">
+                            chat_bubble
+                        </span>
+                        <span class="material-symbols-outlined">
+                            thumb_up
+                            </span> {{.NumberOfLikes}}
+                        <span class="material-symbols-outlined">
+                            thumb_down
+                        </span> {{.NumberOfDislikes}}
                     </div>
                 </div>
             </div>
             {{end}}
         </div>
+        
+        <!-- postList ends -->
+        
     </div>
+    
+    <!-- feed ends -->
 </body>
 </html>
