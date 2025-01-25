@@ -153,7 +153,7 @@ body {
 
 .post__footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: right;
     margin-top: 10px;
 }
 
@@ -235,4 +235,123 @@ body {
 .category-option input[type="checkbox"]:checked + .material-symbols-outlined + span {
     font-weight: bold; /* Make text bold when checked */
     color: var(--forum-color); /* Change text color when checked */
+}
+
+/* Hide the comments section by default */
+.comments {
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+}
+
+.post__footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comment {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.comment__avatar {
+    margin-right: 10px;
+}
+
+.comment__avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.comment__body {
+    flex: 1;
+}
+
+.comment__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.comment__header h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.comment__time {
+    margin-left: 10px;
+    font-size: 12px;
+    color: #666;
+}
+
+.comment__body p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.thumb-up-icon {
+    cursor: pointer;
+    color: green;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.thumb-up-icon:hover {
+    opacity: 0.8;
+}
+
+.thumb-down-icon {
+    cursor: pointer;
+    color: red;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.thumb-down-icon:hover {
+    opacity: 0.8;
+}
+
+.thumb-up-icon, .thumb-down-icon {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.thumb-up-icon {
+    color: green;
+}
+
+.thumb-down-icon {
+    color: red;
+}
+
+.thumb-up-icon:hover, .thumb-down-icon:hover {
+    opacity: 0.8;
+}
+
+.post {
+    border: 1px solid var(--forum-color);
+    margin: 20px;
+    background-color: rgb(216, 230, 252);
+    border-radius: 10px;
+}
+
+.post__footer {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.comment__footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
