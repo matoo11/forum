@@ -355,3 +355,65 @@ body {
     align-items: center;
     gap: 10px;
 }
+
+/* Media Queries */
+
+/* Mobile View */
+@media (max-width: 767px) {
+    body {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .sidebar {
+        flex: 0.3;
+        min-width: 200px;
+        padding-left: 10px;
+    }
+
+    .feed {
+        flex: 0.7;
+        border-right: none;
+    }
+
+    .post__body img {
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebarOption h2 {
+        font-size: 16px;
+    }
+
+    .postBox__postButton {
+        width: 70px;
+        height: 35px;
+    }
+
+    .category-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Tablet View */
+@media (max-width: 1024px) {
+    .sidebar {
+        flex: 0.25;
+    }
+
+    .feed {
+        flex: 0.75;
+    }
+
+    .post__body img {
+        width: 100%;
+        height: auto;
+    }
+
+    .postBox__postButton {
+        width: 90px;
+        height: 45px;
+    }
+}
