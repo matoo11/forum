@@ -27,7 +27,8 @@ func SigninHandler(w http.ResponseWriter, r *http.Request) {
 
 		user, err := dbConn.VerifyUserPassword(username, password)
 		if err != nil {
-			ErrorPage(w, http.StatusBadRequest)
+			feedBack := "wrong username or password"
+			RenderSigninFeedback(w, feedBack)
 			return
 		}
 
