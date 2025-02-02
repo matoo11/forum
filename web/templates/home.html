@@ -86,7 +86,7 @@
 
                         <div class="category-tags">
                             {{range $index, $category := .Categories}}
-                        {{if $index}}, {{end}}
+                        {{if $index}} {{end}}
                         <span class="category-tag">{{.}}</span>
                         {{end}}
                         </div>
