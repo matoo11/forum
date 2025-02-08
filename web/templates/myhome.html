@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="styles/general.css">
+    <link rel="stylesheet" href="styles/video.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/sidebar.css"> -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Roboto, Arial;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(247, 247, 247);
+        }
+
+        .left-section {
+            height: 100vh;
+            width: 239px;
+            display: flex;
+            flex-direction: column;
+            border-right-width: 1px;
+            border-color: rgb(247, 247, 247);
+            border-style: solid;
+        }
+
+        .forum-title {
+            padding: 16px 24px 16px 24px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 21px;
+            font-weight: bolder;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-link-container {
+            height: 24px;
+            font-size: 16px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            margin-bottom: 1px;
+            padding: 8px 16px 8px 16px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-link-container:hover{
+            background-color: rgb(233, 233, 233);
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .nav-link-icon {
+            height: 100%;
+            margin-right: 7px;
+        }
+
+        .nav-link-icon img {
+            height: 19px;
+        }
+
+        .nav-link-name {
+            height: 100%;
+            font-size: 16px;
+        }
+
+        .middle-section {
+            height: 100vh;
+            width: 480px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgb(233, 233, 233);
+            border-left: 1px solid rgb(233, 233, 233);
+        }
+
+        .create-post-container {
+            padding: 18px;
+            border-bottom: 1px solid rgb(233, 233, 233);
+        }
+        
+        .create-post {
+            background-color:rgb(233, 233, 233);
+            width: 100%;
+            height: 250px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .create-post-header {
+            height: 50px;
+            border-bottom: 1px solid rgb(219, 219, 219);
+        }
+
+        .create-post-text {
+            height: 150px;
+            padding: 16px;
+        }
+
+        .post-text {
+            height: 100%;
+            width: 100%;
+            background-color:rgb(233, 233, 233);
+            border: none;
+            font-size: 16px;
+            font-family: Roboto, Arial;
+            resize: none;
+            overflow: auto;
+        }
+
+        .post-text:focus {
+            border: none;
+            outline: none;
+        }
+
+        .create-post-footer {
+            height: 50px;
+            border-top: 1px solid rgb(219, 219, 219);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .checkbox-container {
+            height: 35px;
+            display: flex;
+            gap: 3px;           
+            align-items: center;                             
+        }
+
+        
+        .checkbox-item {
+            padding: 4px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .checkbox-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;      
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkbox-item img {
+            width: 25px;
+            height: 25px;
+            transition: background-color 0.15ms ease-in-out;
+        }
+
+        .checkbox-item input[type="checkbox"]:focus {
+            outline: none;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked + img { 
+            background-color: rgb(159, 255, 159);
+            border-radius: 20%;
+            width: 30px;
+            height: 30px;
+        }
+
+        .checkbox-item .tooltip {
+            display: none;
+            position: absolute;
+            top: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgb(150, 150, 150);
+            color: #fff;
+            padding: 5px;
+            border-radius: 3px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .checkbox-item:hover .tooltip {
+            display: block;
+        }
+
+        .checkbox-item label {
+            display: inline-block;
+            transition: opacity 0.15ms ease;
+        }
+
+        .checkbox-item:hover label {
+            opacity: 0.7;
+        }
+
+        .post-list {
+            height: 100%;
+            padding: 18px;
+        }
+
+        .right-section {
+            height: 100vh;
+            width: 239px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .current-user-container {
+            background-color: aquamarine;
+            padding: 16px 24px 16px 24px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="left-section">
+        <div class="forum-title">FORUM</div>
+        <div class="nav-list">
+            <a class="nav-link-container" href="/home">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/home.svg" alt="">
+                    </div>
+                    <div class="nav-link-name">Home</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="#">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/popular-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">Popular</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="/home?category=General">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/general-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">General</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="/home?category=Gaming">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/gaming-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">Gaming</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="/home?category=Sport">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/sports-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">Sport</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="#">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/tech-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">Tech</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="#">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/news.png" alt="">
+                    </div>
+                    <div class="nav-link-name">News</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="middle-section">
+        <div class="create-post-container">
+            <div class="create-post">
+                <div class="create-post-header">
+                    header
+                </div>
+                <div class="create-post-text">
+                    <textarea class="post-text" placeholder="Go ahead and create a post."></textarea>
+                </div>
+                <div class="create-post-footer">
+                    <div class="checkbox-container">
+                        <div class="checkbox-item">
+                            <label for="general">
+                                <input type="checkbox" name="category" value="General" id="general">
+                                <img src="../static/icons/general-active.png" alt="General" class="category-icon" data-checked-src="general-checked.png">
+                            </label>
+                            <span class="tooltip">General</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <label for="gaming">
+                                <input type="checkbox" name="category" value="Gaming" id="gaming">
+                                <img src="../static/icons/gaming-active.png" alt="Gaming" class="category-icon" data-checked-src="gaming-checked.png">
+                            </label>
+                            <span class="tooltip">Gaming</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <label for="sport">
+                                <input type="checkbox" name="category" value="Sport" id="sport">
+                                <img src="../static/icons/sports-active.png" alt="Sport" class="category-icon" data-checked-src="sport-checked.png">
+                            </label>
+                            <span class="tooltip">Sport</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <label for="tech">
+                                <input type="checkbox" name="category" value="Tech" id="tech">
+                                <img src="../static/icons/tech-active.png" alt="Tech" class="category-icon" data-checked-src="tech-checked.png">
+                            </label>
+                            <span class="tooltip">Tech</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <label for="news">
+                                <input type="checkbox" name="category" value="News" id="news">
+                                <img src="../static/icons/news.png" alt="News" class="category-icon" data-checked-src="news-checked.png">
+                            </label>
+                            <span class="tooltip">News</span>
+                        </div>   
+                    </div>
+                                    
+                    <div class="post-button-container">
+                        <button type="submit" class="post-button">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="post-list">post-list</div>
+    </div>
+    <div class="right-section">
+        <div class="current-user-container">
+            <div class="sign-div">sign</div>
+            <div class="current-user-picture">icon</div>  
+        </div>
+        <div class="nav-list">
+            <a class="nav-link-container" href="/home?myposts=True">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/home.svg" alt="">
+                    </div>
+                    <div class="nav-link-name">My Posts</div>
+                </div>
+            </a>
+            <a class="nav-link-container" href="/home?mylikedposts=True">
+                <div class="nav-link">
+                    <div class="nav-link-icon">
+                        <img src="../static/icons/popular-active.png" alt="">
+                    </div>
+                    <div class="nav-link-name">Favorite</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <!-- <div class="header">
+        <div class="left-section">
+            <img class="hamburger-menu" src="icons/hamburger-menu.svg">
+            <img class="youtube-logo" src="icons/youtube-logo.svg">
+        </div>
+        <div class="middle-section">
+            <input class="search-bar" type="text" placeholder="Search">
+            <button class="search-button">
+                <img class="search-icon" src="icons/search.svg">
+                <div class="tooltip">Search</div>
+            </button>
+            <button class="voice-search-button">
+                <img class="voice-search-icon" src="icons/voice-search-icon.svg">
+                <div class="tooltip">Search with your voice</div>
+            </button>
+        </div>
+        <div class="right-section">
+            <img class="upload-icon" src="icons/upload.svg">
+            <img class="youtube-apps-icon" src="icons/youtube-apps.svg">
+            <div class="notifications-icon-container">
+                <img class="notifications-icon" src="icons/notifications.svg">
+                <div class="notifications-count">3</div>
+            </div>
+            <img class="current-user-picture" src="channel-pictures/my-channel.jpeg">
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-link">
+            <img src="icons/home.svg">
+            <div>Home</div>
+        </div>
+        <div class="sidebar-link">
+            <img src="icons/explore.svg">
+            <div>Explore</div>
+        </div>
+        <div class="sidebar-link">
+            <img src="icons/subscriptions.svg">
+            <div>Subscriptions</div>
+        </div>
+        <div class="sidebar-link">
+            <img src="icons/originals.svg">
+            <div>Originals</div>
+        </div>
+        <div class="sidebar-link">
+            <img src="icons/youtube-music.svg">
+            <div>Youtube Music</div>
+        </div>
+        <div class="sidebar-link">
+            <img src="icons/library.svg">
+            <div>Library</div>
+        </div>
+    </div>
+
+    <div class="video-grid">
+        video-grid
+    </div> -->
+
+</body>
+</html>
