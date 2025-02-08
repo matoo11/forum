@@ -15,6 +15,8 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		"General": true,
 		"Sport":   true,
 		"Gaming":  true,
+		"Tech":    true,
+		"News":    true,
 	}
 
 	if message == "" {
