@@ -111,7 +111,7 @@
             flex-direction: column;
         }
 
-        .create-post-header, .post-header {
+        .create-post-header, .post-header, .comment-header {
             height: 50px;
             border-bottom: 1px solid rgb(219, 219, 219);
             display: flex;
@@ -120,14 +120,14 @@
             padding-right: 12px;
         }
 
-        .create-post-header-icon, .post-header-icon {
+        .create-post-header-icon, .post-header-icon, .comment-header-icon {
             height: 100%;
             display: flex;
             align-items: center;
             margin-right: 10px;
         }
 
-        .create-post-header-icon img, .post-header-icon img {
+        .create-post-header-icon img, .post-header-icon img, .comment-header-icon img {
             width: 25px;
             height: 25px;
         }
@@ -159,7 +159,7 @@
             outline: none;
         }
 
-        .create-post-footer, .post-footer {
+        .create-post-footer, .post-footer, .comment-footer {
             height: 50px;
             border-top: 1px solid rgb(219, 219, 219);
             display: flex;
@@ -271,7 +271,7 @@
             opacity: 0.7;
         }
 
-        .post-list {
+        .post-list, .comment-list {
             height: 100%;
             padding: 18px;
             overflow-y: auto;
@@ -281,7 +281,7 @@
             display: none;
         }
 
-        .post {
+        .post, .comment {
             background-color:rgb(233, 233, 233);
             width: 100%;
             border-radius: 4px;
@@ -290,11 +290,11 @@
             margin-bottom: 12px;
         }
 
-        .post-text {
+        .post-text, .comment-text {
             padding: 16px;
         }
 
-        .post-footer {
+        .post-footer, .comment-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -309,17 +309,20 @@
             width: 120px;
         }
 
-        .post-like-container, .post-dislike-container {
+        .post-like-container, .post-dislike-container, .comment-like-container, .comment-dislike-container {
             display: flex;
             align-items: center;
             width: 50px;
             justify-content: center;
             padding-left: 5px;
             padding-right: 5px;
-
         }
 
-        .like, .dislike {
+        .like-post, .dislike-post {
+            margin-right: 5px;
+        }
+
+        .like-comment, .dislike-comment {
             margin-right: 5px;
         }
 
@@ -543,7 +546,7 @@
                             </div>
                             <div class="reaction">
                                 <div class="post-like-container">
-                                    <div class="like">
+                                    <div class="like-post">
                                         <form action="/post_like" method="POST" class="reaction-form">
                                             <input type="hidden" name="postID" value="{{.PostID}}">
                                             <button class="reaction-btn" type="submit" id="green">
@@ -556,7 +559,7 @@
                                     </div>
                                 </div>
                                 <div class="post-dislike-container">
-                                    <div class="dislike">
+                                    <div class="dislike-post">
                                         <form action="/post_dislike" method="POST" class="reaction-form">
                                             <input type="hidden" name="postID" value="{{.PostID}}">
                                             <button class="reaction-btn" type="submit" id="red">
@@ -575,9 +578,55 @@
                 </div>
                 <div class="comment-list">
                     <div class="comment-container">
+                        {{range .Comments}}
                         <div class="comment">
-
+                            <!--post-->
+                                <div class="comment-header">
+                                    <div class="comment-header-icon">
+                                        <img src="../static/icons/user.png" alt="">
+                                    </div>
+                                    <div class="comment-header-username">{{.CommenterUsername}}</div>
+                                </div>
+                                <div class="comment-text">
+                                    <p>{{.CommentText}}</p>
+                                </div>
+                                <div class="comment-footer">
+                                    <div class="categories">
+                                       
+                                    </div>
+                                    <div class="reaction">
+                                        <div class="comment-like-container">
+                                            <div class="like-comment">
+                                                <form action="/comment_like" method="POST" class="reaction-form">
+                                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <button class="reaction-btn" type="submit" id="green">
+                                                        <img src="../static/icons/like.svg" alt="">
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <div class="number-of-likes">
+                                                {{.NumberOfLikes}}
+                                            </div>
+                                        </div>
+                                        <div class="comment-dislike-container">
+                                            <div class="dislike-comment">
+                                                <form action="/comment_dislike" method="POST" class="reaction-form">
+                                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <button class="reaction-btn" type="submit" id="red">
+                                                        <img src="../static/icons/dislike.svg" alt="">
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <div class="number-of-dislikes">
+                                                {{.NumberOfDislikes}}
+                                            </div>
+                                        </div>  
+                                    </div>
+                                </div>
+        
+                            <!--post ends-->
                         </div>
+                        {{end}}
                     </div>
                 </div>
                 <div class="create-comment-container">
@@ -615,6 +664,7 @@
             </div>  
         </div>
         <div class="nav-list">
+            {{if .Username}}
             <a class="nav-link-container" href="/home?myposts=True">
                 <div class="nav-link">
                     <div class="nav-link-icon">
@@ -631,6 +681,7 @@
                     <div class="nav-link-name">Favorite</div>
                 </div>
             </a>
+            {{end}}
         </div>
     </div>
     <!-- <div class="header">
