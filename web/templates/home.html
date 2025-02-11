@@ -599,6 +599,7 @@
                                             <div class="like-comment">
                                                 <form action="/comment_like" method="POST" class="reaction-form">
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="green">
                                                         <img src="../static/icons/like.svg" alt="">
                                                     </button>
@@ -612,6 +613,7 @@
                                             <div class="dislike-comment">
                                                 <form action="/comment_dislike" method="POST" class="reaction-form">
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="red">
                                                         <img src="../static/icons/dislike.svg" alt="">
                                                     </button>
