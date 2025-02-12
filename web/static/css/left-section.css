@@ -3,12 +3,13 @@
     /* width: 239px; */
     display: flex;
     flex-direction: column;
-    border-right-width: 1px;
+    /* border-right-width: 1px;
     border-color: rgb(247, 247, 247);
-    border-style: solid;
+    border-style: solid; */
     width: 260px;
     /* margin: 60px auto 0; */
     cursor: pointer;
+    
 }
 
 .forum-title {

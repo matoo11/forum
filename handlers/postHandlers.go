@@ -41,7 +41,7 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		UserID:   LoggedInUserID,
 	}
 	dbConn.CreatePost(post, categories)
-	http.Redirect(w, r, "/home", http.StatusFound)
+	http.Redirect(w, r, "/", http.StatusFound)
 }
 
 func PostLikeDislikeHandler(w http.ResponseWriter, r *http.Request, actionType string) {
@@ -78,7 +78,7 @@ func PostLikeDislikeHandler(w http.ResponseWriter, r *http.Request, actionType s
 		return
 	}
 
-	http.Redirect(w, r, "/home", http.StatusFound)
+	http.Redirect(w, r, "/", http.StatusFound)
 
 }
 

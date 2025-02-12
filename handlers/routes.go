@@ -9,7 +9,6 @@ import (
 var loadError error
 
 var templates = map[string]string{
-	"index":  "./web/templates/index.html",
 	"error":  "./web/templates/error.html",
 	"signin": "./web/templates/signin.html",
 	"signup": "./web/templates/signup.html",
@@ -23,19 +22,13 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	switch r.URL.Path {
 	case "/":
-		RenderTemplate(w, templates["index"], struct {
-			Username string
-		}{
-			Username: LoggedInUsername,
-		})
+		HomeHandler(w, r)
 	case "/signin":
 		SigninHandler(w, r)
 	case "/signup":
 		SignupHandler(w, r)
 	case "/signout":
 		SignoutHandler(w, r)
-	case "/home":
-		HomeHandler(w, r)
 	case "/create_comment":
 		CreateCommentHandler(w, r)
 	case "/post_like":

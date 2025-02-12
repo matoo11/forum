@@ -18,22 +18,22 @@
 <body>
     <div class="left-section">
         <div class="nav-list">
-            <a calss="nav-link" href="/home"><p>Home <span class="fa fa-home"></span></p></a>
-            <a calss="nav-link" href="#"><p>Popular <span class="fa fa-fire"></span></p></a>
-            <a calss="nav-link" href="/home?category=General"><p>General <span class="fa fa-icons"></span></p></a>
-            <a calss="nav-link" href="/home?category=Gaming"><p>Gaming <span class="fa fa-gamepad"></span></p></a>
-            <a calss="nav-link" href="/home?category=Sport"><p>Sport <span class="fa fa-volleyball"></span></p></a>
-            <a calss="nav-link" href="/home?category=Tech"><p>Tech <span class="fa fa-microchip"></span></p></a>
-            <a calss="nav-link" href="/home?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
+            <a href="/"><p>Home <span class="fa fa-home"></span></p></a>
+            <a href="#"><p>Popular <span class="fa fa-fire"></span></p></a>
+            <a href="/?category=General"><p>General <span class="fa fa-icons"></span></p></a>
+            <a href="/?category=Gaming"><p>Gaming <span class="fa fa-gamepad"></span></p></a>
+            <a href="/?category=Sport"><p>Sport <span class="fa fa-volleyball"></span></p></a>
+            <a href="/?category=Tech"><p>Tech <span class="fa fa-microchip"></span></p></a>
+            <a href="/?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
         </div>
     </div>
     <div class="middle-section">
-        <form action="/home" method="post", class="post-form">
+        <form action="/" method="post", class="post-form">
             <div class="create-post-container">
                 <div class="create-post">
                     <div class="create-post-header">
                         <div class="create-post-header-icon">
-                            <img src="../static/icons/user.png" alt="">
+                            <span class="fa fa-user"></span>
                         </div>
                         {{if .Username}}
                         <div class="create-post-header-username">
@@ -87,7 +87,9 @@
                             </div>   
                         </div>              
                         <div class="post-button-container">
-                            <button type="submit" class="post-button">Post</button>
+                            <button type="submit" class="post-button">
+                                <span class="fa fa-plus"></span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -99,7 +101,7 @@
                 <div class="post">
                     <div class="post-header">
                         <div class="post-header-icon">
-                            <img src="../static/icons/user.png" alt="">
+                            <span class="fa fa-user"></span>
                         </div>
                         <div class="post-header-username">{{.PosterUsername}}</div>
                     </div>
@@ -125,6 +127,11 @@
                             {{end}}
                         </div>
                         <div class="reaction">
+                            <!-- <div class="comment-button-toggle-container">
+                                <button class="comment-button-toggle">
+                                    <span class="fa fa-comment"></span>
+                                </button>
+                            </div> -->
                             <div class="post-like-container">
                                 <div class="like-post">
                                     <form action="/post_like" method="POST" class="reaction-form">
@@ -156,58 +163,65 @@
                 </div>
                 <div class="comment-list">
                     <div class="comment-container">
+                        <form action="/create_comment" method="POST">
+                            <div class="create-post-text">
+                                <textarea class="post-text" name="commentText" placeholder="Go ahead and comment on a post." required></textarea>
+                            </div>
+                            <input type="hidden" name="postID" value="{{.PostID}}"> 
+                            <div class="post-button-container">
+                                <button type="submit" class="post-button">Comment</button>
+                            </div>
+                        </form>
                         {{range .Comments}}
                         <div class="comment">
-                                <div class="comment-header">
-                                    <div class="comment-header-icon">
-                                        <img src="../static/icons/user.png" alt="">
-                                    </div>
-                                    <div class="comment-header-username">{{.CommenterUsername}}</div>
+                            <div class="comment-header">
+                                <div class="comment-header-icon">
+                                    <span class="fa fa-user"></span>
                                 </div>
-                                <div class="comment-text">
-                                    <p>{{.CommentText}}</p>
+                                <div class="comment-header-username">{{.CommenterUsername}}</div>
+                            </div>
+                            <div class="comment-text">
+                                <p>{{.CommentText}}</p>
+                            </div>
+                            <div class="comment-footer">
+                                <div class="categories">
+                                    
                                 </div>
-                                <div class="comment-footer">
-                                    <div class="categories">
-                                       
-                                    </div>
-                                    <div class="reaction">
-                                        <div class="comment-like-container">
-                                            <div class="like-comment">
-                                                <form action="/comment_like" method="POST" class="reaction-form">
-                                                    <input type="hidden" name="postID" value="{{.PostID}}">
-                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                                    <button class="reaction-btn" type="submit" id="green">
-                                                        <span class="fa fa-heart"></span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                            <div class="number-of-likes">
-                                                {{.NumberOfLikes}}
-                                            </div>
+                                <div class="reaction">
+                                    <div class="comment-like-container">
+                                        <div class="like-comment">
+                                            <form action="/comment_like" method="POST" class="reaction-form">
+                                                <input type="hidden" name="postID" value="{{.PostID}}">
+                                                <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                                <button class="reaction-btn" type="submit" id="green">
+                                                    <span class="fa fa-heart"></span>
+                                                </button>
+                                            </form>
                                         </div>
-                                        <div class="comment-dislike-container">
-                                            <div class="dislike-comment">
-                                                <form action="/comment_dislike" method="POST" class="reaction-form">
-                                                    <input type="hidden" name="postID" value="{{.PostID}}">
-                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                                    <button class="reaction-btn" type="submit" id="red">
-                                                        <span class="fa fa-heart-crack"></span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                            <div class="number-of-dislikes">
-                                                {{.NumberOfDislikes}}
-                                            </div>
-                                        </div>  
+                                        <div class="number-of-likes">
+                                            {{.NumberOfLikes}}
+                                        </div>
                                     </div>
+                                    <div class="comment-dislike-container">
+                                        <div class="dislike-comment">
+                                            <form action="/comment_dislike" method="POST" class="reaction-form">
+                                                <input type="hidden" name="postID" value="{{.PostID}}">
+                                                <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                                <button class="reaction-btn" type="submit" id="red">
+                                                    <span class="fa fa-heart-crack"></span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        <div class="number-of-dislikes">
+                                            {{.NumberOfDislikes}}
+                                        </div>
+                                    </div>  
                                 </div>
+                            </div>
                         </div>
                         {{end}}
+                        
                     </div>
-                </div>
-                <div class="create-comment-container">
-
                 </div>
             </div>
             {{end}}
@@ -219,20 +233,20 @@
                 <div class="current-user-picture">
                 </div>
                 {{if .Username}}
-                    <p>{{.Username}} <span class="fa fa-user"></span></p>
+                    <p>Hey there, {{.Username}}!</p>
                 {{else}}
-                    <p class="current-user">Guest <span class="fa fa-user"></span></p>
+                    <p>Hey there, stranger!</p>
                 {{end}}
             </div>  
         </div>
         <div class="nav-list">
             {{if .Username}}
-                <a calss="nav-link" href="/home?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
-                <a calss="nav-link" href="/home?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
-                <a calss="nav-link" href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
-                <a calss="nav-link" href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
+                <a href="/?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
+                <a href="/?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
+                <a href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
+                <a href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
             {{else}}
-                <a calss="nav-link" href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
+                <a href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
             {{end}}
         </div>
     </div>

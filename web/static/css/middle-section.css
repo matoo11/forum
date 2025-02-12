@@ -3,13 +3,13 @@
     width: 600px;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid rgb(233, 233, 233);
-    border-left: 1px solid rgb(233, 233, 233);
+    border-right: 1px solid whitesmoke;
+    border-left: 1px solid whitesmoke;
 }
 
 .create-post-container {
     padding: 18px;
-    border-bottom: 1px solid rgb(233, 233, 233);
+    border-bottom: 1px solid whitesmoke
 }
 
 .create-post {
@@ -23,7 +23,7 @@
 
 .create-post-header, .post-header, .comment-header {
     height: 50px;
-    border-bottom: 1px solid rgb(219, 219, 219);
+    /* border-bottom: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     padding-left: 12px;
@@ -54,9 +54,9 @@
 }
 
 .post-container {
-    border: 1px solid rgb(219, 219, 219);
     margin-bottom: 10px;
     border-radius: 5px;
+    background-color: rgb(233, 233, 233);
 }
 
 .post-text {
@@ -77,7 +77,7 @@
 
 .create-post-footer, .post-footer, .comment-footer {
     height: 50px;
-    border-top: 1px solid rgb(219, 219, 219);
+    /* border-top: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -156,34 +156,30 @@
 }
 
 .post-button {
-    color: black;
-    border-color: black;
-    border-style: solid;
-    border-width: 1px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    padding-right: 16px;
-    padding-left: 16px;
-    border-radius: 2px;
+    outline: none;
     cursor: pointer;
     margin-right: 8px;
-    transition: background-color 0.15s, color 0.15s;
-    vertical-align: top;
+    border: none;
+    background-color: transparent;
 }
 
-.post-button:hover {
+/* .post-button:hover {
     background-color: black;
     color: white;
-}
+} */
 
 .post-button:active {
     opacity: 0.7;
 }
 
-.post-list, .comment-list {
+.post-list {
     height: 100%;
     padding: 18px;
     overflow-y: auto;
+}
+
+.comment-list {
+    padding: 10px;
 }
 
 .post-list::-webkit-scrollbar {
@@ -218,7 +214,7 @@
     width: 120px;
 }
 
-.post-like-container, .post-dislike-container, .comment-like-container, .comment-dislike-container {
+.post-like-container, .post-dislike-container, .comment-like-container, .comment-dislike-container, .comment-button-toggle-container {
     display: flex;
     align-items: center;
     width: 50px;
@@ -226,6 +222,12 @@
     padding-left: 5px;
     padding-right: 5px;
 }
+
+/* .comment-button-toggle {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+} */
 
 .like-post, .dislike-post {
     margin-right: 5px;
@@ -238,6 +240,7 @@
 .reaction-btn{
     border: none;
     cursor: pointer;
+    background-color: transparent;
 }
 
 .reaction-btn span:hover{
