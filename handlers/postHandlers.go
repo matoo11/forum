@@ -24,6 +24,11 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if LoggedInUserID == 0 {
+		http.Redirect(w, r, "/signin?error=createPost", http.StatusFound)
+		return
+	}
+
 	for _, category := range categories {
 		if !validCategories[category] {
 			ErrorPage(w, http.StatusBadRequest)
