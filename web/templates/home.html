@@ -33,12 +33,15 @@
 
         .left-section {
             height: 100vh;
-            width: 239px;
+            /* width: 239px; */
             display: flex;
             flex-direction: column;
             border-right-width: 1px;
             border-color: rgb(247, 247, 247);
             border-style: solid;
+            width: 260px;
+            /* margin: 60px auto 0; */
+            cursor: pointer;
         }
 
         .forum-title {
@@ -76,6 +79,8 @@
         .nav-link {
             display: flex;
             flex-direction: row;
+            text-decoration: none;
+            color: inherit;
         }
 
         .nav-link-icon {
@@ -150,6 +155,12 @@
         .create-post-text {
             height: 150px;
             padding: 16px;
+        }
+
+        .post-container {
+            border: 1px solid rgb(219, 219, 219);
+            margin-bottom: 10px;
+            border-radius: 5px;
         }
 
         .post-text {
@@ -328,6 +339,11 @@
 
         .reaction-btn{
             border: none;
+            cursor: pointer;
+        }
+
+        .reaction-btn span:hover{
+            color: red;
         }
 
         .reaction-btn img {
@@ -374,14 +390,50 @@
             height: 25px;
         }
 
-  
+span {
+  float: right;
+  font-size: 18px !important;
+}
+
+.nav-list p {
+  padding: 15px 14px;
+  margin: 0;
+  transition: all 0.1s;
+}
+.nav-list p:hover {
+  background: rgb(37, 39, 209);
+  transform: scale(1.05);
+  color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 30px -10px #000;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: inherit;
+    margin: 10px 10px 0 10px;
+
+}
+
     </style>
 </head>
 <body>
     <div class="left-section">
-        <div class="forum-title">FORUM</div>
+        <!-- <div class="forum-title">FORUM</div> -->
         <div class="nav-list">
-            <a class="nav-link-container" href="/home">
+            <a calss="nav-link" href="/home"><p>Home <span class="fa fa-home"></span></p></a>
+            <a calss="nav-link" href="#"><p>Popular <span class="fa fa-fire"></span></p></a>
+            <a calss="nav-link" href="/home?category=General"><p>General <span class="fa fa-icons"></span></p></a>
+            <a calss="nav-link" href="/home?category=Gaming"><p>Gaming <span class="fa fa-gamepad"></span></p></a>
+            <a calss="nav-link" href="/home?category=Sport"><p>Sport <span class="fa fa-volleyball"></span></p></a>
+            <a calss="nav-link" href="/home?category=Tech"><p>Tech <span class="fa fa-microchip"></span></p></a>
+            <a calss="nav-link" href="/home?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
+            
+            
+            
+            
+            
+            
+            <!-- <a class="nav-link-container" href="/home">
                 <div class="nav-link">
                     <div class="nav-link-icon">
                         <i class="fa fa-house"></i>
@@ -436,7 +488,7 @@
                     </div>
                     <div class="nav-link-name">News</div>
                 </div>
-            </a>
+            </a> -->
         </div>
     </div>
     <div class="middle-section">
@@ -550,7 +602,8 @@
                                         <form action="/post_like" method="POST" class="reaction-form">
                                             <input type="hidden" name="postID" value="{{.PostID}}">
                                             <button class="reaction-btn" type="submit" id="green">
-                                                <img src="../static/icons/like.svg" alt="">
+                                                <!-- <img src="../static/icons/like.svg" alt=""> -->
+                                                <span class="fa fa-heart"></span>
                                             </button>
                                         </form>
                                     </div>
@@ -563,7 +616,8 @@
                                         <form action="/post_dislike" method="POST" class="reaction-form">
                                             <input type="hidden" name="postID" value="{{.PostID}}">
                                             <button class="reaction-btn" type="submit" id="red">
-                                                <img src="../static/icons/dislike.svg" alt="">
+                                                <!-- <img src="../static/icons/dislike.svg" alt=""> -->
+                                                <span class="fa fa-heart-crack"></span>
                                             </button>
                                         </form>
                                     </div>
@@ -601,7 +655,8 @@
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="green">
-                                                        <img src="../static/icons/like.svg" alt="">
+                                                        <!-- <img src="../static/icons/like.svg" alt=""> -->
+                                                        <span class="fa fa-heart"></span>
                                                     </button>
                                                 </form>
                                             </div>
@@ -615,7 +670,8 @@
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="red">
-                                                        <img src="../static/icons/dislike.svg" alt="">
+                                                        <!-- <img src="../static/icons/dislike.svg" alt=""> -->
+                                                        <span class="fa fa-heart-crack"></span>
                                                     </button>
                                                 </form>
                                             </div>
@@ -643,22 +699,28 @@
         <div class="current-user-container">
             <div class="current-user-picture-container">
                 <div class="current-user-picture">
-                    <img src="../static/icons/user.png" alt="">
+                    <!-- <img src="../static/icons/user.png" alt=""> -->
                 </div>
                 {{if .Username}}
-                <div class="current-username">
+                <!-- <div class="current-username">
                     {{.Username}}
-                </div>
+                </div> -->
+                <p>{{.Username}} <span class="fa fa-user"></span></p>
                 {{else}}
-                <div class="current-username">
+                <!-- <div class="current-username">
                     Guest
-                </div>
+                </div> -->
+                <p class="current-user">Guest <span class="fa fa-user"></span></p>
                 {{end}}
             </div>  
         </div>
         <div class="nav-list">
             {{if .Username}}
-            <a class="nav-link-container" href="/home?myposts=True">
+            <a calss="nav-link" href="/home?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
+            <a calss="nav-link" href="/home?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
+            <a calss="nav-link" href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
+            <a calss="nav-link" href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
+            <!-- <a class="nav-link-container" href="/home?myposts=True">
                 <div class="nav-link">
                     <div class="nav-link-icon">
                         <img src="../static/icons/my-posts.png" alt="">
@@ -689,16 +751,17 @@
                     </div>
                     <div class="nav-link-name"></div>
                 </div>
-            </a>
+            </a> -->
             {{else}}
-            <a class="nav-link-container" href="/signin">
+            <a calss="nav-link" href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
+            <!-- <a class="nav-link-container" href="/signin">
                 <div class="nav-link">
                     <div class="nav-link-icon">
                         <p>Sign In <span class="fa fa-sign-in"></span></p>
                     </div>
                     <div class="nav-link-name"></div>
                 </div>
-            </a>
+            </a> -->
             {{end}}
         </div>
     </div>
