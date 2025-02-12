@@ -189,6 +189,10 @@
             padding-right: 12px;
         }
 
+        .post-footer span {
+            margin: 5px;
+        }
+
         .checkbox-container {
             height: 35px;
             display: flex;
@@ -213,21 +217,19 @@
             display: none;
         }
 
-        .checkbox-item img {
-            width: 25px;
+        /* .checkbox-item span { */
+            /* background-color: red; */
+            /* width: 25px;
             height: 25px;
-            transition: background-color 0.15ms ease-in-out;
-        }
+            transition: background-color 0.15ms ease-in-out; */
+        /* } */
 
         .checkbox-item input[type="checkbox"]:focus {
             outline: none;
         }
 
-        .checkbox-item input[type="checkbox"]:checked + img { 
-            background-color: rgb(159, 255, 159);
-            border-radius: 20%;
-            width: 30px;
-            height: 30px;
+        .checkbox-item input[type="checkbox"]:checked + span { 
+            color: red;
         }
 
         .checkbox-item .tooltip {
@@ -253,7 +255,7 @@
             transition: opacity 0.15ms ease;
         }
 
-        .checkbox-item:hover label {
+        .checkbox-item:hover label { 
             opacity: 0.7;
         }
 
@@ -518,35 +520,40 @@ span {
                             <div class="checkbox-item">
                                 <label for="general">
                                     <input type="checkbox" name="category" value="General" id="general">
-                                    <img src="../static/icons/general-active.png" alt="General" class="category-icon" data-checked-src="general-checked.png">
+                                    <!-- <img src="../static/icons/general-active.png" alt="General" class="category-icon" data-checked-src="general-checked.png"> -->
+                                    <span class="fa fa-icons"></span>
                                 </label>
                                 <span class="tooltip">General</span>
                             </div>
                             <div class="checkbox-item">
                                 <label for="gaming">
                                     <input type="checkbox" name="category" value="Gaming" id="gaming">
-                                    <img src="../static/icons/gaming-active.png" alt="Gaming" class="category-icon" data-checked-src="gaming-checked.png">
+                                    <!-- <img src="../static/icons/gaming-active.png" alt="Gaming" class="category-icon" data-checked-src="gaming-checked.png"> -->
+                                    <span class="fa fa-gamepad"></span>
                                 </label>
                                 <span class="tooltip">Gaming</span>
                             </div>
                             <div class="checkbox-item">
                                 <label for="sport">
                                     <input type="checkbox" name="category" value="Sport" id="sport">
-                                    <img src="../static/icons/sports-active.png" alt="Sport" class="category-icon" data-checked-src="sport-checked.png">
+                                    <!-- <img src="../static/icons/sports-active.png" alt="Sport" class="category-icon" data-checked-src="sport-checked.png"> -->
+                                    <span class="fa fa-volleyball"></span>
                                 </label>
                                 <span class="tooltip">Sport</span>
                             </div>
                             <div class="checkbox-item">
                                 <label for="tech">
                                     <input type="checkbox" name="category" value="Tech" id="tech">
-                                    <img src="../static/icons/tech-active.png" alt="Tech" class="category-icon" data-checked-src="tech-checked.png">
+                                    <!-- <img src="../static/icons/tech-active.png" alt="Tech" class="category-icon" data-checked-src="tech-checked.png"> -->
+                                    <span class="fa fa-microchip"></span>
                                 </label>
                                 <span class="tooltip">Tech</span>
                             </div>
                             <div class="checkbox-item">
                                 <label for="news">
                                     <input type="checkbox" name="category" value="News" id="news">
-                                    <img src="../static/icons/news.png" alt="News" class="category-icon" data-checked-src="news-checked.png">
+                                    <!-- <img src="../static/icons/news.png" alt="News" class="category-icon" data-checked-src="news-checked.png"> -->
+                                    <span class="fa fa-newspaper"></span>
                                 </label>
                                 <span class="tooltip">News</span>
                             </div>   
@@ -580,19 +587,24 @@ span {
                         <div class="post-footer">
                             <div class="categories">
                                 {{range $index, $category := .Categories}}
-                                    <!-- {{if $index}}, {{end}} -->
                                     {{- if eq $category "General" -}}
-                                        <img src="../static/icons/general-active.png" alt="General" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-icons"></span>
+                                        <!-- <img src="../static/icons/general-active.png" alt="General" style="width: 15px; height: 15px;"> -->
                                     {{- else if eq $category "Gaming" -}}
-                                        <img src="../static/icons/gaming-active.png" alt="Gaming" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-gamepad"></span>
+                                        <!-- <img src="../static/icons/gaming-active.png" alt="Gaming" style="width: 15px; height: 15px;"> -->
                                     {{- else if eq $category "Sport" -}}
-                                        <img src="../static/icons/sports-active.png" alt="Sport" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-volleyball"></span>
+                                        <!-- <img src="../static/icons/sports-active.png" alt="Sport" style="width: 15px; height: 15px;"> -->
                                     {{- else if eq $category "Tech" -}}
-                                        <img src="../static/icons/tech-active.png" alt="Tech" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-microchip"></span>
+                                        <!-- <img src="../static/icons/tech-active.png" alt="Tech" style="width: 15px; height: 15px;"> -->
                                     {{- else if eq $category "News" -}}
-                                        <img src="../static/icons/news.png" alt="News" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-newspaper"></span>
+                                        <!-- <img src="../static/icons/news.png" alt="News" style="width: 15px; height: 15px;"> -->
                                     {{- else}}
-                                        <img src="/path/to/default-icon.png" alt="Default Category" style="width: 15px; height: 15px;">
+                                        <span class="fa fa-question"></span>
+                                        <!-- <img src="/path/to/default-icon.png" alt="Default Category" style="width: 15px; height: 15px;"> -->
                                     {{- end}}
                                 {{end}}
                             </div>
