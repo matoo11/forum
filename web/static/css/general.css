@@ -1,0 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(247, 247, 247);
+}
+
+
+span {
+float: right;
+font-size: 18px !important;
+}
+
+.nav-list p {
+padding: 15px 14px;
+margin: 0;
+transition: all 0.1s;
+}
+.nav-list p:hover {
+background: rgb(37, 39, 209);
+transform: scale(1.05);
+color: rgba(255, 255, 255, 0.8);
+box-shadow: 0 0 30px -10px #000;
+}
+
+.nav-list a {
+text-decoration: none;
+color: inherit;
+margin: 10px 10px 0 10px;
+
+}

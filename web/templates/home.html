@@ -8,419 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="styles/general.css">
-    <link rel="stylesheet" href="styles/video.css">
-    <link rel="stylesheet" href="styles/header.css">
-    <link rel="stylesheet" href="styles/sidebar.css"> -->
-    <!-- <link rel="stylesheet" href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css> -->
+    <link rel="stylesheet" href="../static/css/general.css">
+    <link rel="stylesheet" href="../static/css/left-section.css">
+    <link rel="stylesheet" href="../static/css/middle-section.css">
+    <link rel="stylesheet" href="../static/css/right-section.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://use.fontawesome.com/fe459689b4.js"></script>
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Montserrat", serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: rgb(247, 247, 247);
-        }
-
-        .left-section {
-            height: 100vh;
-            /* width: 239px; */
-            display: flex;
-            flex-direction: column;
-            border-right-width: 1px;
-            border-color: rgb(247, 247, 247);
-            border-style: solid;
-            width: 260px;
-            /* margin: 60px auto 0; */
-            cursor: pointer;
-        }
-
-        .forum-title {
-            padding: 16px 24px 16px 24px;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-size: 21px;
-            font-weight: bolder;
-            margin-bottom: 25px;
-        }
-
-        .nav-list {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .nav-link-container {
-            height: 36px;
-            font-size: 16px;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            margin-bottom: 1px;
-            padding: 8px 16px 8px 16px;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .nav-link-container:hover{
-            background-color: rgb(233, 233, 233);
-        }
-
-        .nav-link {
-            display: flex;
-            flex-direction: row;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .nav-link-icon {
-            height: 100%;
-            margin-right: 7px;
-        }
-
-        .nav-link-icon img {
-            height: 19px;
-        }
-
-        .nav-link-icon i {
-            font-size: 24px; 
-            display: inline-block;
-        }
-
-        .nav-link-name {
-            height: 100%;
-            font-size: 16px;
-        }
-
-        .middle-section {
-            height: 100vh;
-            width: 600px;
-            display: flex;
-            flex-direction: column;
-            border-right: 1px solid rgb(233, 233, 233);
-            border-left: 1px solid rgb(233, 233, 233);
-        }
-
-        .create-post-container {
-            padding: 18px;
-            border-bottom: 1px solid rgb(233, 233, 233);
-        }
-        
-        .create-post {
-            background-color:rgb(233, 233, 233);
-            width: 100%;
-            height: 250px;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .create-post-header, .post-header, .comment-header {
-            height: 50px;
-            border-bottom: 1px solid rgb(219, 219, 219);
-            display: flex;
-            align-items: center;
-            padding-left: 12px;
-            padding-right: 12px;
-        }
-
-        .create-post-header-icon, .post-header-icon, .comment-header-icon {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            margin-right: 10px;
-        }
-
-        .create-post-header-icon img, .post-header-icon img, .comment-header-icon img {
-            width: 25px;
-            height: 25px;
-        }
-
-        .create-post-header-username, .post-header-username {
-            height: 100%;
-            display: flex;
-            align-items: center;
-        }
-
-        .create-post-text {
-            height: 150px;
-            padding: 16px;
-        }
-
-        .post-container {
-            border: 1px solid rgb(219, 219, 219);
-            margin-bottom: 10px;
-            border-radius: 5px;
-        }
-
-        .post-text {
-            height: 100%;
-            width: 100%;
-            background-color:rgb(233, 233, 233);
-            border: none;
-            font-size: 16px;
-            font-family: "Montserrat", serif;
-            resize: none;
-            overflow: auto;
-        }
-
-        .post-text:focus {
-            border: none;
-            outline: none;
-        }
-
-        .create-post-footer, .post-footer, .comment-footer {
-            height: 50px;
-            border-top: 1px solid rgb(219, 219, 219);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-left: 12px;
-            padding-right: 12px;
-        }
-
-        .post-footer span {
-            margin: 5px;
-        }
-
-        .checkbox-container {
-            height: 35px;
-            display: flex;
-            gap: 3px;           
-            align-items: center;                             
-        }
-
-        
-        .checkbox-item {
-            padding: 4px;
-            display: inline-block;
-            position: relative;
-        }
-
-        .checkbox-item label {
-            display: flex;
-            align-items: center;
-            cursor: pointer;      
-        }
-
-        .checkbox-item input[type="checkbox"] {
-            display: none;
-        }
-
-        /* .checkbox-item span { */
-            /* background-color: red; */
-            /* width: 25px;
-            height: 25px;
-            transition: background-color 0.15ms ease-in-out; */
-        /* } */
-
-        .checkbox-item input[type="checkbox"]:focus {
-            outline: none;
-        }
-
-        .checkbox-item input[type="checkbox"]:checked + span { 
-            color: red;
-        }
-
-        .checkbox-item .tooltip {
-            display: none;
-            position: absolute;
-            top: 120%;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgb(150, 150, 150);
-            color: #fff;
-            padding: 5px;
-            border-radius: 3px;
-            font-size: 14px;
-            white-space: nowrap;
-        }
-
-        .checkbox-item:hover .tooltip {
-            display: block;
-        }
-
-        .checkbox-item label {
-            display: inline-block;
-            transition: opacity 0.15ms ease;
-        }
-
-        .checkbox-item:hover label { 
-            opacity: 0.7;
-        }
-
-        .post-button {
-            color: black;
-            border-color: black;
-            border-style: solid;
-            border-width: 1px;
-            padding-top: 9px;
-            padding-bottom: 9px;
-            padding-right: 16px;
-            padding-left: 16px;
-            border-radius: 2px;
-            cursor: pointer;
-            margin-right: 8px;
-            transition: background-color 0.15s, color 0.15s;
-            vertical-align: top;
-        }
-
-        .post-button:hover {
-            background-color: black;
-            color: white;
-        }
-
-        .post-button:active {
-            opacity: 0.7;
-        }
-
-        .post-list, .comment-list {
-            height: 100%;
-            padding: 18px;
-            overflow-y: auto;
-        }
-
-        .post-list::-webkit-scrollbar {
-            display: none;
-        }
-
-        .post, .comment {
-            background-color:rgb(233, 233, 233);
-            width: 100%;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 12px;
-        }
-
-        .post-text, .comment-text {
-            padding: 16px;
-        }
-
-        .post-footer, .comment-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .reaction {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-left: 10px;
-            padding-right: 10px;
-            width: 120px;
-        }
-
-        .post-like-container, .post-dislike-container, .comment-like-container, .comment-dislike-container {
-            display: flex;
-            align-items: center;
-            width: 50px;
-            justify-content: center;
-            padding-left: 5px;
-            padding-right: 5px;
-        }
-
-        .like-post, .dislike-post {
-            margin-right: 5px;
-        }
-
-        .like-comment, .dislike-comment {
-            margin-right: 5px;
-        }
-
-        .reaction-btn{
-            border: none;
-            cursor: pointer;
-        }
-
-        .reaction-btn span:hover{
-            color: red;
-        }
-
-        .reaction-btn img {
-            height: 20px;
-            width: 20px;
-            cursor: pointer;
-            background-color: transparent;
-        }
-
-        .reaction-btn:focus {
-        outline: none;
-        }
-
-        .right-section {
-            height: 100vh;
-            width: 239px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .current-user-container {
-            padding: 16px 24px 16px 24px;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-        }
-
-        .current-user-picture-container {
-
-            flex-direction: column;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            margin-right: 10px;
-        }
-
-        .current-user-picture img{
-            width: 25px;
-            height: 25px;
-        }
-
-span {
-  float: right;
-  font-size: 18px !important;
-}
-
-.nav-list p {
-  padding: 15px 14px;
-  margin: 0;
-  transition: all 0.1s;
-}
-.nav-list p:hover {
-  background: rgb(37, 39, 209);
-  transform: scale(1.05);
-  color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 30px -10px #000;
-}
-
-.nav-list a {
-    text-decoration: none;
-    color: inherit;
-    margin: 10px 10px 0 10px;
-
-}
-
-    </style>
 </head>
 <body>
     <div class="left-section">
-        <!-- <div class="forum-title">FORUM</div> -->
         <div class="nav-list">
             <a calss="nav-link" href="/home"><p>Home <span class="fa fa-home"></span></p></a>
             <a calss="nav-link" href="#"><p>Popular <span class="fa fa-fire"></span></p></a>
@@ -429,72 +25,9 @@ span {
             <a calss="nav-link" href="/home?category=Sport"><p>Sport <span class="fa fa-volleyball"></span></p></a>
             <a calss="nav-link" href="/home?category=Tech"><p>Tech <span class="fa fa-microchip"></span></p></a>
             <a calss="nav-link" href="/home?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
-            
-            
-            
-            
-            
-            
-            <!-- <a class="nav-link-container" href="/home">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-house"></i>
-                    </div>
-                    <div class="nav-link-name">Home</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="#">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-fire"></i>
-                    </div>
-                    <div class="nav-link-name">Popular</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="/home?category=General">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-icons"></i>
-                    </div>
-                    <div class="nav-link-name">General</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="/home?category=Gaming">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-gamepad"></i>
-                    </div>
-                    <div class="nav-link-name">Gaming</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="/home?category=Sport">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-volleyball"></i>
-                    </div>
-                    <div class="nav-link-name">Sport</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="#">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-microchip"></i>
-                    </div>
-                    <div class="nav-link-name">Tech</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="#">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <i class="fa fa-newspaper"></i>
-                    </div>
-                    <div class="nav-link-name">News</div>
-                </div>
-            </a> -->
         </div>
     </div>
     <div class="middle-section">
-        {{if .Username}}
         <form action="/home" method="post", class="post-form">
             <div class="create-post-container">
                 <div class="create-post">
@@ -520,7 +53,6 @@ span {
                             <div class="checkbox-item">
                                 <label for="general">
                                     <input type="checkbox" name="category" value="General" id="general">
-                                    <!-- <img src="../static/icons/general-active.png" alt="General" class="category-icon" data-checked-src="general-checked.png"> -->
                                     <span class="fa fa-icons"></span>
                                 </label>
                                 <span class="tooltip">General</span>
@@ -528,7 +60,6 @@ span {
                             <div class="checkbox-item">
                                 <label for="gaming">
                                     <input type="checkbox" name="category" value="Gaming" id="gaming">
-                                    <!-- <img src="../static/icons/gaming-active.png" alt="Gaming" class="category-icon" data-checked-src="gaming-checked.png"> -->
                                     <span class="fa fa-gamepad"></span>
                                 </label>
                                 <span class="tooltip">Gaming</span>
@@ -536,7 +67,6 @@ span {
                             <div class="checkbox-item">
                                 <label for="sport">
                                     <input type="checkbox" name="category" value="Sport" id="sport">
-                                    <!-- <img src="../static/icons/sports-active.png" alt="Sport" class="category-icon" data-checked-src="sport-checked.png"> -->
                                     <span class="fa fa-volleyball"></span>
                                 </label>
                                 <span class="tooltip">Sport</span>
@@ -544,7 +74,6 @@ span {
                             <div class="checkbox-item">
                                 <label for="tech">
                                     <input type="checkbox" name="category" value="Tech" id="tech">
-                                    <!-- <img src="../static/icons/tech-active.png" alt="Tech" class="category-icon" data-checked-src="tech-checked.png"> -->
                                     <span class="fa fa-microchip"></span>
                                 </label>
                                 <span class="tooltip">Tech</span>
@@ -552,13 +81,11 @@ span {
                             <div class="checkbox-item">
                                 <label for="news">
                                     <input type="checkbox" name="category" value="News" id="news">
-                                    <!-- <img src="../static/icons/news.png" alt="News" class="category-icon" data-checked-src="news-checked.png"> -->
                                     <span class="fa fa-newspaper"></span>
                                 </label>
                                 <span class="tooltip">News</span>
                             </div>   
-                        </div>
-                                        
+                        </div>              
                         <div class="post-button-container">
                             <button type="submit" class="post-button">Post</button>
                         </div>
@@ -566,87 +93,71 @@ span {
                 </div>
             </div>
         </form>
-        {{end}}
-        <!-- post list starts here -->
         <div class="post-list">
             {{range .DisplayedPosts}}
             <div class="post-container">
                 <div class="post">
-                    <!--post-->
-
-              
-                        <div class="post-header">
-                            <div class="post-header-icon">
-                                <img src="../static/icons/user.png" alt="">
-                            </div>
-                            <div class="post-header-username">{{.PosterUsername}}</div>
+                    <div class="post-header">
+                        <div class="post-header-icon">
+                            <img src="../static/icons/user.png" alt="">
                         </div>
-                        <div class="post-text">
-                            <p>{{.PostText}}</p>
+                        <div class="post-header-username">{{.PosterUsername}}</div>
+                    </div>
+                    <div class="post-text">
+                        <p>{{.PostText}}</p>
+                    </div>
+                    <div class="post-footer">
+                        <div class="categories">
+                            {{range $index, $category := .Categories}}
+                                {{- if eq $category "General" -}}
+                                    <span class="fa fa-icons"></span>
+                                {{- else if eq $category "Gaming" -}}
+                                    <span class="fa fa-gamepad"></span>
+                                {{- else if eq $category "Sport" -}}
+                                    <span class="fa fa-volleyball"></span>
+                                {{- else if eq $category "Tech" -}}
+                                    <span class="fa fa-microchip"></span>
+                                {{- else if eq $category "News" -}}
+                                    <span class="fa fa-newspaper"></span>
+                                {{- else}}
+                                    <span class="fa fa-question"></span>
+                                {{- end}}
+                            {{end}}
                         </div>
-                        <div class="post-footer">
-                            <div class="categories">
-                                {{range $index, $category := .Categories}}
-                                    {{- if eq $category "General" -}}
-                                        <span class="fa fa-icons"></span>
-                                        <!-- <img src="../static/icons/general-active.png" alt="General" style="width: 15px; height: 15px;"> -->
-                                    {{- else if eq $category "Gaming" -}}
-                                        <span class="fa fa-gamepad"></span>
-                                        <!-- <img src="../static/icons/gaming-active.png" alt="Gaming" style="width: 15px; height: 15px;"> -->
-                                    {{- else if eq $category "Sport" -}}
-                                        <span class="fa fa-volleyball"></span>
-                                        <!-- <img src="../static/icons/sports-active.png" alt="Sport" style="width: 15px; height: 15px;"> -->
-                                    {{- else if eq $category "Tech" -}}
-                                        <span class="fa fa-microchip"></span>
-                                        <!-- <img src="../static/icons/tech-active.png" alt="Tech" style="width: 15px; height: 15px;"> -->
-                                    {{- else if eq $category "News" -}}
-                                        <span class="fa fa-newspaper"></span>
-                                        <!-- <img src="../static/icons/news.png" alt="News" style="width: 15px; height: 15px;"> -->
-                                    {{- else}}
-                                        <span class="fa fa-question"></span>
-                                        <!-- <img src="/path/to/default-icon.png" alt="Default Category" style="width: 15px; height: 15px;"> -->
-                                    {{- end}}
-                                {{end}}
-                            </div>
-                            <div class="reaction">
-                                <div class="post-like-container">
-                                    <div class="like-post">
-                                        <form action="/post_like" method="POST" class="reaction-form">
-                                            <input type="hidden" name="postID" value="{{.PostID}}">
-                                            <button class="reaction-btn" type="submit" id="green">
-                                                <!-- <img src="../static/icons/like.svg" alt=""> -->
-                                                <span class="fa fa-heart"></span>
-                                            </button>
-                                        </form>
-                                    </div>
-                                    <div class="number-of-likes">
-                                        {{.NumberOfLikes}}
-                                    </div>
+                        <div class="reaction">
+                            <div class="post-like-container">
+                                <div class="like-post">
+                                    <form action="/post_like" method="POST" class="reaction-form">
+                                        <input type="hidden" name="postID" value="{{.PostID}}">
+                                        <button class="reaction-btn" type="submit" id="green">
+                                            <span class="fa fa-heart"></span>
+                                        </button>
+                                    </form>
                                 </div>
-                                <div class="post-dislike-container">
-                                    <div class="dislike-post">
-                                        <form action="/post_dislike" method="POST" class="reaction-form">
-                                            <input type="hidden" name="postID" value="{{.PostID}}">
-                                            <button class="reaction-btn" type="submit" id="red">
-                                                <!-- <img src="../static/icons/dislike.svg" alt=""> -->
-                                                <span class="fa fa-heart-crack"></span>
-                                            </button>
-                                        </form>
-                                    </div>
-                                    <div class="number-of-dislikes">
-                                        {{.NumberOfDislikes}}
-                                    </div>
-                                </div>  
+                                <div class="number-of-likes">
+                                    {{.NumberOfLikes}}
+                                </div>
                             </div>
+                            <div class="post-dislike-container">
+                                <div class="dislike-post">
+                                    <form action="/post_dislike" method="POST" class="reaction-form">
+                                        <input type="hidden" name="postID" value="{{.PostID}}">
+                                        <button class="reaction-btn" type="submit" id="red">
+                                            <span class="fa fa-heart-crack"></span>
+                                        </button>
+                                    </form>
+                                </div>
+                                <div class="number-of-dislikes">
+                                    {{.NumberOfDislikes}}
+                                </div>
+                            </div>  
                         </div>
-
-                    <!--post ends-->
+                    </div>
                 </div>
                 <div class="comment-list">
                     <div class="comment-container">
                         {{range .Comments}}
                         <div class="comment">
-                            <!--post-->
                                 <div class="comment-header">
                                     <div class="comment-header-icon">
                                         <img src="../static/icons/user.png" alt="">
@@ -667,7 +178,6 @@ span {
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="green">
-                                                        <!-- <img src="../static/icons/like.svg" alt=""> -->
                                                         <span class="fa fa-heart"></span>
                                                     </button>
                                                 </form>
@@ -682,7 +192,6 @@ span {
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                                     <button class="reaction-btn" type="submit" id="red">
-                                                        <!-- <img src="../static/icons/dislike.svg" alt=""> -->
                                                         <span class="fa fa-heart-crack"></span>
                                                     </button>
                                                 </form>
@@ -693,8 +202,6 @@ span {
                                         </div>  
                                     </div>
                                 </div>
-        
-                            <!--post ends-->
                         </div>
                         {{end}}
                     </div>
@@ -705,135 +212,29 @@ span {
             </div>
             {{end}}
         </div>
-        <!-- post list ends here -->
     </div>
     <div class="right-section">
         <div class="current-user-container">
             <div class="current-user-picture-container">
                 <div class="current-user-picture">
-                    <!-- <img src="../static/icons/user.png" alt=""> -->
                 </div>
                 {{if .Username}}
-                <!-- <div class="current-username">
-                    {{.Username}}
-                </div> -->
-                <p>{{.Username}} <span class="fa fa-user"></span></p>
+                    <p>{{.Username}} <span class="fa fa-user"></span></p>
                 {{else}}
-                <!-- <div class="current-username">
-                    Guest
-                </div> -->
-                <p class="current-user">Guest <span class="fa fa-user"></span></p>
+                    <p class="current-user">Guest <span class="fa fa-user"></span></p>
                 {{end}}
             </div>  
         </div>
         <div class="nav-list">
             {{if .Username}}
-            <a calss="nav-link" href="/home?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
-            <a calss="nav-link" href="/home?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
-            <a calss="nav-link" href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
-            <a calss="nav-link" href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
-            <!-- <a class="nav-link-container" href="/home?myposts=True">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <img src="../static/icons/my-posts.png" alt="">
-                    </div>
-                    <div class="nav-link-name">My Posts</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="/home?mylikedposts=True">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <img src="../static/icons/favorite.png" alt="">
-                    </div>
-                    <div class="nav-link-name">Favorite</div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="#">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <p>Settings <span class="fa fa-gear"></span></p>
-                    </div>
-                    <div class="nav-link-name"></div>
-                </div>
-            </a>
-            <a class="nav-link-container" href="/signout">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <p>Sign Out <span class="fa fa-sign-out"></span></p>
-                    </div>
-                    <div class="nav-link-name"></div>
-                </div>
-            </a> -->
+                <a calss="nav-link" href="/home?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
+                <a calss="nav-link" href="/home?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
+                <a calss="nav-link" href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
+                <a calss="nav-link" href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
             {{else}}
-            <a calss="nav-link" href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
-            <!-- <a class="nav-link-container" href="/signin">
-                <div class="nav-link">
-                    <div class="nav-link-icon">
-                        <p>Sign In <span class="fa fa-sign-in"></span></p>
-                    </div>
-                    <div class="nav-link-name"></div>
-                </div>
-            </a> -->
+                <a calss="nav-link" href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
             {{end}}
         </div>
     </div>
-    <!-- <div class="header">
-        <div class="left-section">
-            <img class="hamburger-menu" src="icons/hamburger-menu.svg">
-            <img class="youtube-logo" src="icons/youtube-logo.svg">
-        </div>
-        <div class="middle-section">
-            <input class="search-bar" type="text" placeholder="Search">
-            <button class="search-button">
-                <img class="search-icon" src="icons/search.svg">
-                <div class="tooltip">Search</div>
-            </button>
-            <button class="voice-search-button">
-                <img class="voice-search-icon" src="icons/voice-search-icon.svg">
-                <div class="tooltip">Search with your voice</div>
-            </button>
-        </div>
-        <div class="right-section">
-            <img class="upload-icon" src="icons/upload.svg">
-            <img class="youtube-apps-icon" src="icons/youtube-apps.svg">
-            <div class="notifications-icon-container">
-                <img class="notifications-icon" src="icons/notifications.svg">
-                <div class="notifications-count">3</div>
-            </div>
-            <img class="current-user-picture" src="channel-pictures/my-channel.jpeg">
-        </div>
-    </div>
-
-    <div class="sidebar">
-        <div class="sidebar-link">
-            <img src="icons/home.svg">
-            <div>Home</div>
-        </div>
-        <div class="sidebar-link">
-            <img src="icons/explore.svg">
-            <div>Explore</div>
-        </div>
-        <div class="sidebar-link">
-            <img src="icons/subscriptions.svg">
-            <div>Subscriptions</div>
-        </div>
-        <div class="sidebar-link">
-            <img src="icons/originals.svg">
-            <div>Originals</div>
-        </div>
-        <div class="sidebar-link">
-            <img src="icons/youtube-music.svg">
-            <div>Youtube Music</div>
-        </div>
-        <div class="sidebar-link">
-            <img src="icons/library.svg">
-            <div>Library</div>
-        </div>
-    </div>
-
-    <div class="video-grid">
-        video-grid
-    </div> -->
-
 </body>
 </html>
