@@ -113,6 +113,10 @@
     display: none;
 }
 
+.comment-toggler input[type="checkbox"] {
+    display: none;
+}
+
 /* .checkbox-item span { */
     /* background-color: red; */
     /* width: 25px;
@@ -124,7 +128,21 @@
     outline: none;
 }
 
+.comment-toggler input[type="checkbox"]:focus {
+    outline: none;
+}
+
+.comment-toggler label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;      
+}
+
 .checkbox-item input[type="checkbox"]:checked + span { 
+    color: red;
+}
+
+.comment-toggler input[type="checkbox"]:checked + span { 
     color: red;
 }
 
@@ -178,10 +196,6 @@
     overflow-y: auto;
 }
 
-.comment-list {
-    padding: 10px;
-}
-
 .post-list::-webkit-scrollbar {
     display: none;
 }
@@ -205,7 +219,16 @@
     justify-content: space-between;
 }
 
-.reaction {
+.post-reaction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 10px;
+    padding-right: 10px;
+    width: 180px;
+}
+
+.comment-reaction {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -223,18 +246,19 @@
     padding-right: 5px;
 }
 
-/* .comment-button-toggle {
+.comment-button-toggle {
     border: none;
     background-color: transparent;
     cursor: pointer;
-} */
+    margin-right: 5px;
+}
 
-.like-post, .dislike-post {
+.like-post, .dislike-post, .comment-toggler {
     margin-right: 5px;
 }
 
 .like-comment, .dislike-comment {
-    margin-right: 5px;
+    margin-right: 10px;
 }
 
 .reaction-btn{

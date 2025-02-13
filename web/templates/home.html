@@ -16,6 +16,8 @@
     <script src="https://use.fontawesome.com/fe459689b4.js"></script>
 </head>
 <body>
+    <!-- left section starts-->
+
     <div class="left-section">
         <div class="nav-list">
             <a href="/"><p>Home <span class="fa fa-home"></span></p></a>
@@ -27,6 +29,11 @@
             <a href="/?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
         </div>
     </div>
+
+    <!-- left section ends-->
+
+    <!-- middle section starts -->
+
     <div class="middle-section">
         <form action="/" method="post", class="post-form">
             <div class="create-post-container">
@@ -126,12 +133,18 @@
                                 {{- end}}
                             {{end}}
                         </div>
-                        <div class="reaction">
-                            <!-- <div class="comment-button-toggle-container">
-                                <button class="comment-button-toggle">
-                                    <span class="fa fa-comment"></span>
-                                </button>
-                            </div> -->
+                        <div class="post-reaction">
+                            <div class="comment-button-toggle-container">
+                                <div class="comment-toggler">
+                                    <label for="comment-toggle">
+                                        <input type="checkbox" name="comment-toggle" value="comment-toggle" id="comment-toggle">
+                                        <span class="fa fa-comment"></span>
+                                    </label>
+                                </div>
+                                <div class="number-of-comments">
+                                    {{.NumberOfLikes}}
+                                </div>
+                            </div>
                             <div class="post-like-container">
                                 <div class="like-post">
                                     <form action="/post_like" method="POST" class="reaction-form">
@@ -187,7 +200,7 @@
                                 <div class="categories">
                                     
                                 </div>
-                                <div class="reaction">
+                                <div class="comment-reaction">
                                     <div class="comment-like-container">
                                         <div class="like-comment">
                                             <form action="/comment_like" method="POST" class="reaction-form">
@@ -227,6 +240,11 @@
             {{end}}
         </div>
     </div>
+
+    <!-- middle section ends -->
+
+    <!-- right section starts -->
+
     <div class="right-section">
         <div class="current-user-container">
             <div class="current-user-picture-container">
@@ -250,5 +268,7 @@
             {{end}}
         </div>
     </div>
+
+    <!-- right section ends -->
 </body>
 </html>
