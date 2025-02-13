@@ -28,7 +28,7 @@ body {
 }
 
 .nav-list p:hover {
-    background-color: rgb(37, 39, 209);
+    background-color: rgb(146, 28, 107);
     transform: scale(1.05);
     color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 0 30px -10px #000;
@@ -39,3 +39,4 @@ body {
     color: inherit;
     margin: 10px 10px 0 10px;
 }
+

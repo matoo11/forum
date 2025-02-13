@@ -24,16 +24,32 @@
 
 .create-post-header, .post-header, .comment-header {
     height: 50px;
-    /* border-bottom: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     padding-left: 12px;
     padding-right: 12px;
 }
 
+.post-header {
+    justify-content: space-between;
+}
+
+.post-time {
+    font-size: smaller;
+    color: rgb(150, 150, 150);
+}
+
+.comment-header {
+    justify-content: space-between;
+}
+
+.comment-time {
+    font-size: smaller;
+    color: rgb(150, 150, 150);
+}
+
 .comment-header {
     height: 30px;
-    /* border-bottom: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     padding-left: 12px;
@@ -45,6 +61,18 @@
     display: flex;
     align-items: center;
     margin-right: 10px;
+}
+
+.post-header-left-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.comment-header-left-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .create-post-header-icon img, .post-header-icon img, .comment-header-icon img {
@@ -92,7 +120,6 @@
 
 .create-post-footer, .post-footer, .comment-footer {
     height: 50px;
-    /* border-top: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -102,7 +129,6 @@
 
 .create-comment-footer {
     height: 30px;
-    /* border-top: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -113,7 +139,6 @@
 
 .comment-footer {
     height: 30px;
-    /* border-top: 1px solid rgb(219, 219, 219); */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -153,13 +178,6 @@
     display: none;
 }
 
-/* .checkbox-item span { */
-    /* background-color: red; */
-    /* width: 25px;
-    height: 25px;
-    transition: background-color 0.15ms ease-in-out; */
-/* } */
-
 .checkbox-item input[type="checkbox"]:focus {
     outline: none;
 }
@@ -177,28 +195,20 @@
     color: red;
 }
 
-/* Show the content when the checkbox is checked */
+
 #toggle-checkbox:checked ~ .comment-list {
     display: block;
 }
 
-/* Hide the checkbox completely */
 #toggle-checkbox {
     display: none;
 }
 
-/* Style the label as an icon (the clickable area) */
 .toggle-icon {
     font-size: 24px;
     cursor: pointer;
 }
 
-/* Initially hide the content */
-/* .comment-list {
-    display: none;
-} */
-
-/* When the checkbox is checked, show the content */
 #toggle-checkbox:checked ~ .comment-list {
     display: block;
 }
@@ -241,11 +251,6 @@
     border: none;
     background-color: transparent;
 }
-
-/* .post-button:hover {
-    background-color: black;
-    color: white;
-} */
 
 .post-button:active {
     opacity: 0.7;

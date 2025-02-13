@@ -16,26 +16,22 @@
     <script src="https://use.fontawesome.com/fe459689b4.js"></script>
 </head>
 <body>
-    <!-- left section starts-->
-
+    <!-- Left Section -->
     <div class="left-section">
         <div class="nav-list">
             <a href="/"><p>Home <span class="fa fa-home"></span></p></a>
-            <a href="#"><p>Popular <span class="fa fa-fire"></span></p></a>
-            <a href="/?category=General"><p>General <span class="fa fa-icons"></span></p></a>
-            <a href="/?category=Gaming"><p>Gaming <span class="fa fa-gamepad"></span></p></a>
-            <a href="/?category=Sport"><p>Sport <span class="fa fa-volleyball"></span></p></a>
-            <a href="/?category=Tech"><p>Tech <span class="fa fa-microchip"></span></p></a>
-            <a href="/?category=News"><p>News <span class="fa fa-newspaper"></span></p></a>
+            <a href="#"><p>Popular <span class="fa fa-fire" id="popular-icon"></span></p></a>
+            <a href="/?category=General"><p>General <span class="fa fa-icons" id="general-icon"></span></p></a>
+            <a href="/?category=Gaming"><p>Gaming <span class="fa fa-gamepad" id="gaming-icon"></span></p></a>
+            <a href="/?category=Sport"><p>Sport <span class="fa fa-volleyball" id="sport-icon"></span></p></a>
+            <a href="/?category=Tech"><p>Tech <span class="fa fa-microchip" id="tech-icon"></span></p></a>
+            <a href="/?category=News"><p>News <span class="fa fa-newspaper" id="news-icon"></span></p></a>
         </div>
     </div>
 
-    <!-- left section ends-->
-
-    <!-- middle section starts -->
-
+    <!-- Middle Section -->
     <div class="middle-section">
-        <form action="/" method="post", class="post-form">
+        <form action="/" method="post" class="post-form">
             <div class="create-post-container">
                 <div class="create-post">
                     <div class="create-post-header">
@@ -58,36 +54,36 @@
                     <div class="create-post-footer">
                         <div class="checkbox-container">
                             <div class="checkbox-item">
-                                <label for="general">
-                                    <input type="checkbox" name="category" value="General" id="general">
+                                <label for="category-general">
+                                    <input type="checkbox" name="category" value="General" id="category-general">
                                     <span class="fa fa-icons"></span>
                                 </label>
                                 <span class="tooltip">General</span>
                             </div>
                             <div class="checkbox-item">
-                                <label for="gaming">
-                                    <input type="checkbox" name="category" value="Gaming" id="gaming">
+                                <label for="category-gaming">
+                                    <input type="checkbox" name="category" value="Gaming" id="category-gaming">
                                     <span class="fa fa-gamepad"></span>
                                 </label>
                                 <span class="tooltip">Gaming</span>
                             </div>
                             <div class="checkbox-item">
-                                <label for="sport">
-                                    <input type="checkbox" name="category" value="Sport" id="sport">
+                                <label for="category-sport">
+                                    <input type="checkbox" name="category" value="Sport" id="category-sport">
                                     <span class="fa fa-volleyball"></span>
                                 </label>
                                 <span class="tooltip">Sport</span>
                             </div>
                             <div class="checkbox-item">
-                                <label for="tech">
-                                    <input type="checkbox" name="category" value="Tech" id="tech">
+                                <label for="category-tech">
+                                    <input type="checkbox" name="category" value="Tech" id="category-tech">
                                     <span class="fa fa-microchip"></span>
                                 </label>
                                 <span class="tooltip">Tech</span>
                             </div>
                             <div class="checkbox-item">
-                                <label for="news">
-                                    <input type="checkbox" name="category" value="News" id="news">
+                                <label for="category-news">
+                                    <input type="checkbox" name="category" value="News" id="category-news">
                                     <span class="fa fa-newspaper"></span>
                                 </label>
                                 <span class="tooltip">News</span>
@@ -107,10 +103,13 @@
             <div class="post-container">
                 <div class="post">
                     <div class="post-header">
-                        <div class="post-header-icon">
-                            <span class="fa fa-user"></span>
+                        <div class="post-header-left-side">
+                            <div class="post-header-icon">
+                                <span class="fa fa-user"></span>
+                            </div>
+                            <div class="post-header-username">{{.PosterUsername}}</div>
                         </div>
-                        <div class="post-header-username">{{.PosterUsername}}</div>
+                        <div class="post-time">{{.PostTime.Format "January 2, 2006 at 3:04pm"}}</div>
                     </div>
                     <div class="post-text">
                         <p>{{.PostText}}</p>
@@ -136,8 +135,8 @@
                         <div class="post-reaction">
                             <div class="comment-button-toggle-container">
                                 <div class="comment-toggler">
-                                    <label for="comment-toggle">
-                                        <input type="checkbox" name="comment-toggle" value="comment-toggle" id="comment-toggle">
+                                    <label for="comment-toggle-{{.PostID}}">
+                                        <input type="checkbox" name="comment-toggle" value="comment-toggle" id="comment-toggle-{{.PostID}}">
                                         <span class="fa fa-comment"></span>
                                     </label>
                                 </div>
@@ -149,7 +148,7 @@
                                 <div class="like-post">
                                     <form action="/post_like" method="POST" class="reaction-form">
                                         <input type="hidden" name="postID" value="{{.PostID}}">
-                                        <button class="reaction-btn" type="submit" id="green">
+                                        <button class="reaction-btn" type="submit" id="like-button-{{.PostID}}">
                                             <span class="fa fa-heart"></span>
                                         </button>
                                     </form>
@@ -162,7 +161,7 @@
                                 <div class="dislike-post">
                                     <form action="/post_dislike" method="POST" class="reaction-form">
                                         <input type="hidden" name="postID" value="{{.PostID}}">
-                                        <button class="reaction-btn" type="submit" id="red">
+                                        <button class="reaction-btn" type="submit" id="dislike-button-{{.PostID}}">
                                             <span class="fa fa-heart-crack"></span>
                                         </button>
                                     </form>
@@ -197,10 +196,16 @@
                         {{range .Comments}}
                             <div class="comment">
                                 <div class="comment-header">
-                                    <div class="comment-header-icon">
-                                        <span class="fa fa-user"></span>
+                                    <div class="comment-header-left-side">
+                                        <div class="comment-header-icon">
+                                            <span class="fa fa-user"></span>
+                                        </div>
+                                        <div class="comment-header-username">{{.CommenterUsername}}</div>
+                                        
                                     </div>
-                                    <div class="comment-header-username">{{.CommenterUsername}}</div>
+                                    <div class="comment-time">
+                                        {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}
+                                    </div>
                                 </div>
                                 <div class="comment-text">
                                     <p>{{.CommentText}}</p>
@@ -215,7 +220,7 @@
                                                 <form action="/comment_like" method="POST" class="reaction-form">
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                                    <button class="reaction-btn" type="submit" id="green">
+                                                    <button class="reaction-btn" type="submit" id="like-comment-{{.CommentID}}">
                                                         <span class="fa fa-heart"></span>
                                                     </button>
                                                 </form>
@@ -229,7 +234,7 @@
                                                 <form action="/comment_dislike" method="POST" class="reaction-form">
                                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
-                                                    <button class="reaction-btn" type="submit" id="red">
+                                                    <button class="reaction-btn" type="submit" id="dislike-comment-{{.CommentID}}">
                                                         <span class="fa fa-heart-crack"></span>
                                                     </button>
                                                 </form>
@@ -249,10 +254,7 @@
         </div>
     </div>
 
-    <!-- middle section ends -->
-
-    <!-- right section starts -->
-
+    <!-- Right Section -->
     <div class="right-section">
         <div class="current-user-container">
             <div class="current-user-picture-container">
@@ -276,7 +278,5 @@
             {{end}}
         </div>
     </div>
-
-    <!-- right section ends -->
 </body>
 </html>
