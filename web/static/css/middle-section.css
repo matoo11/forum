@@ -158,9 +158,9 @@
 }
 
 /* Initially hide the content */
-.comment-list {
+/* .comment-list {
     display: none;
-}
+} */
 
 /* When the checkbox is checked, show the content */
 #toggle-checkbox:checked ~ .comment-list {
@@ -234,6 +234,10 @@
     margin-bottom: 12px;
 }
 
+.post {
+    border-bottom: 4px solid white;
+}
+
 .post-text, .comment-text {
     padding: 16px;
 }
@@ -251,6 +255,10 @@
     padding-left: 10px;
     padding-right: 10px;
     width: 180px;
+}
+
+.comment {
+    padding-left: 40px;
 }
 
 .comment-reaction {

@@ -20,6 +20,7 @@ type DisplayedPost struct {
 	Categories       []string
 	NumberOfLikes    int
 	NumberOfDislikes int
+	NumberOfComments int
 	Comments         []DisplayedComment
 }
 
@@ -82,6 +83,13 @@ func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
 			return nil, err
 		}
 		newDisplayedPost.NumberOfDislikes = numberOfDislikes
+
+		numberOfComments, err := PostCommentsCount(post.PostID)
+		if err != nil {
+			return nil, err
+		}
+		newDisplayedPost.NumberOfComments = numberOfComments
+
 		comments, err := GetCommentsByPostID(post.PostID)
 		if err != nil {
 			return nil, err
@@ -494,4 +502,14 @@ func CommentDislikesCount(postID, commentID int) (int, error) {
 		return 0, err
 	}
 	return commentDislikesCount, nil
+}
+
+func PostCommentsCount(postID int) (int, error) {
+	var postCommentsCount int
+	statement := `SELECT COUNT(*) FROM Comments WHERE Post_ID = ? AND Is_Active = 1`
+	err := dbHandler.DB.QueryRow(statement, postID).Scan(&postCommentsCount)
+	if err != nil {
+		return 0, err
+	}
+	return postCommentsCount, nil
 }

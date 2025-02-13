@@ -35,7 +35,6 @@
     <!-- middle section starts -->
 
     <div class="middle-section">
-        <input type="checkbox" class="cmt">
         <form action="/" method="post", class="post-form">
             <div class="create-post-container">
                 <div class="create-post">
@@ -143,7 +142,7 @@
                                     </label>
                                 </div>
                                 <div class="number-of-comments">
-                                    {{.NumberOfLikes}}
+                                    {{.NumberOfComments}}
                                 </div>
                             </div>
                             <div class="post-like-container">
@@ -175,10 +174,10 @@
                         </div>
                     </div>
                 </div>
-                <label for="toggle-checkbox" class="toggle-icon">
+                <!-- <label for="toggle-checkbox" class="toggle-icon">
                     <span class="fa fa-comment"></span>
                 </label>
-                <input type="checkbox" id="toggle-checkbox" hidden>
+                <input type="checkbox" id="toggle-checkbox" hidden> -->
                 <div class="comment-list" id="comment-list-{{.PostID}}">
                     <div class="comment-container">
                         <form action="/create_comment" method="POST">
