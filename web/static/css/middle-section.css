@@ -134,16 +134,41 @@
 
 .comment-toggler label {
     display: flex;
-    align-items: center;
-    cursor: pointer;      
+    align-items: center;  
 }
 
 .checkbox-item input[type="checkbox"]:checked + span { 
     color: red;
 }
 
-.comment-toggler input[type="checkbox"]:checked + span { 
-    color: red;
+/* Show the content when the checkbox is checked */
+#toggle-checkbox:checked ~ .comment-list {
+    display: block;
+}
+
+/* Hide the checkbox completely */
+#toggle-checkbox {
+    display: none;
+}
+
+/* Style the label as an icon (the clickable area) */
+.toggle-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Initially hide the content */
+.comment-list {
+    display: none;
+}
+
+/* When the checkbox is checked, show the content */
+#toggle-checkbox:checked ~ .comment-list {
+    display: block;
+}
+
+.comment-toggler input[type="checkbox"]:checked ~ .comment-list { 
+    display: block;
 }
 
 .checkbox-item .tooltip {
@@ -279,5 +304,5 @@
 }
 
 .reaction-btn:focus {
-outline: none;
+    outline: none;
 }
