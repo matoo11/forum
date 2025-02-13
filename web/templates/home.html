@@ -174,19 +174,24 @@
                         </div>
                     </div>
                 </div>
-                <!-- <label for="toggle-checkbox" class="toggle-icon">
-                    <span class="fa fa-comment"></span>
-                </label>
-                <input type="checkbox" id="toggle-checkbox" hidden> -->
-                <div class="comment-list" id="comment-list-{{.PostID}}">
+                <div class="comment-list">
                     <div class="comment-container">
                         <form action="/create_comment" method="POST">
-                            <div class="create-post-text">
-                                <textarea class="post-text" name="commentText" placeholder="Go ahead and comment on a post." required></textarea>
-                            </div>
-                            <input type="hidden" name="postID" value="{{.PostID}}"> 
-                            <div class="post-button-container">
-                                <button type="submit" class="post-button">Comment</button>
+                            <input type="hidden" name="postID" value="{{.PostID}}">
+                            <div class="create-comment-container">
+                                <div class="create-comment">
+                                    <div class="create-comment-text">
+                                        <textarea class="post-text" name="commentText" placeholder="Go ahead and comment, what are you waiting for?" required></textarea>
+                                    </div>
+                                    <div class="create-comment-footer">
+                                        <div></div>            
+                                        <div class="comment-button-container">
+                                            <button type="submit" class="comment-button">
+                                                <span class="fa fa-plus"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </form>
                         {{range .Comments}}
