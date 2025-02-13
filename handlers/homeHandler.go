@@ -10,6 +10,14 @@ var LoggedInUsername string
 var LoggedInUserID int
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+	// postLikes, _ := dbConn.RetrievePostLikes()
+	// for i := 0; i < len(postLikes); i++ {
+	// 	if postLikes[i].PostLike != nil {
+	// 		fmt.Println(*postLikes[i].PostLike)
+	// 	} else {
+	// 		fmt.Println(postLikes[i].PostLike)
+	// 	}
+	// }
 	session, err := dbConn.GetSessionFromCookie(r)
 	if err != nil {
 		LoggedInUserID = 0

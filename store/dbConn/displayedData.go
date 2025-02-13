@@ -22,6 +22,8 @@ type DisplayedPost struct {
 	NumberOfDislikes int
 	NumberOfComments int
 	Comments         []DisplayedComment
+	// PostLikes        []DisplayedPostLikes
+	// CommentLikes     []DisplayedCommentLikes
 }
 
 type DisplayedComment struct {
@@ -33,6 +35,18 @@ type DisplayedComment struct {
 	NumberOfLikes     int
 	NumberOfDislikes  int
 }
+
+// type DisplayedPostLikes struct {
+// 	UserID   int
+// 	PostID   int
+// 	PostLike *bool
+// }
+
+// type DisplayedCommentLikes struct {
+// 	UserID      int
+// 	CommentID   int
+// 	CommentLike *bool
+// }
 
 func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
 	var displayedPosts []DisplayedPost
@@ -513,3 +527,57 @@ func PostCommentsCount(postID int) (int, error) {
 	}
 	return postCommentsCount, nil
 }
+
+// func RetrievePostLikes() ([]DisplayedPostLikes, error) {
+// 	var allPostLikes []DisplayedPostLikes
+// 	statement := `SELECT User_ID, Post_ID, Post_Like FROM Post_Likes WHERE Is_Active = 1`
+// 	data, err := dbHandler.DB.Query(statement)
+// 	if err != nil {
+// 		return nil, err
+// 	}
+// 	defer data.Close()
+
+// 	for data.Next() {
+// 		var postLikes DisplayedPostLikes
+// 		err := data.Scan(
+// 			&postLikes.UserID,
+// 			&postLikes.PostID,
+// 			&postLikes.PostLike,
+// 		)
+// 		if err != nil {
+// 			return nil, err
+// 		}
+// 		allPostLikes = append(allPostLikes, postLikes)
+// 	}
+// 	if err := data.Err(); err != nil {
+// 		return nil, err
+// 	}
+// 	return allPostLikes, nil
+// }
+
+// func RetrieveCommentLikes() ([]DisplayedCommentLikes, error) {
+// 	var allCommentLikes []DisplayedCommentLikes
+// 	statement := `SELECT User_ID, Comment_ID, Comment_Like FROM Comment_Likes WHERE Is_Active = 1`
+// 	data, err := dbHandler.DB.Query(statement)
+// 	if err != nil {
+// 		return nil, err
+// 	}
+// 	defer data.Close()
+
+// 	for data.Next() {
+// 		var postLikes DisplayedCommentLikes
+// 		err := data.Scan(
+// 			&postLikes.UserID,
+// 			&postLikes.CommentID,
+// 			&postLikes.CommentLike,
+// 		)
+// 		if err != nil {
+// 			return nil, err
+// 		}
+// 		allCommentLikes = append(allCommentLikes, postLikes)
+// 	}
+// 	if err := data.Err(); err != nil {
+// 		return nil, err
+// 	}
+// 	return allCommentLikes, nil
+// }
