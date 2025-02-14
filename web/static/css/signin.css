@@ -83,7 +83,7 @@ input {
     overflow: hidden;
     width: 384px;
     max-width: 100%;
-    min-height: 480px;
+    min-height: 520px;
 }
 
 .form-container {
@@ -109,4 +109,9 @@ input {
     margin: 0 5px;
     height: 40px;
     width: 40px;
+}
+
+.feedback {
+    font-size: small;
+    margin-top: 10px;
 }

@@ -118,6 +118,10 @@
     outline: none;
 }
 
+.post-text::-webkit-scrollbar {
+    display: none;
+}
+
 .create-post-footer, .post-footer, .comment-footer {
     height: 50px;
     display: flex;
