@@ -3,7 +3,8 @@
     display: flex;
     flex-direction: column;
     width: 180px;
-    cursor: pointer;
+    /* cursor: pointer; */
+    align-items: center;
     /* margin-top: 20px;
     margin-left: 10px;
     margin-right: 10px;
@@ -23,6 +24,27 @@
     
 }
 
+.nav-list a {
+    border: 1px solid #DDDDDD;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 60px;
+    width: 60px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transition: color 5ms ease-in, box-shadow 0.3ms ease-in-out;
+    margin-bottom: 30px;
+}
+
+.user-profile-picture {
+    pointer-events: none;
+    cursor: auto;
+}
+
 .forum-title {
     padding: 16px 24px 16px 24px;
     text-align: center;
@@ -37,8 +59,10 @@
 .nav-list {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
 }
-
 
 .nav-link-container {
     height: 36px;

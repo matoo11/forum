@@ -19,7 +19,7 @@
 
     <!-- Left Section -->
     <div class="left-section">
-        <div class="nav-list">
+        <!-- <div class="nav-list">
             <a href="/"><p>Home <span class="fa fa-home"></span></p></a>
             <a href="#"><p>Popular <span class="fa fa-fire" id="popular-icon"></span></p></a>
             <a href="/?category=General"><p>General <span class="fa fa-icons" id="general-icon"></span></p></a>
@@ -27,6 +27,18 @@
             <a href="/?category=Sport"><p>Sport <span class="fa fa-volleyball" id="sport-icon"></span></p></a>
             <a href="/?category=Tech"><p>Tech <span class="fa fa-microchip" id="tech-icon"></span></p></a>
             <a href="/?category=News"><p>News <span class="fa fa-newspaper" id="news-icon"></span></p></a>
+        </div> -->
+        <div class="nav-list">
+            {{if .Username}}
+                <a class="user-profile-picture" href="/"><span class="fa fa-user"></span></a> 
+                <a href="/?myposts=True"><span class="fa fa-files-o"></span></a>
+                <a href="/?mylikedposts=True"><span class="fa fa-heart"></span></a>
+                <a href="#"><span class="fa fa-gear"></span></a>
+                <a href="/signout"><span class="fa fa-sign-out"></span></a>
+            {{else}}
+                <a class="user-profile-picture" href="/"><span class="fa fa-user"></span></a>
+                <a href="/signin"><span class="fa fa-sign-in"></span></a>
+            {{end}}
         </div>
     </div>
 
@@ -266,27 +278,7 @@
 
     <!-- Right Section -->
     <div class="right-section">
-        <div class="current-user-container">
-            <div class="current-user-picture-container">
-                <div class="current-user-picture">
-                </div>
-                {{if .Username}}
-                    <p>Hey there, {{.Username}}!</p>
-                {{else}}
-                    <p>Hey there, stranger!</p>
-                {{end}}
-            </div>  
-        </div>
-        <div class="nav-list">
-            {{if .Username}}
-                <a href="/?myposts=True"><p>My Posts <span class="fa fa-home"></span></p></a>
-                <a href="/?mylikedposts=True"><p>Favorite <span class="fa fa-heart"></span></p></a>
-                <a href="#"><p>Settings <span class="fa fa-gear"></span></p></a>
-                <a href="/signout"><p>Sign Out <span class="fa fa-sign-out"></span></p></a>
-            {{else}}
-                <a href="/signin"><p>Sign In <span class="fa fa-sign-in"></span></p></a>
-            {{end}}
-        </div>
+       
     </div>
 </body>
 </html>
