@@ -1,20 +1,73 @@
+.header {
+    width: 800px;
+    display: flex;
+    height: 130px;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    border-bottom: 1px solid whitesmoke;
+}
+
+.header a {
+    border: 1px solid #DDDDDD;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 60px;
+    width: 60px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transition: color 5ms ease-in, box-shadow 0.3ms ease-in-out;
+}
+
+header a:active {
+    /* background-color: #FF4B2B; */
+    /* color: #fff; */
+    color: #FF4B2B;
+    box-shadow: none;
+    transform: scale(0.95);
+}
+
+.header span {
+    font-size: 20px;
+}
+
 .middle-section {
     height: 100vh;
-    width: 600px;
+    width: 800px;
     display: flex;
     flex-direction: column;
     border-right: 1px solid whitesmoke;
     border-left: 1px solid whitesmoke;
 }
 
+.post-form {
+    border-bottom: 1px solid whitesmoke;
+}
+
 .create-post-container {
-    padding: 18px;
-    border-bottom: 1px solid whitesmoke
+    /* padding: 18px;
+    border-bottom: 1px solid whitesmoke; */
+
+    background-color: #fff;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    /* box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22); */
+    /* position: relative; */
+    overflow: hidden;
+    padding: 15px;
+    /* width: 384px; */
+    /* max-width: 100%; */
+    /* min-height: 520px; */
 }
 
 
 .create-post {
-    background-color:rgb(233, 233, 233);
+    /* background-color:rgb(233, 233, 233); */
     width: 100%;
     height: 250px;
     border-radius: 4px;
@@ -97,15 +150,25 @@
 }
 
 .post-container {
-    margin-bottom: 10px;
+    /* margin-bottom: 10px;
     border-radius: 5px;
-    background-color: rgb(233, 233, 233);
+    background-color: rgb(233, 233, 233); */
+
+
+
+    background-color: #fff;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+   
+    overflow: hidden;
+    padding: 15px;
 }
 
 .post-text {
     height: 100%;
     width: 100%;
-    background-color:rgb(233, 233, 233);
+    /* background-color:rgb(233, 233, 233); */
     border: none;
     font-size: 16px;
     font-family: "Montserrat", serif;
@@ -164,6 +227,7 @@
 
 .checkbox-item {
     padding: 4px;
+    margin-right: 20px;
     display: inline-block;
     position: relative;
 }
@@ -196,9 +260,12 @@
 }
 
 .checkbox-item input[type="checkbox"]:checked + span { 
-    color: red;
+    color: #FF4B2B;
 }
 
+.checkbox-item span {
+    font-size: 20px;
+}
 
 #toggle-checkbox:checked ~ .comment-list {
     display: block;
@@ -222,21 +289,26 @@
 }
 
 .checkbox-item .tooltip {
-    display: none;
-    position: absolute;
-    top: 120%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgb(150, 150, 150);
-    color: #fff;
+    visibility: hidden;
+    width: 60px;
+    font-size: x-small;
+    background-color: #FFFFFF;
+    border: 1px solid black;
+    color:black;
+    text-align: center;
+    border-radius: 30px;
     padding: 5px;
-    border-radius: 3px;
-    font-size: 14px;
-    white-space: nowrap;
+    position: absolute;
+    bottom: 150%; /* Position the tooltip above the button */
+    left: 50%; /* Horizontally center the tooltip */
+    transform: translateX(-50%); /* Adjust the tooltip to be perfectly centered */
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .checkbox-item:hover .tooltip {
-    display: block;
+    visibility: visible;
+    opacity: 1; /* Fade in the tooltip when hovering over the button */
 }
 
 .checkbox-item label {
@@ -248,7 +320,7 @@
     opacity: 0.7;
 }
 
-.post-button, .comment-button {
+/* .post-button, .comment-button {
     outline: none;
     cursor: pointer;
     margin-right: 8px;
@@ -258,6 +330,50 @@
 
 .post-button:active {
     opacity: 0.7;
+} */
+
+.post-button {
+    border-radius: 20px;
+    border: 1px solid #FF4B2B;
+    background-color: #FF4B2B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in;
+    cursor: pointer;
+}
+
+.post-button:active {
+    transform: scale(0.95);
+}
+
+.post-button:focus {
+    outline: none;
+}
+
+.comment-button {
+    border-radius: 20px;
+    border: 1px solid #FF4B2B;
+    background-color: #FFFFFF;
+    color: #FF4B2B;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 8px 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in;
+    cursor: pointer;
+}
+
+.comment-button:active {
+    transform: scale(0.95);
+}
+
+.comment-button:focus {
+    outline: none;
 }
 
 .post-list {
@@ -271,12 +387,16 @@
 }
 
 .post, .comment {
-    background-color:rgb(233, 233, 233);
+    /* background-color:rgb(233, 233, 233); */
     width: 100%;
     border-radius: 4px;
     display: flex;
     flex-direction: column;
     margin-bottom: 12px;
+}
+
+.categories span {
+    color: #FF4B2B;;
 }
 
 .comment {
