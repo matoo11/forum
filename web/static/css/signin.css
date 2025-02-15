@@ -21,20 +21,11 @@ body {
     min-height: 100vh;
 }
 
-/* .website-Background {
-    width: 100%;
-    height: 100%;
-    --s: 37px;
-  
-    --c: #0000, #00302d 0.5deg 119.5deg, #0000 120deg;
-    --g1: conic-gradient(from 60deg at 56.25% calc(425% / 6), var(--c));
-    --g2: conic-gradient(from 180deg at 43.75% calc(425% / 6), var(--c));
-    --g3: conic-gradient(from -60deg at 50% calc(175% / 12), var(--c));
-    background: var(--g1), var(--g1) var(--s) calc(1.73 * var(--s)), var(--g2),
-      var(--g2) var(--s) calc(1.73 * var(--s)), var(--g3) var(--s) 0,
-      var(--g3) 0 calc(1.73 * var(--s)) #003f72;
-    background-size: calc(2 * var(--s)) calc(3.46 * var(--s));
-} */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
 
 .signin-form {
     height: auto;
@@ -45,16 +36,9 @@ body {
     top: 50%;
     left: 50%;
     border-radius: 10px;
-    /* backdrop-filter: blur(10px); */
     border: 2px solid rgba(255,255,255,0.1);
     box-shadow: 0 0 40px rgba(8,7,16,0.6);
     padding: 50px 35px;
-}
-
-.wrapper {
-    display: flex;
-    justify-content: center;
-    text-align: center;
 }
 
 .signin-form *{
@@ -64,6 +48,7 @@ body {
     border: none;
 }
 
+/* Heading Style */
 .wrapper h1{
     grid-column: span 2;
     font-size: 40px;
@@ -73,6 +58,7 @@ body {
     margin-bottom: 10px;
 }
 
+/* Input-Box Styles */
 .wrapper .input-box {
     position: relative;
     width: 100;
@@ -109,6 +95,7 @@ body {
     font-size: 20px;
 }
 
+/* Forgot Password Styles */
 .wrapper .forgot-password a {
     display: flex;
     justify-content: center;
@@ -123,6 +110,7 @@ body {
     color: aqua;
 }
 
+/* Signin Button Styles */
 .wrapper .signin-btn {
     position: relative;
     cursor: pointer;
@@ -158,6 +146,7 @@ body {
     color: aqua;
 }
 
+/* Signup Link Styles */
 .wrapper .signup-link {
     justify-content: center;
     font-size: 14px;
@@ -176,17 +165,16 @@ body {
     color: aqua;
 }
 
-
-
-  .feedback {
+/* Feedback Text Styles */
+.feedback {
     display: flex;
     flex-direction: column;
     grid-column: span 2;
     grid-gap: 10px;
     text-align: center;
     color: green;
-  }
+}
 
-  .feedback .error {
+.feedback .error {
     color: red;
-  }
+}
