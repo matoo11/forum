@@ -3,85 +3,119 @@
 <head>
 
     <title>Forum Sign Up</title>
- 
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="css/nav-bar.css" rel="stylesheet">
+    <link href="css/signup.css" rel="stylesheet">
     
 </head>
 
 <body>
-    <!-- Background Shapes Section -->
-    <div class="background">
-        <div class="shape"></div>
-        <div class="shape"></div>
+  <!-- ====================== -->
+  <!-- Navigation-Bar Section -->
+  <!-- ====================== -->
+  <div class="navigation-bar">
+    <!-- Navigation-Bar - Left Section (Logo and Links) -->
+    <div class="left-section">
+        <!-- Left Section - Website Logo -->
+        <div class="logo-container">
+          <a href="/" class="logo-link">
+            <img class="logo" src="../static/images/Undefind Logo.png" alt="logo-image">
+          </a>
+        </div>
+        <!-- Left Section - Navigation Links -->
+        <div class="nav-links">
+          <a href="/home" class="nav-link">
+            <div class="nav-item">
+              <img class="icon" src="../static/images/home.png" alt="home-image">
+              <strong>Home</strong>
+            </div>
+          </a>
+
+          <a href="/about" class="nav-link">
+            <div class="nav-item">
+              <img class="icon" src="../static/images/about.png" alt="about-image">
+              <strong>About</strong>
+            </div>
+          </a>
+        </div>
     </div>
+    <!-- Navigation-Bar - Right Section (User) -->
+    <div class="right-section">
+      <a href="/" class="nav-link">
+        <div class="nav-item">
+          <img class="icon" src="../static/images/user-icon.png" alt="user-icon">
+          <strong>Guest</strong>
+        </div>
+      </a>
+    </div>
+  </div>
 
-    <!-- =================== -->
-    <!-- Signup Form Section -->
-    <!-- =================== -->
+  <!-- =================== -->
+  <!-- Signup Form Section -->
+  <!-- =================== -->
+  <div class="wrapper">
     <form action="/signup" method="post" class="signup-form">
-        <h3>Sign up</h3>
+      <h1>Sign up</h1>
 
-        <!-- ---------------- -->
-        <!-- Feedback Section -->
-        <!-- ---------------- -->
-        <div class="feedback">
-            {{if .Feedback}}
-              {{if eq .FeedbackType "success"}}
-                <div class="feedback success">{{.Feedback}}</div>
-              {{else}}
-                <div class="feedback error">{{.Feedback}}</div>
-              {{end}}
-            {{end}}
-          </div>
+      <!-- Signup Form - Feedback Section -->
+      <div class="feedback">
+        {{if .Feedback}}
+          {{if eq .FeedbackType "success"}}
+          <div class="feedback success">{{.Feedback}}</div>
+          {{else}}
+          <div class="feedback error">{{.Feedback}}</div>
+          {{end}}
+        {{end}}
+      </div>
 
-        <!-- ---------------- -->
-        <!-- Feedback Section -->
-        <!-- ---------------- -->
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" placeholder="Enter your username" id="username" name="username" required>
-        </div>
+      <!-- Signup Form - Input Section - Username -->
+      <div class="input-box">
+        <label for="username">Username</label>
+        <input type="text" placeholder="Username" id="username" name="username" required>
+      </div>
+      <!-- Signup Form - Input Section - Email -->
+      <div class="input-box">
+        <label for="email">Email</label>
+        <input type="text" placeholder="Email" id="email" name="email" required>
+      </div>
+      <!-- Signup Form - Input Section - First Name -->
+      <div class="input-box">
+        <label for="firstName">First Name</label>
+        <input type="text" placeholder="First Name" id="firstName" name="firstName" required>
+      </div>
+      <!-- Signup Form - Input Section - Last Name -->
+      <div class="input-box">
+        <label for="lastName">Last Name</label>
+        <input type="text" placeholder="Last Name" id="lastName" name="lastName" required>
+      </div>
+      <!-- Signup Form - Input Section - Password -->
+      <div class="input-box">
+        <label for="password">Password</label>
+        <input type="password" placeholder="Password" id="password" name="password" required>
+      </div>
+      <!-- Signup Form - Input Section - Confirm Password -->
+      <div class="input-box">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" placeholder="Confirm Password" id="confirmPassword" name="confirmPassword" required>
+      </div>
+      <!-- Signup Form - Input Section - Birthday -->
+      <div class="input-box">
+        <label for="birthday">Birthday</label>
+        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+      </div>
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="text" placeholder="Enter your Email" id="email" name="email" required>
-        </div>
-
-        <div class="form-group">
-            <label for="firstName">First Name</label>
-            <input type="text" placeholder="Enter your First Name" id="firstName" name="firstName" required>
-        </div>
-
-        <div class="form-group">
-            <label for="lastName">Last Name</label>
-            <input type="text" placeholder="Enter your Last Name" id="lastName" name="lastName" required>
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" placeholder="Password" id="password" name="password" required>
-        </div>
-
-        <div class="form-group">
-            <label for="confirmPassword">Confirm Password</label>
-            <input type="password" placeholder="Confirm Password" id="confirmPassword" name="confirmPassword" required>
-        </div>
-
-        <div class="form-group">
-            <label for="birthday">Birthday</label>
-            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
-        </div>
-
-        <!-- Submit Button Section -->
-        <button type="submit" value="Submit" class="btn btn-signup">Sign up</button>
-
-        <div class="form-group">
-            <label for="birthday">Already have an account?</label>
-            <a href="/signin" class="btn btn-signup">Login</a>
-        </div>
+      <!-- Signup Form - Submit Button -->
+      <div class="signup-btn">
+          <button class="btn" type="submit">Signup</button>
+          <i class='bx bxs-detail'></i>
+      </div>
+      <!-- Signup Form - Signin Link -->
+      <div class="signin-link">
+        <p for="birthday">Already have an account?<a href="/signin">Signin</a></p>
+      </div>
     </form>
+  </div>
 </body>
 </html>
