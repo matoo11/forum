@@ -3,21 +3,7 @@
     display: flex;
     flex-direction: column;
     width: 180px;
-    /* cursor: pointer; */
     align-items: center;
-    /* margin-top: 20px;
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 20px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-    position: relative;
-    overflow: hidden;
-    width: 200px;
-    max-width: 100%; */
-    /* min-height: 420px; */
-    /* height: 100vh; */
     border-left: 1px solid whitesmoke;
     background: linear-gradient(to right, #FF4B2B, #FF416C);
     color: rgb(255, 255, 255);

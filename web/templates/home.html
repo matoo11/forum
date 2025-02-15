@@ -124,7 +124,97 @@
             {{range .DisplayedPosts}}
             <div class="post-container">
                 <div class="post">
-                    <div class="post-header">
+                    <div class="post-left-section">
+                        <div class="poster-picture">
+                            <a href="/"><span class="fa fa-user"></span></a>
+                        </div>
+                    </div>
+                    <div class="post-right-section">
+                        <div class="post-text-section">
+                            <div class="poster-username">
+                                <div class="user-name">{{.PosterUsername}}</div>
+                                <div class="post-time">{{.PostTime.Format "January 2, 2006 at 3:04pm"}}</div>
+                            </div>
+                            <div class="post-text-area">{{.PostText}}</div>
+                        </div>
+                        <div class="post-reaction-area">
+                            <div class="categories">
+                                {{range $index, $category := .Categories}}
+                                    {{- if eq $category "General" -}}
+                                        <span class="fa fa-icons"></span>
+                                    {{- else if eq $category "Gaming" -}}
+                                        <span class="fa fa-gamepad"></span>
+                                    {{- else if eq $category "Sport" -}}
+                                        <span class="fa fa-volleyball"></span>
+                                    {{- else if eq $category "Tech" -}}
+                                        <span class="fa fa-microchip"></span>
+                                    {{- else if eq $category "News" -}}
+                                        <span class="fa fa-newspaper"></span>
+                                    {{- else}}
+                                        <span class="fa fa-question"></span>
+                                    {{- end}}
+                                {{end}}
+                            </div>
+                            <div class="post-reaction">
+                                <div class="comment-button-toggle-container">
+                                    <div class="comment-toggler">
+                                        <label for="comment-toggle-{{.PostID}}">
+                                            <input type="checkbox" name="comment-toggle" value="comment-toggle" id="comment-toggle-{{.PostID}}">
+                                            <span class="fa fa-comment"></span>
+                                        </label>
+                                    </div>
+                                    <div class="number-of-comments">
+                                        {{.NumberOfComments}}
+                                    </div>
+                                </div>
+                                <div class="post-like-container">
+                                    <div class="like-post">
+                                        <form action="/post_like" method="POST" class="reaction-form">
+                                            <input type="hidden" name="postID" value="{{.PostID}}">
+                                            <button class="reaction-btn" type="submit" id="like-button-{{.PostID}}">
+                                                <span class="fa fa-heart"></span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="number-of-likes">
+                                        {{.NumberOfLikes}}
+                                    </div>
+                                </div>
+                                <div class="post-dislike-container">
+                                    <div class="dislike-post">
+                                        <form action="/post_dislike" method="POST" class="reaction-form">
+                                            <input type="hidden" name="postID" value="{{.PostID}}">
+                                            <button class="reaction-btn" type="submit" id="dislike-button-{{.PostID}}">
+                                                <span class="fa fa-heart-crack"></span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="number-of-dislikes">
+                                        {{.NumberOfDislikes}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="/create_comment" method="POST" id="create-comment-form">
+                            <input type="hidden" name="postID" value="{{.PostID}}">
+                            <div class="create-comment-container">
+                                <div class="create-comment">
+                                    <div class="create-comment-text">
+                                        <textarea class="post-text" name="commentText" placeholder="Go ahead and comment, what are you waiting for?" required></textarea>
+                                    </div>
+                                    <div class="create-comment-footer">
+                                        <div></div>            
+                                        <div class="comment-button-container">
+                                            <button type="submit" class="comment-button">
+                                                Comment
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- <div class="post-header">
                         <div class="post-header-left-side">
                             <div class="post-header-icon">
                                 <span class="fa fa-user"></span>
@@ -193,11 +283,11 @@
                                 </div>
                             </div>  
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="comment-list">
                     <div class="comment-container">
-                        <form action="/create_comment" method="POST">
+                        <!-- <form action="/create_comment" method="POST">
                             <input type="hidden" name="postID" value="{{.PostID}}">
                             <div class="create-comment-container">
                                 <div class="create-comment">
@@ -214,9 +304,60 @@
                                     </div>
                                 </div>
                             </div>
-                        </form>
+                        </form> -->
                         {{range .Comments}}
-                            <div class="comment">
+                        <div class="comment">
+                            <div class="comment-left-section">
+                                <div class="commenter-picture">
+                                    <a href="/"><span class="fa fa-user"></span></a>
+                                </div>
+                            </div>
+                            <div class="comment-right-section">
+                                <div class="comment-text-section">
+                                    <div class="commenter-username">
+                                        <div class="user-name">{{.CommenterUsername}}</div>
+                                        <div class="comment-time">{{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</div>
+                                    </div>
+                                    <div class="comment-text-area">{{.CommentText}}</div>
+                                </div>
+                                <div class="comment-reaction-area">
+                                    <div class="categories">
+                                    </div>
+                                    <div class="comment-reaction">
+                                        <div class="comment-like-container">
+                                            <div class="like-comment">
+                                                <form action="/comment_like" method="POST" class="reaction-form">
+                                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                                    <button class="reaction-btn" type="submit" id="like-button-{{.CommentID}}">
+                                                        <span class="fa fa-heart"></span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <div class="number-of-likes">
+                                                {{.NumberOfLikes}}
+                                            </div>
+                                        </div>
+                                        <div class="comment-dislike-container">
+                                            <div class="dislike-comment">
+                                                <form action="/comment_dislike" method="POST" class="reaction-form">
+                                                    <input type="hidden" name="postID" value="{{.PostID}}">
+                                                    <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                                    <button class="reaction-btn" type="submit" id="dislike-button-{{.CommentID}}">
+                                                        <span class="fa fa-heart-crack"></span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <div class="number-of-dislikes">
+                                                {{.NumberOfDislikes}}
+                                            </div>
+                                        </div>  
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                            <!-- <div class="comment">
                                 <div class="comment-header">
                                     <div class="comment-header-left-side">
                                         <div class="comment-header-icon">
@@ -267,7 +408,7 @@
                                         </div>  
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                         {{end}}
                     </div>
                 </div>

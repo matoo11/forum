@@ -24,8 +24,6 @@
 }
 
 header a:active {
-    /* background-color: #FF4B2B; */
-    /* color: #fff; */
     color: #FF4B2B;
     box-shadow: none;
     transform: scale(0.95);
@@ -49,25 +47,17 @@ header a:active {
 }
 
 .create-post-container {
-    /* padding: 18px;
-    border-bottom: 1px solid whitesmoke; */
-
     background-color: #fff;
     margin: 15px;
     border-radius: 10px;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
-    /* box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22); */
     position: relative;
     overflow: hidden;
     padding: 15px;
-    /* width: 384px; */
     max-width: 100%;
-    /* min-height: 520px; */
 }
 
-
 .create-post {
-    /* background-color:rgb(233, 233, 233); */
     width: 100%;
     height: 250px;
     border-radius: 4px;
@@ -88,6 +78,7 @@ header a:active {
 }
 
 .post-time {
+    margin-bottom: 20px;
     font-size: smaller;
     color: rgb(150, 150, 150);
 }
@@ -150,17 +141,10 @@ header a:active {
 }
 
 .post-container {
-    /* margin-bottom: 10px;
-    border-radius: 5px;
-    background-color: rgb(233, 233, 233); */
-
-
-
     background-color: #fff;
     margin: 15px;
     border-radius: 10px;
     box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
-   
     overflow: hidden;
     padding: 15px;
 }
@@ -168,7 +152,6 @@ header a:active {
 .post-text {
     height: 100%;
     width: 100%;
-    /* background-color:rgb(233, 233, 233); */
     border: none;
     font-size: 16px;
     font-family: "Montserrat", serif;
@@ -192,6 +175,10 @@ header a:active {
     justify-content: space-between;
     padding-left: 12px;
     padding-right: 12px;
+}
+
+.post-footer {
+    background-color: whitesmoke;
 }
 
 .create-comment-footer {
@@ -299,16 +286,16 @@ header a:active {
     border-radius: 30px;
     padding: 5px;
     position: absolute;
-    bottom: 150%; /* Position the tooltip above the button */
-    left: 50%; /* Horizontally center the tooltip */
-    transform: translateX(-50%); /* Adjust the tooltip to be perfectly centered */
+    bottom: 150%;
+    left: 50%; 
+    transform: translateX(-50%); 
     opacity: 0;
     transition: opacity 0.3s ease;
 }
 
 .checkbox-item:hover .tooltip {
     visibility: visible;
-    opacity: 1; /* Fade in the tooltip when hovering over the button */
+    opacity: 1;
 }
 
 .checkbox-item label {
@@ -319,18 +306,6 @@ header a:active {
 .checkbox-item:hover label { 
     opacity: 0.7;
 }
-
-/* .post-button, .comment-button {
-    outline: none;
-    cursor: pointer;
-    margin-right: 8px;
-    border: none;
-    background-color: transparent;
-}
-
-.post-button:active {
-    opacity: 0.7;
-} */
 
 .post-button {
     border-radius: 20px;
@@ -378,7 +353,6 @@ header a:active {
 
 .post-list {
     height: 100%;
-    padding: 18px;
     overflow-y: auto;
 }
 
@@ -386,8 +360,7 @@ header a:active {
     display: none;
 }
 
-.post, .comment {
-    /* background-color:rgb(233, 233, 233); */
+.comment {
     width: 100%;
     border-radius: 4px;
     display: flex;
@@ -395,12 +368,150 @@ header a:active {
     margin-bottom: 12px;
 }
 
-.categories span {
-    color: #FF4B2B;;
+/**/
+
+.post {
+    display: flex;
+    align-items: top;
+}
+
+.post-left-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.poster-picture a {
+    border: 1px solid #DDDDDD;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 60px;
+    width: 60px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transition: color 5ms ease-in, box-shadow 0.3ms ease-in-out;
+    pointer-events: none;
+    cursor: auto;
+    margin: 15px;
+}
+
+.post-right-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-text-section {
+    background-color:whitesmoke;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+.poster-username {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.user-name {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.post-reaction-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 20px;
+}
+
+#create-comment-form {
+    margin-bottom: 10px;
 }
 
 .comment {
-    border-bottom: 1px solid white;
+    display: flex;
+    align-items: top;
+    flex-direction: row;
+}
+
+.comment-left-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.commenter-picture a {
+    border: 1px solid #DDDDDD;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 60px;
+    width: 60px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transition: color 5ms ease-in, box-shadow 0.3ms ease-in-out;
+    pointer-events: none;
+    cursor: auto;
+    margin: 15px;
+}
+
+.comment-right-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-text-section {
+    background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+.commenter-username {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.user-name {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.comment-reaction-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 5px;
+}
+
+.comment-time {
+    margin-bottom: 20px;
+}
+
+
+/**/
+
+.categories span {
+    color: #FF4B2B;
 }
 
 .post {
@@ -432,7 +543,7 @@ header a:active {
 }
 
 .comment {
-    padding-left: 40px;
+    padding-left: 70px;
 }
 
 .comment-reaction {
