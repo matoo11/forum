@@ -1,11 +1,13 @@
 package dbConn
+
 import (
 	"database/sql"
 	"fmt"
+	"forum/store/dbHandler"
 	"log"
 	"time"
-	"forum/store/dbHandler"
 )
+
 type Comment struct {
 	CommentID       int
 	CommentText     string
@@ -16,6 +18,7 @@ type Comment struct {
 	LastUpdatedTime time.Time
 	IsActive        bool
 }
+
 func CreateComment(comment Comment) error {
 	statement := `INSERT INTO Comments 
 		( 
@@ -28,7 +31,7 @@ func CreateComment(comment Comment) error {
         ) 
         VALUES (?, ?, ?, ?, ?, ?)`
 	formattedCurrentTime := time.Now().Format("2006-01-02 15:04:05")
-	
+
 	_, err := dbHandler.DB.Exec(
 		statement,
 		comment.CommentText,
@@ -70,7 +73,7 @@ func GetCommentsByPostID(postID int) ([]Comment, error) {
 	var comments []Comment
 	statement := `SELECT Comment_ID, Comment_Text, Post_ID, Created_By_ID, 
 		Creation_Time, Last_Updated_By_ID, Last_Updated_Time, Is_Active 
-		FROM Comments WHERE Post_ID = ? AND Is_Active = 1`
+		FROM Comments WHERE Post_ID = ? AND Is_Active = 1 ORDER BY Creation_Time DESC;`
 	data, err := dbHandler.DB.Query(statement, postID)
 	if err != nil {
 		return nil, err
@@ -110,4 +113,5 @@ func GetCommentByID(ID int) (Comment, error) {
 	}
 	return comment, nil
 }
+
 //===================================================================================
