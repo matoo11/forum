@@ -3,20 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/error.css">
     <title>Error {{.ErrorStatus}}</title>
     <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: black; 
-    color: white;
-}
+
 
 body {
     font-family: 'Nunito', sans-serif;
@@ -129,17 +119,30 @@ header h1 {
     </style>
 </head>
 <body>
+    </div>
     <header>
         <div class="overlay">
             <h1>Oops! Something went wrong.</h1>
         </div>
-        </header>
     </header>
+
+    
     <div class="error-card">
         <p>Error Status: <strong>{{.ErrorStatus}}</strong></p>
         <p>Error Message: <strong>{{.ErrorMsg}}</strong></p>
         <br>
         <a href="/home" class="btn">Back to Home</a>
     </div>
+
+    <img src="./static/images/Effect.png" type="png" width="500" height="500">
+
+    <div style="position: relative; display: inline-block;">
+        <video autoplay loop muted playsinline width="800">
+            <source src="https://inzonedesign.com/wp-content/uploads/2021/02/flamingos-404-error-page-waza.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <a href="/home" class="hidden-button"></a>
+    </div>
+    
 </body>
 </html>

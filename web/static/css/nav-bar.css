@@ -1,0 +1,86 @@
+body, .nav-item, .username {
+    font-family: 'DynaPuff', sans-serif;
+}
+
+.navigation-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2e2e2ed3;
+    border-bottom: 3px solid #4b4b4bce;
+    box-shadow: 0 0 20px rgba(8,7,16,0.6);
+    width: 100%;
+    height: 60px;
+    padding: 30px 20px 30px 20px;
+}
+
+.navigation-bar .icon {
+    max-height: 27px;
+    border-radius: 5px;
+}
+
+/* Navigation Bar - Left Section */
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Left Section - Logo */
+.logo-container a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    height: 100%;
+    max-height: 50px;
+    width: auto;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* Left Section - Navigation Links (Logo + Home & About) */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    display: flex;
+    text-decoration: none;
+}
+
+.nav-item {
+    display: flex;
+    color: floralwhite;
+    align-items: center;
+    gap: 10px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: ease-in-out 0.2s;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color:aqua;
+    border: 1px solid aqua;
+}
+.nav-item strong{
+    font-size: 27px;
+    padding: 3px;
+}
+
+/* Navigation Bar - Right Section - Username */
+.right-section {
+    display: flex;
+}

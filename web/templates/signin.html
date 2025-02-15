@@ -1,48 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Design by foolishdeveloper.com -->
     <title>Login Form</title>
  
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+    <!-- <link href="css/style.css" rel="stylesheet"> -->
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="css/nav-bar.css" rel="stylesheet">
+    <link href="css/signin.css" rel="stylesheet">
     
 </head>
-<body>
-    <div class="background">
-        <div class="shape"></div>
-        <div class="shape"></div>
+<body class="website-Background">
+
+
+  <div class="navigation-bar">
+    <!-- Left Section (Logo and Links) -->
+    <div class="left-section">
+        <div class="logo-container">
+            <a href="/" class="logo-link">
+                <img class="logo" src="../static/images/Undefind Logo.png" alt="logo-image">
+            </a>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/home" class="nav-link">
+              <div class="nav-item">
+                <img class="icon" src="../static/images/home.png" alt="home-image">
+                <strong>Home</strong>
+              </div>
+            </a>
+
+            <a href="/about" class="nav-link">
+              <div class="nav-item">
+                <img class="icon" src="../static/images/about.png" alt="about-image">
+                <strong>About</strong>
+              </div>
+            </a>
+        </div>
     </div>
-    <form action="/signin" method="post">
-        <h3>Sign In Here</h3>
 
-        <div class="feedback">
-          {{if .Feedback}}
-              <div class="feedback error">{{.Feedback}}</div>
-          {{end}}
+    <!-- Right Section (User) -->
+    <div class="right-section">
+      <a href="/" class="nav-link">
+        <div class="nav-item">
+            <img class="icon" src="../static/images/user-icon.png" alt="user-icon">
+            <strong>Guest</strong>
         </div>
+      </a>
+    </div>
+</div>
 
-        <label for="username">Username</label>
-        <input type="text" placeholder="Email or Phone" id="username" name="username" required>
+<div class="wrapper">
+  <form action="/signin" method="post" class="signin-form">
+    <h1>Sign In</h1>
 
-        <label for="password">Password</label>
-        <input type="password" placeholder="Password" id="password" name="password" required>
+    <div class="feedback">
+      {{if .Feedback}}
+          <div class="feedback error">{{.Feedback}}</div>
+      {{end}}
+    </div>
 
-        
-        <div class="button-container">
+    <div class="input-box">
+      <input type="text" placeholder="Username" id="username" name="username" required>
+      <i class='bx bxs-user'></i>
+    </div>
 
-          <button class="btn btn-login" type="submit" value="Submit">Sign In</button>
+    <div class="input-box">
+      <input type="password" placeholder="Password" id="password" name="password" required>
+      <i class='bx bxs-lock-alt' ></i>
+    </div>
 
-          <div class="anchor-container">
-            <a href="/signup" class="btn btn-login">Sign Up</a>
-          </div>
+    
+    <div class="forgot-password">
+      <a href="/">Forgot Password</a>
+    </div>
 
-          <!-- <div class="btn btn-login">Google</div>
-          <div class="btn btn-login">Facebook</div> -->
-        </div>
-        
-    </form>
+    <div class="signin-btn">
+      <button class="btn" type="submit">Signin</button>
+      <i class='bx bx-log-in' ></i>
+    </div>
+
+    <div class="signup-link">
+      <p>Don't have an account?<a href="/signup">Signup</a></p>
+    </div>
+  </form>
+</div>
+  
 </body>
 </html>
