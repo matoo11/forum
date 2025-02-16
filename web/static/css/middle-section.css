@@ -672,6 +672,11 @@ header a:active {
     .post-button, .comment-button {
         padding: 8px 20px;
     }
+
+    .comment-time {
+        font-size: xx-small;
+    }
+
 }
 
 @media (max-width: 480px) {
@@ -709,4 +714,5 @@ header a:active {
     .post-button, .comment-button {
         padding: 6px 15px;
     }
+
 }
