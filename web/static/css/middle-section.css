@@ -634,13 +634,22 @@ header a:active {
     }
 
     .post-reaction-area, .comment-reaction-area {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .post-reaction, .comment-reaction {
-        width: 100%;
+        display: flex;
         justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .categories {
+        flex: 1;
+        display: flex;
+        gap: 10px;
+    }
+    
+    .post-reaction, .comment-reaction {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
     }
 
     .post-like-container, .post-dislike-container, .comment-like-container, .comment-dislike-container, .comment-button-toggle-container {
