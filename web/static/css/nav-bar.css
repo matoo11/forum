@@ -5,6 +5,7 @@ body, .nav-item {
 .navigation-bar {
     display: flex;
     align-items: center;
+    position: fixed;
     justify-content: space-between;
     background-color: #2e2e2ed3;
     border-bottom: 3px solid #4b4b4bce;
