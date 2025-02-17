@@ -21,6 +21,7 @@ body {
 
 /* Sidebar Styles */
 .sidebar {
+    display: flex;
     width: 250px;
     height: 100vh;
     background-color: #2e2e2e;
@@ -29,17 +30,9 @@ body {
     left: 0;
     padding-top: 20px;
     color: white;
-    display: flex;
     flex-direction: column;
     padding-bottom: 20px;
     border-right: 2px solid #444444;
-}
-
-.sidebar-logo {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-    border: 2px solid rgba(255,255,255,0.1);
 }
 
 .sidebar-links {
@@ -100,14 +93,19 @@ body {
 
 /* Main Content Styles */
 .main-content {
-    display: block;
-    padding: 20px;
+    display: flex;
+    position: fixed;
     width: calc(100% - 250px);
-    overflow-y: auto;
-    margin-top: 60px;
+    height: calc(100vh - 62px); /* Ensures it takes up the remaining viewport height */
+    overflow-y: auto; /* Enables vertical scrolling */
+    top: 63px;
+    left: 270px;
     background-color: #000000;
     color: #ffffff;
+    justify-content: center;
 }
+
+
 
 /* Post Form Styles */
 .post-form {
@@ -157,7 +155,8 @@ body {
 }
 
 .posts-list {
-    margin-top: 20px;
+    overflow: auto;
+    scrollbar-width: none;
 }
 
 /* Post Content Styles */
