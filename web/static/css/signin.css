@@ -82,6 +82,10 @@ body {
     border: 2px solid rgba(0, 255, 255, 0.692);
 }
 
+.input-box:focus-within input{
+    border: 2px solid rgba(0, 255, 255, 0.692);
+}
+
 .input-box input::placeholder{
     color:white;
     font-size: 16px;
