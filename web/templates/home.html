@@ -5,30 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- <style>
-        *{
-            background-color: black;
-        }
-    </style> -->
+    <link href="css/nav-bar.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+
+
 </head>
 <body>
-    <header class="header">
-        {{if .Username}}
-        <div class="header-left">
-            <h2>Welcome, {{.Username}}!</h2>
+  <!-- ====================== -->
+  <!-- Navigation-Bar Section -->
+  <!-- ====================== -->
+  <div class="navigation-bar">
+    <!-- Navigation-Bar - Left Section (Logo and Links) -->
+    <div class="left-section">
+        <!-- Left Section - Website Logo -->
+        <div class="logo-container">
+            <a href="/" class="logo-link">
+                <img class="logo" src="../static/images/Undefind Logo.png" alt="logo-image">
+            </a>
         </div>
-        {{else}}
-        <h2>Welcome Guest</h2>
-        {{end}}
-    </header>
+        <!-- Left Section - Navigation Links -->
+        <div class="nav-links">
+            <a href="/home" class="nav-link">
+              <div class="nav-item">
+                <img class="icon" src="../static/images/home.png" alt="home-image">
+                <strong>Home</strong>
+              </div>
+            </a>
 
+            <a href="/about" class="nav-link">
+              <div class="nav-item">
+                <img class="icon" src="../static/images/about.png" alt="about-image">
+                <strong>About</strong>
+              </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation-Bar - Right Section (User) -->
+    <div class="right-section">
+      <a href="/" class="nav-link">
+        <div class="nav-item">
+            <img class="icon" src="../static/images/user-icon.png" alt="user-icon">
+            {{if .Username}}
+              <strong>{{.Username}}</strong>
+            {{else}}
+            <strong>Guest</strong>
+            {{end}}
+        </div>
+      </a>
+    </div>
+  </div>
+
+
+
+  <div class="wrapper">
     <div class="sidebar">
         {{if .Username}}
-        <div class="sidebar-logo">
-        </div>
         <div class="sidebar-links">
-                        <a href="/home" class="sidebar-link">Home</a>
+            <a href="/home" class="sidebar-link">Home</a>
             <a href="/home?category=General" class="sidebar-link">General</a>
             <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
             <a href="/home?category=Sport" class="sidebar-link">Sport</a>
@@ -47,7 +81,6 @@
         </div>
         {{end}}
     </div>
-
     <div class="main-content">
         {{if .Username}}
         <form action="/home" method="post" class="post-form">
@@ -69,7 +102,6 @@
             <button type="submit" class="post-submit">Post</button>
         </form>
         {{end}}
-
         <div class="posts-list">
             {{range .DisplayedPosts}}
             <div class="post-content">
@@ -107,7 +139,7 @@
                         <div class="post-comment">
                             <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
                             <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                           
+    
                             <div class="comment-reaction">
                                 <form action="/comment_like" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
@@ -126,13 +158,12 @@
                             </div>
                         </div>
                         {{end}}
-
                         <div class="post-comment">
                             <form action="/create_comment" method="POST">
                                 <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
                                 <input type="text" class="form-control" name="commentText" placeholder="Post a comment" required>
-                                <input type="hidden" name="postID" value="{{.PostID}}"> 
-                               <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
+                                <input type="hidden" name="postID" value="{{.PostID}}">
+                                <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
                             </form>
                         </div>
                     </div>
@@ -141,5 +172,6 @@
             {{end}}
         </div>
     </div>
+  </div>
 </body>
 </html>
