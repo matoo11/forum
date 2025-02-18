@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="css/nav-bar.css" rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
 
 
@@ -57,111 +58,136 @@
   </div>
 
 
-
   <div class="wrapper">
+    <!-- =============== -->
+    <!-- Sidebar Section -->
+    <!-- =============== -->
     <div class="sidebar">
         {{if .Username}}
         <div class="sidebar-links">
-            <a href="/home" class="sidebar-link">Home</a>
-            <a href="/home?category=General" class="sidebar-link">General</a>
-            <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
-            <a href="/home?category=Sport" class="sidebar-link">Sport</a>
-            <a href="/home?myposts=True" class="sidebar-link">My Posts</a>
-            <a href="/home?mylikedposts=True" class="sidebar-link">Posts I Liked</a>
+          <a href="/home" class="sidebar-link">Home</a>
+          <a href="/home?category=General" class="sidebar-link">General</a>
+          <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
+          <a href="/home?category=Sport" class="sidebar-link">Sport</a>
+          <a href="/home?myposts=True" class="sidebar-link">My Posts</a>
+          <a href="/home?mylikedposts=True" class="sidebar-link">Posts I Liked</a>
         </div>
         <div class="sidebar-options">
-            <a href="/signout" class="sidebar-link signout">Sign Out</a>
+          <a href="/signout" class="sidebar-link signout">Sign Out</a>
         </div>
         {{else}}
         <div class="sidebar-links">
-            <a href="/home" class="sidebar-link">Home</a>
+          <a href="/home" class="sidebar-link">Home</a>
         </div>
         <div class="sidebar-options">
-            <a href="/signin" class="sidebar-link signout">Sign In</a>
+          <a href="/signin" class="sidebar-link signout">Sign In</a>
         </div>
         {{end}}
     </div>
+
     <div class="main-content">
         {{if .Username}}
-        <form action="/home" method="post" class="post-form">
-            <textarea id="postt" name="post" placeholder="Enter a message" required class="post-input"></textarea>
-            <div class="category-container">
-                <div class="category-label">Choose your categories:</div>
-                <div class="checkbox-container">
-                    <label>
-                        <input type="checkbox" name="category" value="General"> General
-                    </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Sport"> Sport
-                    </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Gaming"> Gaming
-                    </label>
+
+        <div class="create-post-container">
+            <form action="/home" method="post" class="post-form">
+                <textarea id="post" name="post" placeholder="Enter a message" required class="post-input"></textarea>
+
+                <div class="category-container">
+                    <div class="category-label"> Choose your categories:</div>
+                      <div class="checkbox-container">
+                          <label>
+                            <input type="checkbox" name="category" value="General" class="hidden-checkbox">
+                            <i class="bx bx-message-square category-icon"></i> 
+                            <span>General</span>
+                          </label>
+                          <label>
+                            <input type="checkbox" name="category" value="Sport" class="hidden-checkbox">
+                            <i class="bx bx-football category-icon"></i>
+                            <span>Sport</span>
+                          </label>
+                          <label>
+                            <input type="checkbox" name="category" value="Gaming" class="hidden-checkbox"> 
+                            <i class="bx bx-game category-icon"></i> 
+                            <span>Gaming</span>
+                          </label>
+                      </div>
                 </div>
-            </div>
-            <button type="submit" class="post-submit">Post</button>
-        </form>
+
+                <button type="submit" class="post-btn">Post</button>
+            </form>
+        </div>
+
         {{end}}
+
         <div class="posts-list">
             {{range .DisplayedPosts}}
             <div class="post-content">
                 <div class="post-container">
-                    <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left">
-                    <div class="post-detail">
-                        <div class="user-info">
-                            <h3><b>{{.PosterUsername}}</b></h3>
-                            <p class="text-muted">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                        </div>
+                  <div class="post-detail">
+                    <p class="post-time">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                      <div class="user-info">
+                        <img class="profile-photo-md pull-left" src="../static/images/post-creator.png" alt="post-creator-icon">
+                        <h1><b>{{.PosterUsername}}</b></h1>
+                      </div>
+                            <div class="post-category">
+                              <b>Category:</b>
+                              {{range $index, $category := .Categories}}
+                              {{if $index}}, {{end}}{{.}}
+                              {{end}}
+                            </div>
+
+                            <div class="line-divider"></div>
+                            <div class="post-text">
+                                <p>{{.PostText}}</p>
+                            </div>
+
                         <div class="reaction">
                             <form action="/post_like" method="POST" class="reaction-form">
                                 <input type="hidden" name="postID" value="{{.PostID}}">
                                 <button type="submit" class="btn text-green">
-                                    <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                  <i class='bx bxs-like' ></i> {{.NumberOfLikes}}
                                 </button>
                             </form>
                             <form action="/post_dislike" method="POST" class="reaction-form">
                                 <input type="hidden" name="postID" value="{{.PostID}}">
                                 <button type="submit" class="btn text-red">
-                                    <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                  <i class='bx bxs-dislike' ></i> {{.NumberOfDislikes}}
                                 </button>
                             </form>
                         </div>
+
                         <div class="line-divider"></div>
-                        <div class="post-text">
-                            <p>{{.PostText}}</p>
-                        </div>
-                        <b>Category:</b>
-                        {{range $index, $category := .Categories}}
-                        {{if $index}}, {{end}}{{.}}
-                        {{end}}
-                        <div class="line-divider"></div>
+
                         {{range .Comments}}
                         <div class="post-comment">
-                            <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
-                            <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                          <p class="comment-time">Commented on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                          <div class="comment-details">
+                            <img class="profile-photo-sm" src="../static/images/post-commentor.png" alt="post-commentor-icon">
+                            <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} </p>
+                          </div>
     
                             <div class="comment-reaction">
                                 <form action="/comment_like" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                     <button type="submit" class="btn text-green">
-                                        <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                      <i class='bx bxs-like' ></i> {{.NumberOfLikes}}
                                     </button>
                                 </form>
                                 <form action="/comment_dislike" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
                                     <button type="submit" class="btn text-red">
-                                        <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                      <i class='bx bxs-dislike' ></i> {{.NumberOfDislikes}}
                                     </button>
                                 </form>
                             </div>
                         </div>
                         {{end}}
-                        <div class="post-comment">
+                        <div class="create-comment">
                             <form action="/create_comment" method="POST">
-                                <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
-                                <input type="text" class="form-control" name="commentText" placeholder="Post a comment" required>
+                                <img class="profile-photo-sm" src="../static/images/post-commentor.png" alt="post-commentor-icon">
+                                <input type="text" class="comment-form-input" name="commentText" placeholder="Post a comment" required>
                                 <input type="hidden" name="postID" value="{{.PostID}}">
                                 <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
                             </form>
