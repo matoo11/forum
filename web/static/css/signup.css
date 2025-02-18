@@ -131,7 +131,7 @@ body {
 .signup-btn i{
     position: absolute;
     right: 10px;
-    top: 23%;
+    top: 25%;
     transform: translate(-50%);
     font-size: 25px;
 }
