@@ -19,9 +19,9 @@ body {
     text-align: center;
     position: fixed;
     top: 63px;
-    width: 700px;
     height: calc(100vh - 63px);
     overflow-y: auto;
+    margin-left: 340px;
     scrollbar-width: none;
 }
 
@@ -29,7 +29,6 @@ body {
 .main-content {
     width: 100%;
     max-width: 900px;
-    margin: auto;
     padding: 20px;
     position: fixed;
 }
@@ -321,4 +320,11 @@ body {
 
 .custom-btn-primary:hover {
     background: #0056b3;
+}
+
+@media (max-width: 1500px) {
+    .main-content {
+        width: 80%;
+        max-width: 800px;
+    }
 }
