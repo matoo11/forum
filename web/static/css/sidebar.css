@@ -3,7 +3,7 @@
     display: flex;
     width: 250px;
     height: 100vh;
-    background-color: #2e2e2e;
+    background-color: #1e1e1e;
     position: fixed;
     top: 63px;
     left: 0;
@@ -11,7 +11,7 @@
     color: white;
     flex-direction: column;
     padding-bottom: 20px;
-    border-right: 2px solid #444444;
+    border-right: 3px solid #444444;
 }
 
 .sidebar-links {

@@ -7,7 +7,7 @@ body, .nav-item {
     align-items: center;
     position: fixed;
     justify-content: space-between;
-    background-color: #2e2e2e;
+    background-color: #1e1e1e;
     border-bottom: 3px solid #4b4b4bce;
     box-shadow: 0 0 20px rgba(8,7,16,0.6);
     width: 100%;
