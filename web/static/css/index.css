@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color:#333333;
+    margin: 0;
+    padding: 0;
+}
+
+.welcomePage {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+h2 {
+    color: #f1c40f;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+a.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease;
+}
+
+
+.btn {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.btn-signin {
+    color: white;
+}
+
+.btn-signup {
+    color: white;
+}
+
+.btn-home {
+    color: white;
+}
+
+.btn-signin:hover {
+    background-color: #27ae60;
+    color: black;
+}
+
+.btn-signup:hover {
+    background-color: #27ae60;
+    transform: scale(1.05);
+    color: black;
+}
+
+.btn-home:hover {
+    background-color: #f1c40f;
+    transform: scale(1.05);
+    color: black;
+}
+
+.btn-logout {
+    color: white;
+}
+
+.btn-logout:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+    color: black;
+}
