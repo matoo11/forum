@@ -8,6 +8,12 @@ import (
 )
 
 func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
+
+	if LoggedInUserID == 0 {
+		http.Redirect(w, r, "/signin?error=createPost", http.StatusFound)
+		return
+	}
+
 	message := r.FormValue("post")
 	categories := r.Form["category"]
 	validCategories := map[string]bool{
