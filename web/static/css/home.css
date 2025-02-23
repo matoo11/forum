@@ -21,7 +21,6 @@ body {
     top: 63px;
     height: calc(100vh - 63px);
     overflow-y: auto;
-    margin-left: 340px;
     scrollbar-width: none;
 }
 
@@ -32,6 +31,40 @@ body {
     padding: 20px;
     position: fixed;
 }
+
+.filter-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    justify-content: center;
+    align-self: center;
+    background: #1e1e1e;
+}
+
+.filter-option {
+    font-family: 'DynaPuff', sans-serif;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    text-align: left;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+    margin: 10px 0px 10px 0px;
+}
+
+.filter-option:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color:aqua;
+    border: 1px solid aqua;
+}
+
 
 /* Create post container */
 .create-post-container {
@@ -127,7 +160,7 @@ body {
     gap: 20px;
     padding: 15px;
     overflow: hidden;
-    max-height: calc(100vh);
+    max-height: calc(64vh);
     overflow-y: auto;
     scrollbar-width: none;
 }

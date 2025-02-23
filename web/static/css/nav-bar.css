@@ -84,4 +84,5 @@ body, .nav-item {
 /* Navigation Bar - Right Section - Username */
 .right-section {
     display: flex;
+    gap:30px;
 }

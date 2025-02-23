@@ -54,39 +54,43 @@
             {{end}}
         </div>
       </a>
+
+      {{if .Username}}
+      <a href="/signout" class="nav-link">
+        <div class="nav-item">
+              <strong>Sign out</strong>
+        </div>
+      </a>
+
+      {{else}}
+      <a href="/signin" class="nav-link">
+        <div class="nav-item">
+              <strong>Sign In</strong>
+        </div>
+      </a>
+      {{end}}
     </div>
   </div>
 
 
   <div class="wrapper">
-    <!-- =============== -->
-    <!-- Sidebar Section -->
-    <!-- =============== -->
-    <div class="sidebar">
-        {{if .Username}}
-        <div class="sidebar-links">
-          <a href="/home" class="sidebar-link">Home</a>
-          <a href="/home?category=General" class="sidebar-link">General</a>
-          <a href="/home?category=Gaming" class="sidebar-link">Gaming</a>
-          <a href="/home?category=Sport" class="sidebar-link">Sport</a>
-          <a href="/home?myposts=True" class="sidebar-link">My Posts</a>
-          <a href="/home?mylikedposts=True" class="sidebar-link">Posts I Liked</a>
-        </div>
-        <div class="sidebar-options">
-          <a href="/signout" class="sidebar-link signout">Sign Out</a>
-        </div>
-        {{else}}
-        <div class="sidebar-links">
-          <a href="/home" class="sidebar-link">Home</a>
-        </div>
-        <div class="sidebar-options">
-          <a href="/signin" class="sidebar-link signout">Sign In</a>
-        </div>
-        {{end}}
-    </div>
-
     <div class="main-content">
-        {{if .Username}}
+      {{if .Username}}
+      <div class="filter-container">
+        <a href="/home?category=General" class="filter-option">General</a>
+        <a href="/home?category=Gaming" class="filter-option">Gaming</a>
+        <a href="/home?category=Sport" class="filter-option">Sport</a>
+        <a href="/home?myposts=True" class="filter-option">My Posts</a>
+        <a href="/home?mylikedposts=True" class="filter-option">Posts I Liked</a>
+      </div>
+      {{else}}
+      <div class="filter-container">
+        <a href="/home?category=General" class="filter-option">General</a>
+        <a href="/home?category=Gaming" class="filter-option">Gaming</a>
+        <a href="/home?category=Sport" class="filter-option">Sport</a>
+      </div>
+      {{end}}
+
 
         <div class="create-post-container">
             <form action="/home" method="post" class="post-form">
@@ -117,7 +121,6 @@
             </form>
         </div>
 
-        {{end}}
 
         <div class="posts-list">
             {{range .DisplayedPosts}}
