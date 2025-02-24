@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../static/css/styles.css">
     <!-- <style>
         *{
             background-color: black;
@@ -74,7 +74,7 @@
             {{range .DisplayedPosts}}
             <div class="post-content">
                 <div class="post-container">
-                    <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left">
+                    <img src="../static/images/no-profile-picture-icon.webp" alt="user" class="profile-photo-md pull-left">
                     <div class="post-detail">
                         <div class="user-info">
                             <h3><b>{{.PosterUsername}}</b></h3>
@@ -110,7 +110,7 @@
 
                         {{range .Comments}}
                         <div class="post-comment">
-                            <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
+                            <img src="../static/images/no-profile-picture-icon.webp" alt="" class="profile-photo-sm">
                             <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
                            
                             <div class="comment-reaction">
@@ -135,7 +135,7 @@
 
                         <div class="post-comment">
                             <form action="/create_comment" method="POST">
-                                <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
+                                <img src="../static/images/no-profile-picture-icon.webp" alt="" class="profile-photo-sm">
                                 <input type="text" class="form-control" name="commentText" placeholder="Post a comment" required>
                                 <input type="hidden" name="postID" value="{{.PostID}}"> 
                                <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
