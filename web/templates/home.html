@@ -78,7 +78,13 @@
                     <div class="post-detail">
                         <div class="user-info">
                             <h3><b>{{.PosterUsername}}</b></h3>
-                            <p class="text-muted">Posted on {{.PostTime.Format "January 2, 2006 at 3:04pm"}}</p>
+                            <p class="text-muted"> {{.PostTime.Format "January 2, 2006 at 3:04pm"}} </p>
+                            
+                            <a href="/home?category={{range $index, $category := .Categories}}{{if $index}},{{end}}{{.}}{{end}}">
+                                #{{range $index, $category := .Categories}}{{if $index}}, {{end}}{{.}}{{end}}
+                            </a>
+                    
+                        <div class="line-divider"></div>
                         </div>
                         <div class="reaction">
                             <form action="/post_like" method="POST" class="reaction-form">
@@ -98,11 +104,7 @@
                         <div class="post-text">
                             <p>{{.PostText}}</p>
                         </div>
-                        <b>Category:</b>
-                        {{range $index, $category := .Categories}}
-                        {{if $index}}, {{end}}{{.}}
-                        {{end}}
-                        <div class="line-divider"></div>
+                        
                         {{range .Comments}}
                         <div class="post-comment">
                             <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">

@@ -9,8 +9,8 @@ body {
     font-family: 'Poppins', sans-serif;
     display: flex;
     margin-top: 20px;
-    background-color: #000000;  /* Black background */
-    color: #ffffff;  /* White text */
+    background-color: #ffffff;  /* White background */
+    color: #000000;  /* Black text */
 }
 
 /* Header Styles */
@@ -18,32 +18,32 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #000000;  /* Black background */
+    background-color: #ffffff;  /* White background */
     padding: 10px 20px;
-    color: #ffffff;  /* White text */
+    color: #000000;  /* Black text */
     width: 100%;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    border-bottom: 2px solid #444444;  /* Dark border */
+    border-bottom: 2px solid #dddddd;  /* Light border */
 }
 
 /* Sidebar Styles */
 .sidebar {
     width: 250px;
     height: 100vh;
-    background-color: #2c3e50;  /* Dark sidebar */
+    background-color: #f8f9fa;  /* Light sidebar */
     position: fixed;
     top: 30px;
     left: 0;
     padding-top: 20px;
-    color: white;  /* Light text color for sidebar */
+    color: #000000;  /* Black text color for sidebar */
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-bottom: 20px;
-    border-right: 2px solid #444444;  /* Dark border */
+    border-right: 2px solid #dddddd;  /* Light border */
 }
 
 .sidebar-logo {
@@ -64,7 +64,7 @@ body {
 .sidebar-option {
     display: block;
     padding: 14px 20px;
-    color: white;
+    color: #000000;  /* Black text */
     text-decoration: none;
     font-size: 16px;
     font-weight: 500;
@@ -79,7 +79,7 @@ body {
 /* Hover effect for sidebar links */
 .sidebar-link:hover,
 .sidebar-option:hover {
-    background-color: #34495e;  /* Darker hover color for sidebar */
+    background-color: #e9ecef;  /* Light hover color for sidebar */
 }
 
 /* Option for Sign Out with same style */
@@ -96,7 +96,7 @@ body {
 .sidebar-option {
     display: block;
     padding: 14px 20px;
-    color: white;
+    color: #000000;  /* Black text */
     text-decoration: none;
     font-size: 16px;
     font-weight: 500;
@@ -107,7 +107,7 @@ body {
 }
 
 .sidebar-option:hover {
-    background-color: #34495e;  /* Darker hover color for sidebar */
+    background-color: #e9ecef;  /* Light hover color for sidebar */
 }
 
 /* Main Content Styles */
@@ -117,8 +117,8 @@ body {
     width: calc(100% - 250px);
     overflow-y: auto;
     margin-top: 60px;
-    background-color: #000000;  /* Black background */
-    color: #ffffff;  /* White text */
+    background-color: #ffffff;  /* White background */
+    color: #000000;  /* Black text */
 }
 
 /* Post Form Styles */
@@ -132,10 +132,10 @@ body {
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
-    border: 1px solid #444444;  /* Dark border */
+    border: 1px solid #dddddd;  /* Light border */
     font-size: 16px;
-    background-color: #333333;  /* Dark input background */
-    color: #ffffff;
+    background-color: #ffffff;  /* White input background */
+    color: #000000;
 }
 
 .category-container {
@@ -145,7 +145,7 @@ body {
 .category-label {
     margin-bottom: 10px;
     font-weight: 600;
-    color: #ffffff;  /* White text */
+    color: #000000;  /* Black text */
 }
 
 .checkbox-container label {
@@ -155,7 +155,7 @@ body {
 /* Post button with gray background */
 .post-submit {
     padding: 10px 20px;
-    background-color: #444444;  /* Dark gray background */
+    background-color: #007bff;  /* Blue background */
     border: none;
     color: white;
     border-radius: 5px;
@@ -164,7 +164,7 @@ body {
 }
 
 .post-submit:hover {
-    background-color: #666666;  /* Darker gray on hover */
+    background-color: #0056b3;  /* Darker blue on hover */
     transform: scale(1.02);
 }
 
@@ -174,12 +174,12 @@ body {
 
 /* Post Content Styles */
 .post-content {
-    background-color: #333333;  /* Dark background for posts */
+    background-color: #f8f9fa;  /* Light background for posts */
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
-    border: 1px solid #444444;  /* Dark border */
-    color: #ffffff;  /* White text */
+    border: 1px solid #dddddd;  /* Light border */
+    color: #000000;  /* Black text */
 }
 
 .post-title {
@@ -189,7 +189,7 @@ body {
 
 .post-meta {
     font-size: 14px;
-    color: #bbbbbb;  /* Light gray meta */
+    color: #666666;  /* Dark gray meta */
 }
 
 .post-content {
@@ -203,10 +203,10 @@ body {
 }
 
 .post-content {
-    background: #333333;  /* Dark background for post content */
+    background: #f8f9fa;  /* Light background for post content */
     border-radius: 4px;
     width: 100%;
-    border: 1px solid #444444;  /* Dark border */
+    border: 1px solid #dddddd;  /* Light border */
     margin-bottom: 20px;
     overflow: hidden;
     position: relative;
@@ -248,7 +248,7 @@ video.post-video,
 .like-button {
     display: inline-flex;
     align-items: center;
-    background-color: #444444;
+    background-color: #007bff;
     color: #ffffff;
     border-radius: 5px;
     padding: 5px 10px;
@@ -262,7 +262,7 @@ video.post-video,
 @media (max-width: 768px) {
     .like-button {
         background-color: transparent;
-        color: #ffffff;
+        color: #007bff;
         font-size: 16px;
         text-align: center;
         padding: 0;
@@ -290,21 +290,21 @@ video.post-video,
 .post-comment .form-control {
     flex: 1;
     height: 40px;
-    border: 1px solid #444444;
+    border: 1px solid #dddddd;
     border-radius: 5px;
-    background-color: #333333;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #000000;
     padding: 0 15px;
     font-size: 14px;
     transition: border-color 0.3s ease;
 }
 
 .post-comment .form-control::placeholder {
-    color: #e5e5e5;
+    color: #666666;
 }
 
 .post-comment .form-control:focus {
-    border-color: #0f0f00;
+    border-color: #007bff;
     outline: none;
 }
 
@@ -323,15 +323,15 @@ img.profile-photo-sm {
 
 /* Text Colors */
 .text-green {
-    color: #8dc63f;
+    color: #28a745;
 }
 
 .text-red {
-    color: #ef4136;
+    color: #dc3545;
 }
 
 .following {
-    color: #8dc63f;
+    color: #28a745;
     font-size: 12px;
     margin-left: 20px;
 }
@@ -360,6 +360,59 @@ img.profile-photo-sm {
 
 .profile-photo-sm {
     margin-right: 10px;
+}
+
+/* Reaction buttons - Improved styling */
+.reaction {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    align-items: center;
+}
+
+.reaction-form {
+    margin: 0;
+}
+
+.reaction .btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #f5f5f5;
+}
+
+.reaction .text-green {
+    color: #4CAF50;
+}
+
+.reaction .text-green:hover {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.reaction .text-green:active {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+
+.reaction .text-red {
+    color: #F44336;
+}
+
+.reaction .text-red:hover {
+    background-color: rgba(244, 67, 54, 0.1);
+}
+
+.reaction .text-red:active {
+    background-color: rgba(244, 67, 54, 0.2);
+}
+
+.reaction .fa {
+    font-size: 16px;
 }
 
 /* Responsive Design Adjustments */
@@ -399,6 +452,16 @@ img.profile-photo-sm {
         margin-top: 15px;
         justify-content: center;
     }
+    
+    /* Reaction buttons responsive adjustments */
+    .reaction {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .reaction-form {
+        flex: 0 0 auto;
+    }
 }
 
 @media (max-width: 480px) {
@@ -437,6 +500,39 @@ img.profile-photo-sm {
     .post-comment .form-control {
         width: 100%;
     }
+    
+    /* Enhanced mobile reaction styling */
+    .reaction {
+        gap: 10px;
+    }
+    
+    .reaction .btn {
+        padding: 6px 12px;
+        font-size: 14px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .reaction-form {
+        width: calc(50% - 5px);
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 360px) {
+    .reaction {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .reaction-form {
+        width: 100%;
+    }
+    
+    .reaction .btn {
+        width: 100%;
+        padding: 8px 0;
+    }
 }
 
 /* Custom Button Styles */
@@ -457,21 +553,232 @@ img.profile-photo-sm {
 
 .custom-btn-primary {
     color: #ffffff;
-    background-color: #333333;
-    border-color: #444444;
+    background-color: #007bff;
+    border-color: #007bff;
 }
 
 .custom-btn-primary:hover {
     color: #ffffff;
-    background-color: #444444;
-    border-color: #555555;
+    background-color: #0056b3;
+    border-color: #004085;
 }
 
 .custom-btn-primary:focus {
-    box-shadow: 0 0 0 0.2rem rgba(68, 68, 68, 0.5);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
 }
 
 .custom-btn-primary:active {
-    background-color: #222222;
-    border-color: #333333;
+    background-color: #004085;
+    border-color: #003366;
+}
+/* General form styling */
+.post-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.post-input {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.category-container {
+    margin-bottom: 20px;
+}
+
+.category-label {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.checkbox-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkbox-container label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #555;
+    cursor: pointer;
+}
+
+/* Hide the default checkbox */
+.checkbox-container input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #007bff;
+    border-radius: 50%; /* Makes it circular */
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Checkbox checked state */
+.checkbox-container input[type="checkbox"]:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+/* Add a checkmark inside the circle */
+.checkbox-container input[type="checkbox"]:checked::after {
+    content: "✔";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: white;
+}
+
+/* Hover effect for checkboxes */
+.checkbox-container input[type="checkbox"]:hover {
+    border-color: #0056b3;
+}
+
+/* Submit button styling */
+.post-submit {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.post-submit:hover {
+    background-color: #0056b3;
+}
+/* Reaction buttons - Responsive styling */
+.reaction {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping on very small screens */
+}
+
+.reaction-form {
+    margin: 0;
+    flex-grow: 1; /* Allow forms to grow and distribute space evenly */
+    max-width: 50%; /* Limit maximum width on larger screens */
+}
+
+.reaction .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #f5f5f5;
+    width: 100%; /* Make buttons full width of their container */
+    min-width: 80px; /* Ensure minimum touch target size */
+}
+
+.reaction .text-green {
+    color: #4CAF50;
+}
+
+.reaction .text-green:hover {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.reaction .text-green:active {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+
+.reaction .text-red {
+    color: #F44336;
+}
+
+.reaction .text-red:hover {
+    background-color: rgba(244, 67, 54, 0.1);
+}
+
+.reaction .text-red:active {
+    background-color: rgba(244, 67, 54, 0.2);
+}
+
+.reaction .fa {
+    font-size: 16px;
+}
+
+/* Medium screens */
+@media (max-width: 768px) {
+    .reaction {
+        gap: 10px;
+    }
+    
+    .reaction .btn {
+        padding: 7px 12px;
+        font-size: 14px;
+    }
+    
+    .reaction .fa {
+        font-size: 14px;
+    }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    .reaction {
+        gap: 8px;
+        justify-content: space-between;
+    }
+    
+    .reaction-form {
+        max-width: 48%; /* Slightly less than 50% to account for gap */
+    }
+    
+    .reaction .btn {
+        padding: 6px 10px;
+        font-size: 13px;
+        min-width: 70px;
+    }
+    
+    .reaction .fa {
+        font-size: 13px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+    .reaction {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .reaction-form {
+        max-width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .reaction .btn {
+        padding: 8px 12px;
+    }
 }
