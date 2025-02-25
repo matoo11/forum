@@ -18,10 +18,12 @@
     <header class="header">
         {{if .Username}}
         <div class="header-left">
-            <h2>Welcome, {{.Username}}!</h2>
+            <h2> {{.Username}}</h2>
         </div>
+        <div class="header-center">Forum</div>
+        <div class="header-right"></div>
         {{else}}
-        <h2>Welcome Guest</h2>
+        <h2> Guest</h2>
         {{end}}
     </header>
 
@@ -45,7 +47,7 @@
             <a href="/home" class="sidebar-link">Home</a>
         </div>
         <div class="sidebar-options">
-            <a href="/signin" class="sidebar-link signout">Sign In</a>
+            <a href="/signin" class="sidebar-link signout" style="color: #40ff53;">Sign In</a>
         </div>
         {{end}}
     </div>

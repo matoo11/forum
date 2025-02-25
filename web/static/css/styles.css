@@ -15,35 +15,66 @@ body {
 
 /* Header Styles */
 .header {
+    background-color: #1e1e24;  /* Lighter dark shade */
+    color: #ffffff;
+    padding: 0 30px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background-color: #000000;  /* Black background */
-    padding: 10px 20px;
-    color: #ffffff;  /* White text */
-    width: 100%;
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 1000;
-    border-bottom: 2px solid #444444;  /* Dark border */
+    right: 0;
+    height: 50px;  /* Taller header */
+    border-bottom: 1px solid #332d35;
+    z-index: 100;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 18px;  /* Larger font */
+    font-weight: 500;
+    color: #ffffff;  /* Brighter text */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    width: 33%;
+}
+
+.header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    font-weight: bold;
+    font-size: 24px;
+    width: 33%;
+}
+
+.header-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 33%;
 }
 
 /* Sidebar Styles */
+/* Simple Modern Dark Mode Sidebar CSS */
 .sidebar {
-    width: 250px;
+    width: 200px;
     height: 100vh;
-    background-color: #2c3e50;  /* Dark sidebar */
+    background-color: #121212;  /* Dark background */
     position: fixed;
     top: 30px;
     left: 0;
     padding-top: 20px;
-    color: white;  /* Light text color for sidebar */
+    color: #f0f0f0;  /* Light text */
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-bottom: 20px;
-    border-right: 2px solid #444444;  /* Dark border */
+    border-right: 1px solid #2a2a2a;  /* Subtle border */
 }
 
 .sidebar-logo {
@@ -57,6 +88,7 @@ body {
     flex-direction: column;
     align-items: flex-start;
     margin-bottom: 20px;
+    padding: 10px;
 }
 
 /* Uniform style for sidebar links */
@@ -64,50 +96,47 @@ body {
 .sidebar-option {
     display: block;
     padding: 14px 20px;
-    color: white;
+    color: #b0b0b0;  /* Slightly muted text */
     text-decoration: none;
     font-size: 16px;
     font-weight: 500;
     margin-bottom: 10px;
-    background-color: transparent;  /* No background color by default */
-    border-radius: 5px;
+    background-color: transparent;
+    border-radius: 13px;  /* Slightly rounded corners */
     text-align: left;
-    transition: background-color 0.3s ease;
-    min-width: 100%;  /* Ensures full width */
+    transition: background-color 0.2s ease;
+    min-width: 100%;
 }
 
 /* Hover effect for sidebar links */
 .sidebar-link:hover,
 .sidebar-option:hover {
-    background-color: #34495e;  /* Darker hover color for sidebar */
+    background-color: #1e1e1e; 
+    color: #ffffff;
 }
 
-/* Option for Sign Out with same style */
-.sidebar-option {
-    background-color: transparent;
+/* Active link state */
+.sidebar-link.active {
+    background-color: #1e1e1e;
+    color: #ffffff;
 }
 
 /* Flexbox layout for sidebar */
 .sidebar-options {
-    margin-top: 10px;
-    margin-bottom: 20px;
+    padding: 10px;
+    margin-top: auto;
+    margin-bottom: 0px;
+    padding-top: 10px;
+    border-top: 1px solid #2a2a2a;
 }
 
-.sidebar-option {
-    display: block;
-    padding: 14px 20px;
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    background-color: transparent;  /* No background color by default */
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
+/* Sign out specific styling */
+.sidebar-link.signout {
+    color: #ff6b6b; 
 }
 
-.sidebar-option:hover {
-    background-color: #34495e;  /* Darker hover color for sidebar */
+.sidebar-link.signout:hover {
+    background-color: #1e1e1e;
 }
 
 /* Main Content Styles */
