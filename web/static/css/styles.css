@@ -186,7 +186,7 @@ body {
 
 /* ********************************************************* */
 .posts-list {
-    max-width: 800px;
+    max-width: 850px;
     margin: 0 auto;
 }
 
@@ -348,8 +348,8 @@ body {
 }
 
 .custom-btn-primary {
-    background: #3b82f6;
-    color: white;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
     padding: 10px 20px;
     border: none;
     border-radius: 20px;
@@ -359,5 +359,5 @@ body {
 }
 
 .custom-btn-primary:hover {
-    background: #2563eb;
+    background: #8f8f8f;
 }

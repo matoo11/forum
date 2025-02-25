@@ -30,6 +30,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			displayedPosts, err = dbConn.RetrieveAllDataForDisplayByCategory(category)
 			if err != nil {
 				fmt.Println(err)
+				http.Redirect(w, r, "/home", http.StatusFound)
 				return
 			}
 			data := dbConn.Data{
@@ -44,6 +45,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			displayedPosts, err = dbConn.RetrieveAllDataForDisplayByUserID(LoggedInUserID)
 			if err != nil {
 				fmt.Println(err)
+				http.Redirect(w, r, "/home", http.StatusFound)
 				return
 			}
 			data := dbConn.Data{
@@ -58,6 +60,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			displayedPosts, err = dbConn.RetrieveAllDataForDisplayByLikedPost(LoggedInUserID)
 			if err != nil {
 				fmt.Println(err)
+				http.Redirect(w, r, "/home", http.StatusFound)
 				return
 			}
 			data := dbConn.Data{
@@ -70,6 +73,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		displayedPosts, err = dbConn.RetrieveAllDataForDisplay()
 		if err != nil {
 			fmt.Println(err)
+			http.Redirect(w, r, "/home", http.StatusFound)
 			return
 		}
 		data := dbConn.Data{
