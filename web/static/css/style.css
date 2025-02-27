@@ -82,6 +82,13 @@ form {
     margin: 30px 0;
 }
 
+.text-muted {
+    color: #888888;
+    font-size: 0.755rem;
+    margin: 0px;
+    text-decoration: none;
+}
+
 /* Taller form for signup */
 .signup-form {
     max-width: 500px;
@@ -243,6 +250,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .btn-signup {
     background-color: #6366f1;
     color: #ffffff;
+}
+
+.btn-signupe {
+    margin-bottom: 2px;
 }
 
 .btn-login:hover,
