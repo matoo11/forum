@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../static/css/styles.css">
+    <link rel="stylesheet" href="../static/css/home.css">
     <!-- <style>
         *{
             background-color: black;
@@ -15,6 +15,10 @@
 </head>
 
 <body>
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
     <header class="header">
         {{if .Username}}
         <div class="header-left">
@@ -23,7 +27,11 @@
         <div class="header-center">Forum</div>
         <div class="header-right"></div>
         {{else}}
-        <h2> Guest</h2>
+        <div class="header-left">
+            <h2> Guest</h2>
+        </div>
+        <div class="header-center">Forum</div>
+        <div class="header-right"></div>
         {{end}}
     </header>
 
@@ -53,28 +61,27 @@
     </div>
 
     <div class="main-content">
-        {{if .Username}}
-        <form action="/home" method="post" class="post-form">
-            <textarea id="postt" name="post" placeholder="Enter a message" required class="post-input"></textarea>
-            <div class="category-container">
-                <div class="category-label">Choose your categories:</div>
-                <div class="checkbox-container">
-                    <label>
-                        <input type="checkbox" name="category" value="General"> General
-                    </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Sport"> Sport
-                    </label>
-                    <label>
-                        <input type="checkbox" name="category" value="Gaming"> Gaming
-                    </label>
-                </div>
-            </div>
-            <button type="submit" class="post-submit">Post</button>
-        </form>
-        {{end}}
 
         <div class="posts-list">
+            {{if .Username}}
+            <form action="/home" method="post" class="post-form">
+                <textarea id="postt" name="post" placeholder="Enter a message" required class="post-input"></textarea>
+                <div class="category-container">
+                    <div class="category-label">Choose your categories:</div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="general" name="category" value="General">
+                        <label for="general">General</label>
+
+                        <input type="checkbox" id="sport" name="category" value="Sport">
+                        <label for="sport">Sport</label>
+
+                        <input type="checkbox" id="gaming" name="category" value="Gaming">
+                        <label for="gaming">Gaming</label>
+                    </div>
+                </div>
+                <button type="submit" class="post-submit">Post</button>
+            </form>
+            {{end}}
             {{range .DisplayedPosts}}
             <div class="post-content">
                 <div class="post-container">
