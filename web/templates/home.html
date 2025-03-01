@@ -22,7 +22,6 @@
         <h2>Welcome Guest</h2>
         {{end}}
     </header>
-
     <div class="sidebar">
         {{if .Username}}
         <div class="sidebar-logo">
@@ -42,7 +41,7 @@
         <div class="sidebar-links">
             <a href="/home" class="sidebar-link">Home</a>
         </div>
-        <div class="sidebar-options">
+        <div class="sidebar-links">
             <a href="/signin" class="sidebar-link signout">Sign In</a>
         </div>
         {{end}}
@@ -74,16 +73,12 @@
             {{range .DisplayedPosts}}
             <div class="post-content">
                 <div class="post-container">
-                    <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left">
+                    <!-- <img src="https://shorturl.at/ObHIc" alt="user" class="profile-photo-md pull-left"> -->
                     <div class="post-detail">
                         <div class="user-info">
                             <h3><b>{{.PosterUsername}}</b></h3>
                             <p class="text-muted"> {{.PostTime.Format "January 2, 2006 at 3:04pm"}} </p>
-                            
-                            <a href="/home?category={{range $index, $category := .Categories}}{{if $index}},{{end}}{{.}}{{end}}">
-                                #{{range $index, $category := .Categories}}{{if $index}}, {{end}}{{.}}{{end}}
-                            </a>
-                    
+                            {{range $index, $category := .Categories}}{{if $index}} {{end}}<a href="/home?category={{$category}}">#{{$category}}</a>{{end}}
                         <div class="line-divider"></div>
                         </div>
                         <div class="reaction">
@@ -107,9 +102,10 @@
                         
                         {{range .Comments}}
                         <div class="post-comment">
-                            <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
+                            <!-- <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm"> -->
                             <p><b>{{.CommenterUsername}}: </b> {{.CommentText}} Created on {{.CommentTime.Format "January 2, 2006 at 3:04pm"}}</p>
-                           
+                            
+                            <!-- Comment Reaction Buttons -->
                             <div class="comment-reaction">
                                 <form action="/comment_like" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
@@ -131,7 +127,7 @@
 
                         <div class="post-comment">
                             <form action="/create_comment" method="POST">
-                                <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm">
+                                <!-- <img src="https://shorturl.at/ObHIc" alt="" class="profile-photo-sm"> -->
                                 <input type="text" class="form-control" name="textcomment" placeholder="Post a comment" required>
                                 <input type="hidden" name="postID" value="{{.PostID}}"> 
                                <button type="submit" class="custom-btn custom-btn-primary">Comment</button>
@@ -144,4 +140,5 @@
         </div>
     </div>
 </body>
+
 </html>

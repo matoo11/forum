@@ -6,16 +6,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/error.css">
     <title>Error {{.ErrorStatus}}</title>
     <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-color: black; 
-    color: white;
+    background-color: white; /* White background */
+    color: black; /* Black text */
 }
 
 body {
@@ -25,45 +23,44 @@ body {
     align-items: center;
     justify-content: center;
     height: 100vh;
-    background-color: #000000; 
-    color: #ffffff; 
+    background-color: white; /* White background */
+    color: black; /* Black text */
     text-align: center;
 }
 
 /* Header Overlay */
 header .overlay {
-    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent overlay */
+    background-color: white; /* White overlay */
     padding: 20px;
-    border-bottom: 2px solid #444444; /* Dark border */
+    border-bottom: 2px solid black; /* Black border */
 }
 
 header h1 {
-    /* font-family: 'Dancing Script', cursive; */
     font-size: 48px;
     font-weight: 700;
-    color: #b92e0f; 
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    color: black; /* Black text */
     margin-bottom: 20px;
 }
 
 .error-card {
-    background-color: #2c3e50; /* Dark gray card background */
-    border: 1px solid #444444; /* Border */
+    background-color: white; /* White card background */
+    border: 2px solid black; /* Black border */
     border-radius: 10px;
     padding: 30px;
     width: 80%;
     max-width: 600px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
     margin-top: 20px;
 }
 
 .error-card p {
     font-size: 18px;
     margin-bottom: 10px;
+    color: black; /* Black text */
 }
 
 .error-card strong {
-    color: #c63f3f; 
+    color: black; /* Black text for emphasis */
 }
 
 /* Button */
@@ -71,9 +68,9 @@ header h1 {
     display: inline-block;
     margin-top: 20px;
     padding: 10px 20px;
-    background-color: #444444; 
-    color: #ffffff; 
-    border: 1px solid #555555;
+    background-color: white; /* White button */
+    color: black; /* Black text */
+    border: 2px solid black; /* Black border */
     border-radius: 5px;
     text-decoration: none;
     font-size: 16px;
@@ -82,7 +79,8 @@ header h1 {
 }
 
 .btn:hover {
-    background-color: #666666; 
+    background-color: black; /* Black background on hover */
+    color: white; /* White text on hover */
     transform: scale(1.05);
 }
 
@@ -125,7 +123,6 @@ header h1 {
         padding: 6px 10px;
     }
 }
-
     </style>
 </head>
 <body>
@@ -133,7 +130,6 @@ header h1 {
         <div class="overlay">
             <h1>Oops! Something went wrong.</h1>
         </div>
-        </header>
     </header>
     <div class="error-card">
         <p>Error Status: <strong>{{.ErrorStatus}}</strong></p>
