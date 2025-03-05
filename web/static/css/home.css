@@ -462,10 +462,12 @@ body {
 
 .text-green {
     color: #4ade80;
+    width: 59px;
 }
 
 .text-red {
     color: #f87171;
+    width: 59px;
 }
 
 .line-divider {
