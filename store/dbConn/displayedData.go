@@ -21,6 +21,8 @@ type DisplayedPost struct {
 	NumberOfLikes    int
 	NumberOfDislikes int
 	Comments         []DisplayedComment
+	IsLiked          bool
+	IsDisLiked       bool
 }
 
 type DisplayedComment struct {
@@ -122,6 +124,30 @@ func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
 	}
 
 	return displayedPosts, nil
+}
+
+func IsLikedPost(userId int, post DisplayedPost) (DisplayedPost, error) {
+	statement := `SELECT Post_like FROM Post_likes WHERE Post_ID = ? AND User_ID = ? AND Is_Active = 1`
+
+	var isLiked *bool
+	err := dbHandler.DB.QueryRow(statement, post.PostID, userId).Scan(&isLiked)
+
+	if err != nil {
+		isLiked = nil
+		fmt.Println("here")
+	}
+	// fmt.Println("hello")
+	if isLiked == nil {
+		post.IsLiked = false
+		post.IsDisLiked = false
+	} else if *isLiked {
+		post.IsLiked = true
+		post.IsDisLiked = false
+	} else {
+		post.IsLiked = false
+		post.IsDisLiked = true
+	}
+	return post, nil
 }
 
 func RetrieveAllDataForDisplayByCategory(category string) ([]DisplayedPost, error) {
@@ -315,6 +341,10 @@ func RetrieveAllDataForDisplayByUserID(userID int) ([]DisplayedPost, error) {
 	}
 	if err := data.Err(); err != nil {
 		return nil, err
+	}
+
+	for i, f := range displayedPosts {
+		displayedPosts[i], _ = IsLikedPost(userID, f)
 	}
 
 	return displayedPosts, nil

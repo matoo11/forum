@@ -106,9 +106,15 @@
                         <div class="reaction">
                             <form action="/post_like" method="POST" class="reaction-form">
                                 <input type="hidden" name="postID" value="{{.PostID}}">
+                                {{if .IsLiked}}
                                 <button type="submit" class="btn text-green">
                                     <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
                                 </button>
+                                {{else}}
+                                <button type="submit" class="btn text-gray">
+                                    <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                </button>
+                                {{end}}
                             </form>
                             <form action="/post_dislike" method="POST" class="reaction-form">
                                 <input type="hidden" name="postID" value="{{.PostID}}">

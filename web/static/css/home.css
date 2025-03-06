@@ -465,6 +465,11 @@ body {
     width: 59px;
 }
 
+.text-gray {
+    color: #777777;
+    width: 59px;
+}
+
 .text-red {
     color: #f87171;
     width: 59px;
