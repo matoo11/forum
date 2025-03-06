@@ -11,42 +11,18 @@
   <link href="css/style.css" rel="stylesheet">
 
 </head>
-<!-- <body>
-    <div class="background">
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
-    <form action="/signin" method="post">
-        <h3>Login Here</h3>
-        {{if .}}
-        <div style="color: red; padding: 10px; margin-bottom: 20px;">
-            {{.}}
-        </div>
-        {{end}}
-        <label for="username">Username</label>
-        <input type="text" placeholder="Email or Phone" id="username" name="username" required>
-
-        <label for="password">Password</label>
-        <input type="password" placeholder="Password" id="password" name="password" required>
-        <br>
-        <a href="/home" class="guest">Log in as a Guest</a>
-        
-        <div class="button-container">
-
-          <button class="btn btn-login" type="submit" value="Submit">Log In</button>
-
-          <div class="anchor-container">
-            <a href="/signup" class="btn btn-login">signup</a>
-          </div>
-
-           <div class="btn btn-login">Google</div>
-          <div class="btn btn-login">Facebook</div> -->
-<!-- </div> -->
-
-<!-- </form> -->
-<!-- </body> -->
-
 <body>
+  <div class="blur"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
   <div class="session">
     <div class="left">
       <!-- <?xml version="1.0" encoding="UTF-8"?> -->
@@ -65,7 +41,7 @@
       <h1>Log in</h1>
       {{if .}}
       <div style="color: red; padding: 10px; margin-bottom: 20px;">
-          {{.}}
+        {{.}}
       </div>
       {{end}}
       <div class="floating-label">
@@ -116,9 +92,9 @@
         </div>
 
       </div>
-      <a href="/home" class="guest">Log in as a Guest</a>
-<button type="submit" value="submit">Log in</button>
-<button onclick="location.href='/signup'" class="btn btn-login">Sign Up</button>
+      <div class="guestdiv"><a href="/home" class="guest">             Log in as a Guest</a></div>
+      <button type="submit" value="submit">Log in</button>
+      <a href="/signup" class="btn-create-account">Create an account</a>
 
 
     </form>
