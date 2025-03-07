@@ -27,7 +27,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		var err error
 		category := r.URL.Query().Get("category")
 		if category != "" {
-			displayedPosts, err = dbConn.RetrieveAllDataForDisplayByCategory(category)
+			displayedPosts, err = dbConn.RetrieveAllDataForDisplayByCategory(category, LoggedInUserID)
 			if err != nil {
 				fmt.Println(err)
 				ErrorPage(w, http.StatusNotFound)
@@ -70,7 +70,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			RenderTemplate(w, "./web/templates/home.html", data)
 			return
 		}
-		displayedPosts, err = dbConn.RetrieveAllDataForDisplay()
+		displayedPosts, err = dbConn.RetrieveAllDataForDisplay(LoggedInUserID)
 		if err != nil {
 			fmt.Println(err)
 			ErrorPage(w, http.StatusNotFound)

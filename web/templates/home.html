@@ -118,9 +118,15 @@
                             </form>
                             <form action="/post_dislike" method="POST" class="reaction-form">
                                 <input type="hidden" name="postID" value="{{.PostID}}">
+                                {{if .IsDisLiked}}
                                 <button type="submit" class="btn text-red">
                                     <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
                                 </button>
+                                {{else}}
+                                <button type="submit" class="btn text-gray">
+                                    <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                </button>
+                                {{end}}
                             </form>
                         </div>
 
@@ -137,17 +143,29 @@
                                 <form action="/comment_like" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                    {{if .IsLiked}}
                                     <button type="submit" class="btn text-green">
                                         <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
                                     </button>
+                                    {{else}}
+                                    <button type="submit" class="btn text-gray">
+                                        <i class="fa fa-thumbs-up"></i> {{.NumberOfLikes}}
+                                    </button>
+                                    {{end}}
                                 </form>
 
                                 <form action="/comment_dislike" method="POST" class="reaction-form">
                                     <input type="hidden" name="postID" value="{{.PostID}}">
                                     <input type="hidden" name="commentID" value="{{.CommentID}}">
+                                    {{if .IsDisLiked}}
                                     <button type="submit" class="btn text-red">
                                         <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
                                     </button>
+                                    {{else}}
+                                    <button type="submit" class="btn text-gray">
+                                        <i class="fa fa-thumbs-down"></i> {{.NumberOfDislikes}}
+                                    </button>
+                                    {{end}}
                                 </form>
                             </div>
                         </div>

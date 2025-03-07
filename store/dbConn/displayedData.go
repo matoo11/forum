@@ -33,9 +33,11 @@ type DisplayedComment struct {
 	CommentText       string
 	NumberOfLikes     int
 	NumberOfDislikes  int
+	IsLiked           bool
+	IsDisLiked        bool
 }
 
-func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
+func RetrieveAllDataForDisplay(userID int) ([]DisplayedPost, error) {
 	var displayedPosts []DisplayedPost
 	statement := `SELECT * FROM Posts WHERE Is_Active = 1 ORDER BY Creation_Time DESC`
 	data, err := dbHandler.DB.Query(statement)
@@ -115,12 +117,18 @@ func RetrieveAllDataForDisplay() ([]DisplayedPost, error) {
 
 			displayCommnets = append(displayCommnets, newDisplayedComment)
 		}
-
+		for i, f := range displayCommnets {
+			displayCommnets[i], _ = IsLikedComment(userID, f)
+		}
 		newDisplayedPost.Comments = displayCommnets
 		displayedPosts = append(displayedPosts, newDisplayedPost)
 	}
 	if err := data.Err(); err != nil {
 		return nil, err
+	}
+
+	for i, f := range displayedPosts {
+		displayedPosts[i], _ = IsLikedPost(userID, f)
 	}
 
 	return displayedPosts, nil
@@ -134,7 +142,7 @@ func IsLikedPost(userId int, post DisplayedPost) (DisplayedPost, error) {
 
 	if err != nil {
 		isLiked = nil
-		fmt.Println("here")
+		// fmt.Println("here")
 	}
 	// fmt.Println("hello")
 	if isLiked == nil {
@@ -150,7 +158,30 @@ func IsLikedPost(userId int, post DisplayedPost) (DisplayedPost, error) {
 	return post, nil
 }
 
-func RetrieveAllDataForDisplayByCategory(category string) ([]DisplayedPost, error) {
+func IsLikedComment(userId int, comment DisplayedComment) (DisplayedComment, error) {
+	statement := `SELECT Comment_Like FROM Comment_Likes
+	WHERE Comment_ID = ? AND User_ID = ? AND Post_ID = ? AND Is_Active = 1`
+
+	var isLiked *bool
+	err := dbHandler.DB.QueryRow(statement, comment.CommentID, userId, comment.PostID).Scan(&isLiked)
+
+	if err != nil {
+		isLiked = nil
+	}
+	if isLiked == nil {
+		comment.IsLiked = false
+		comment.IsDisLiked = false
+	} else if *isLiked {
+		comment.IsLiked = true
+		comment.IsDisLiked = false
+	} else {
+		comment.IsLiked = false
+		comment.IsDisLiked = true
+	}
+	return comment, nil
+}
+
+func RetrieveAllDataForDisplayByCategory(category string, userID int) ([]DisplayedPost, error) {
 	var displayedPosts []DisplayedPost
 	categoryID, err := GetCategoryIDFromCategoryText(category)
 	if err != nil {
@@ -240,12 +271,19 @@ func RetrieveAllDataForDisplayByCategory(category string) ([]DisplayedPost, erro
 
 			displayCommnets = append(displayCommnets, newDisplayedComment)
 		}
+		for i, f := range displayCommnets {
+			displayCommnets[i], _ = IsLikedComment(userID, f)
+		}
 
 		newDisplayedPost.Comments = displayCommnets
 		displayedPosts = append(displayedPosts, newDisplayedPost)
 	}
 	if err := data.Err(); err != nil {
 		return nil, err
+	}
+
+	for i, f := range displayedPosts {
+		displayedPosts[i], _ = IsLikedPost(userID, f)
 	}
 
 	return displayedPosts, nil
@@ -334,6 +372,9 @@ func RetrieveAllDataForDisplayByUserID(userID int) ([]DisplayedPost, error) {
 			newDisplayedComment.NumberOfDislikes = numberOfDislikes
 
 			displayCommnets = append(displayCommnets, newDisplayedComment)
+		}
+		for i, f := range displayCommnets {
+			displayCommnets[i], _ = IsLikedComment(userID, f)
 		}
 
 		newDisplayedPost.Comments = displayCommnets
@@ -437,11 +478,19 @@ func RetrieveAllDataForDisplayByLikedPost(userID int) ([]DisplayedPost, error) {
 			displayCommnets = append(displayCommnets, newDisplayedComment)
 		}
 
+		for i, f := range displayCommnets {
+			displayCommnets[i], _ = IsLikedComment(userID, f)
+		}
+
 		newDisplayedPost.Comments = displayCommnets
 		displayedPosts = append(displayedPosts, newDisplayedPost)
 	}
 	if err := data.Err(); err != nil {
 		return nil, err
+	}
+
+	for i, f := range displayedPosts {
+		displayedPosts[i], _ = IsLikedPost(userID, f)
 	}
 
 	return displayedPosts, nil
